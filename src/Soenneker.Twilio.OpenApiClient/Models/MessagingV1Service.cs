@@ -205,7 +205,7 @@ namespace Soenneker.Twilio.OpenApiClient.Models
         public MessagingV1Service()
         {
             AdditionalData = new Dictionary<string, object>();
-            ValidityPeriod = 0;
+            ValidityPeriod = 36000;
         }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
@@ -223,7 +223,7 @@ namespace Soenneker.Twilio.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(23)
             {
                 { "account_sid", n => { AccountSid = n.GetStringValue(); } },
                 { "area_code_geomatch", n => { AreaCodeGeomatch = n.GetBoolValue(); } },

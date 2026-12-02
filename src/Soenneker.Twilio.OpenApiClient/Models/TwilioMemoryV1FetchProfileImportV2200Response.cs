@@ -100,7 +100,7 @@ namespace Soenneker.Twilio.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(7)
             {
                 { "columnMappings", n => { ColumnMappings = n.GetCollectionOfObjectValues<global::Soenneker.Twilio.OpenApiClient.Models.ColumnMappingItem>(global::Soenneker.Twilio.OpenApiClient.Models.ColumnMappingItem.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "createdAt", n => { CreatedAt = n.GetDateTimeOffsetValue(); } },

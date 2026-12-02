@@ -174,7 +174,7 @@ namespace Soenneker.Twilio.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(12)
             {
                 { "compliance", n => { Compliance = n.GetObjectValue<global::Soenneker.Twilio.OpenApiClient.Models.MessagingV2RcsComplianceResponse>(global::Soenneker.Twilio.OpenApiClient.Models.MessagingV2RcsComplianceResponse.CreateFromDiscriminatorValue); } },
                 { "configuration", n => { Configuration = n.GetObjectValue<global::Soenneker.Twilio.OpenApiClient.Models.MessagingV2ChannelsSenderConfiguration>(global::Soenneker.Twilio.OpenApiClient.Models.MessagingV2ChannelsSenderConfiguration.CreateFromDiscriminatorValue); } },

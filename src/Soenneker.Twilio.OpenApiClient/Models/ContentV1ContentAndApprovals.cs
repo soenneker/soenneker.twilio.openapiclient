@@ -138,7 +138,7 @@ namespace Soenneker.Twilio.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(9)
             {
                 { "account_sid", n => { AccountSid = n.GetStringValue(); } },
                 { "approval_requests", n => { ApprovalRequests = n.GetObjectValue<global::Soenneker.Twilio.OpenApiClient.Models.ContentV1ContentAndApprovalsApprovalRequestsProperty>(global::Soenneker.Twilio.OpenApiClient.Models.ContentV1ContentAndApprovalsApprovalRequestsProperty.CreateFromDiscriminatorValue); } },

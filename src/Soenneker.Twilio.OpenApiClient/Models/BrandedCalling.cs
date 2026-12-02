@@ -82,7 +82,7 @@ namespace Soenneker.Twilio.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(6)
             {
                 { "answer_rate", n => { AnswerRate = n.GetFloatValue(); } },
                 { "by_use_case", n => { ByUseCase = n.GetCollectionOfObjectValues<global::Soenneker.Twilio.OpenApiClient.Models.BrandedUseCaseDetail>(global::Soenneker.Twilio.OpenApiClient.Models.BrandedUseCaseDetail.CreateFromDiscriminatorValue)?.AsList(); } },

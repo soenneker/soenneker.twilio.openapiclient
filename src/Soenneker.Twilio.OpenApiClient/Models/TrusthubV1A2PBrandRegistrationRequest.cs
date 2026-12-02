@@ -170,7 +170,7 @@ namespace Soenneker.Twilio.OpenApiClient.Models
         public string BusinessCountry { get => _explicitNullValueBusinessCountry; set { _explicitNullValueBusinessCountry = value; AdditionalData?.Remove("businessCountry"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("businessCountry"); else _explicitNullProperties?.Remove("businessCountry"); } }
         private string _explicitNullValueBusinessCountry = default!;
 #endif
-        /// <summary>The industry of the business.</summary>
+        /// <summary>The industry of the business. The value is validated by the service; see the Twilio docs for accepted values.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? BusinessIndustry { get => _explicitNullValueBusinessIndustry; set { _explicitNullValueBusinessIndustry = value; AdditionalData?.Remove("businessIndustry"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("businessIndustry"); else _explicitNullProperties?.Remove("businessIndustry"); } }
@@ -200,7 +200,7 @@ namespace Soenneker.Twilio.OpenApiClient.Models
         public string BusinessPostalCode { get => _explicitNullValueBusinessPostalCode; set { _explicitNullValueBusinessPostalCode = value; AdditionalData?.Remove("businessPostalCode"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("businessPostalCode"); else _explicitNullProperties?.Remove("businessPostalCode"); } }
         private string _explicitNullValueBusinessPostalCode = default!;
 #endif
-        /// <summary>The authority with which the business is registered.</summary>
+        /// <summary>The authority with which the business is registered. The value is validated by the service; see the Twilio docs for accepted values.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? BusinessRegistrationAuthority { get => _explicitNullValueBusinessRegistrationAuthority; set { _explicitNullValueBusinessRegistrationAuthority = value; AdditionalData?.Remove("businessRegistrationAuthority"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("businessRegistrationAuthority"); else _explicitNullProperties?.Remove("businessRegistrationAuthority"); } }
@@ -230,7 +230,7 @@ namespace Soenneker.Twilio.OpenApiClient.Models
         public string BusinessStateProvinceRegion { get => _explicitNullValueBusinessStateProvinceRegion; set { _explicitNullValueBusinessStateProvinceRegion = value; AdditionalData?.Remove("businessStateProvinceRegion"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("businessStateProvinceRegion"); else _explicitNullProperties?.Remove("businessStateProvinceRegion"); } }
         private string _explicitNullValueBusinessStateProvinceRegion = default!;
 #endif
-        /// <summary>The stock exchange where the business is listed.</summary>
+        /// <summary>The stock exchange where the business is listed. The value is validated by the service; see the Twilio docs for accepted values.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? BusinessStockExchange { get => _explicitNullValueBusinessStockExchange; set { _explicitNullValueBusinessStockExchange = value; AdditionalData?.Remove("businessStockExchange"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("businessStockExchange"); else _explicitNullProperties?.Remove("businessStockExchange"); } }
@@ -270,7 +270,7 @@ namespace Soenneker.Twilio.OpenApiClient.Models
         public string BusinessStreetAddress2 { get => _explicitNullValueBusinessStreetAddress2; set { _explicitNullValueBusinessStreetAddress2 = value; AdditionalData?.Remove("businessStreetAddress2"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("businessStreetAddress2"); else _explicitNullProperties?.Remove("businessStreetAddress2"); } }
         private string _explicitNullValueBusinessStreetAddress2 = default!;
 #endif
-        /// <summary>Nonprofit/political organization tax-exempt status per the U.S. tax code (e.g. 501c3, 501c1, 527). A value of 527 (political organization) requires a Campaign Verify token in brandExternalVettingToken.</summary>
+        /// <summary>Nonprofit/political organization tax-exempt status per the U.S. tax code (e.g. 501c3, 501c1, 527). A value of 527 (political organization) requires a Campaign Verify token in brandExternalVettingToken. The value is validated by the service; see the Twilio docs for accepted values.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? BusinessTaxExemptStatus { get => _explicitNullValueBusinessTaxExemptStatus; set { _explicitNullValueBusinessTaxExemptStatus = value; AdditionalData?.Remove("businessTaxExemptStatus"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("businessTaxExemptStatus"); else _explicitNullProperties?.Remove("businessTaxExemptStatus"); } }
@@ -280,7 +280,7 @@ namespace Soenneker.Twilio.OpenApiClient.Models
         public string BusinessTaxExemptStatus { get => _explicitNullValueBusinessTaxExemptStatus; set { _explicitNullValueBusinessTaxExemptStatus = value; AdditionalData?.Remove("businessTaxExemptStatus"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("businessTaxExemptStatus"); else _explicitNullProperties?.Remove("businessTaxExemptStatus"); } }
         private string _explicitNullValueBusinessTaxExemptStatus = default!;
 #endif
-        /// <summary>The type of business entity.</summary>
+        /// <summary>The type of business entity. The value is validated by the service; see the Twilio docs for accepted values.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? BusinessType { get => _explicitNullValueBusinessType; set { _explicitNullValueBusinessType = value; AdditionalData?.Remove("businessType"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("businessType"); else _explicitNullProperties?.Remove("businessType"); } }
@@ -359,7 +359,7 @@ namespace Soenneker.Twilio.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(28)
             {
                 { "authorizedContactMobilePhoneNumberE164", n => { AuthorizedContactMobilePhoneNumberE164 = n.GetStringValue(); } },
                 { "authorizedContactVerificationEmail", n => { AuthorizedContactVerificationEmail = n.GetStringValue(); } },

@@ -19,7 +19,7 @@ namespace Soenneker.Twilio.OpenApiClient.Twilio_trusthub_v1.V1.A2PBrandRegistrat
     public partial class A2PBrandRegistrationsRequestBuilder : BaseRequestBuilder
     {
         /// <summary>Gets an item from the Soenneker.Twilio.OpenApiClient.twilio_trusthub_v1.v1.A2PBrandRegistrations.item collection</summary>
-        /// <param name="position">The unique identifier for the A2P Brand Registration.</param>
+        /// <param name="position">The unique identifier for the A2P Brand Registration, as returned in the `id` field when the brand registration was created.</param>
         /// <returns>A <see cref="global::Soenneker.Twilio.OpenApiClient.Twilio_trusthub_v1.V1.A2PBrandRegistrations.Item.A2PBrandRegistrationsItemRequestBuilder"/></returns>
         public global::Soenneker.Twilio.OpenApiClient.Twilio_trusthub_v1.V1.A2PBrandRegistrations.Item.A2PBrandRegistrationsItemRequestBuilder this[string position]
         {

@@ -90,7 +90,7 @@ namespace Soenneker.Twilio.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(5)
             {
                 { "authenticatorAttachment", n => { var parsed = n.GetEnumValue<global::Soenneker.Twilio.OpenApiClient.Models.TwilioVerifyV2UpdateChallengePasskeysRequestAuthenticatorAttachment>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueAuthenticatorAttachment = default; _explicitNullProperties?.Remove("authenticatorAttachment"); AdditionalData["authenticatorAttachment"] = unknown; } else { AuthenticatorAttachment = parsed; AdditionalData.Remove("authenticatorAttachment"); } } },
                 { "id", n => { Id = n.GetStringValue(); } },

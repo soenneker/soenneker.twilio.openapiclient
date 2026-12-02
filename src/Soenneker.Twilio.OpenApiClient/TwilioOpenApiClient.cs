@@ -43,7 +43,6 @@ using Soenneker.Twilio.OpenApiClient.Twilio_monitor_v2;
 using Soenneker.Twilio.OpenApiClient.Twilio_notify_v1;
 using Soenneker.Twilio.OpenApiClient.Twilio_numbers_v1;
 using Soenneker.Twilio.OpenApiClient.Twilio_numbers_v2;
-using Soenneker.Twilio.OpenApiClient.Twilio_numbers_v3;
 using Soenneker.Twilio.OpenApiClient.Twilio_oauth_v1;
 using Soenneker.Twilio.OpenApiClient.Twilio_oauth_v2;
 using Soenneker.Twilio.OpenApiClient.Twilio_preview;
@@ -65,6 +64,7 @@ using Soenneker.Twilio.OpenApiClient.Twilio_video_v1;
 using Soenneker.Twilio.OpenApiClient.Twilio_voice_v1;
 using Soenneker.Twilio.OpenApiClient.Twilio_voice_v2;
 using Soenneker.Twilio.OpenApiClient.Twilio_voice_v3;
+using Soenneker.Twilio.OpenApiClient.Twilio_webhooks_v1;
 using Soenneker.Twilio.OpenApiClient.Twilio_wireless_v1;
 using System.Collections.Generic;
 using System.IO;
@@ -263,11 +263,6 @@ namespace Soenneker.Twilio.OpenApiClient
         {
             get => new global::Soenneker.Twilio.OpenApiClient.Twilio_numbers_v2.Twilio_numbers_v2RequestBuilder(PathParameters, RequestAdapter);
         }
-        /// <summary>The twilio_numbers_v3 property</summary>
-        public global::Soenneker.Twilio.OpenApiClient.Twilio_numbers_v3.Twilio_numbers_v3RequestBuilder Twilio_numbers_v3
-        {
-            get => new global::Soenneker.Twilio.OpenApiClient.Twilio_numbers_v3.Twilio_numbers_v3RequestBuilder(PathParameters, RequestAdapter);
-        }
         /// <summary>The twilio_oauth_v1 property</summary>
         public global::Soenneker.Twilio.OpenApiClient.Twilio_oauth_v1.Twilio_oauth_v1RequestBuilder Twilio_oauth_v1
         {
@@ -372,6 +367,11 @@ namespace Soenneker.Twilio.OpenApiClient
         public global::Soenneker.Twilio.OpenApiClient.Twilio_voice_v3.Twilio_voice_v3RequestBuilder Twilio_voice_v3
         {
             get => new global::Soenneker.Twilio.OpenApiClient.Twilio_voice_v3.Twilio_voice_v3RequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The twilio_webhooks_v1 property</summary>
+        public global::Soenneker.Twilio.OpenApiClient.Twilio_webhooks_v1.Twilio_webhooks_v1RequestBuilder Twilio_webhooks_v1
+        {
+            get => new global::Soenneker.Twilio.OpenApiClient.Twilio_webhooks_v1.Twilio_webhooks_v1RequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The twilio_wireless_v1 property</summary>
         public global::Soenneker.Twilio.OpenApiClient.Twilio_wireless_v1.Twilio_wireless_v1RequestBuilder Twilio_wireless_v1

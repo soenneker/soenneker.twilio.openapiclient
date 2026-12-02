@@ -69,7 +69,7 @@ namespace Soenneker.Twilio.OpenApiClient.Models
             else if (parseNode.GetChildNode("useCaseSampleMessage5") is { } nullNodeUseCaseSampleMessage5 && nullNodeUseCaseSampleMessage5.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) UseCaseSampleMessage5 = null;
         }
 
-        /// <summary>The legacy Twilio A2P Brand SID (BN-prefixed) for the brand this campaign is registered under. This is a different identifier from the `id` returned by the Initialize Brand endpoint (which is formatted as `tri1.us1.account.AC.../registration.BU...`). Retrieve the BN brand SID via [GET /v1/a2p/BrandRegistrations/{Sid}](https://www.twilio.com/docs/messaging/api/brand-registration-resource) on `messaging.twilio.com`.</summary>
+        /// <summary>The legacy Twilio A2P Brand SID (BN-prefixed) for the brand this campaign is registered under. This is a different identifier from the `id` returned by the Initialize Brand endpoint (which is formatted as `tri1.us1.account.AC.../registration.BU...`). Retrieve the BN brand SID via [GET /v1/a2p/BrandRegistrations/{Sid}](https://www.twilio.com/docs/messaging/api/brand-registration-resource) on `messaging.twilio.com`. This field keeps the legacy Sid name because it carries a legacy Twilio SID (BN prefix) from messaging.twilio.com.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? A2pBrandRegistrationSid { get => _explicitNullValueA2pBrandRegistrationSid; set { _explicitNullValueA2pBrandRegistrationSid = value; AdditionalData?.Remove("a2pBrandRegistrationSid"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("a2pBrandRegistrationSid"); else _explicitNullProperties?.Remove("a2pBrandRegistrationSid"); } }
@@ -123,7 +123,7 @@ namespace Soenneker.Twilio.OpenApiClient.Models
         public string HelpMessageSample { get => _explicitNullValueHelpMessageSample; set { _explicitNullValueHelpMessageSample = value; AdditionalData?.Remove("helpMessageSample"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("helpMessageSample"); else _explicitNullProperties?.Remove("helpMessageSample"); } }
         private string _explicitNullValueHelpMessageSample = default!;
 #endif
-        /// <summary>The SID of the Messaging Service.</summary>
+        /// <summary>The SID of the Messaging Service. This field keeps the legacy Sid name because it carries a legacy Twilio SID (MG prefix) from messaging.twilio.com.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? MessagingServiceSid { get => _explicitNullValueMessagingServiceSid; set { _explicitNullValueMessagingServiceSid = value; AdditionalData?.Remove("messagingServiceSid"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("messagingServiceSid"); else _explicitNullProperties?.Remove("messagingServiceSid"); } }
@@ -203,7 +203,7 @@ namespace Soenneker.Twilio.OpenApiClient.Models
         public string ThemeSetId { get => _explicitNullValueThemeSetId; set { _explicitNullValueThemeSetId = value; AdditionalData?.Remove("themeSetId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("themeSetId"); else _explicitNullProperties?.Remove("themeSetId"); } }
         private string _explicitNullValueThemeSetId = default!;
 #endif
-        /// <summary>The categories of the messaging use case.</summary>
+        /// <summary>The categories of the messaging use case. The value is validated by the service; see the Twilio docs for accepted values.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<string>? UseCaseCategories { get => _explicitNullValueUseCaseCategories; set { _explicitNullValueUseCaseCategories = value; AdditionalData?.Remove("useCaseCategories"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("useCaseCategories"); else _explicitNullProperties?.Remove("useCaseCategories"); } }
@@ -233,7 +233,7 @@ namespace Soenneker.Twilio.OpenApiClient.Models
         public string UseCaseOptInDescription { get => _explicitNullValueUseCaseOptInDescription; set { _explicitNullValueUseCaseOptInDescription = value; AdditionalData?.Remove("useCaseOptInDescription"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("useCaseOptInDescription"); else _explicitNullProperties?.Remove("useCaseOptInDescription"); } }
         private string _explicitNullValueUseCaseOptInDescription = default!;
 #endif
-        /// <summary>The opt-in methods for the use case.</summary>
+        /// <summary>The opt-in methods for the use case. The value is validated by the service; see the Twilio docs for accepted values.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<string>? UseCaseOptInTypes { get => _explicitNullValueUseCaseOptInTypes; set { _explicitNullValueUseCaseOptInTypes = value; AdditionalData?.Remove("useCaseOptInTypes"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("useCaseOptInTypes"); else _explicitNullProperties?.Remove("useCaseOptInTypes"); } }
@@ -316,7 +316,7 @@ namespace Soenneker.Twilio.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(25)
             {
                 { "a2pBrandRegistrationSid", n => { A2pBrandRegistrationSid = n.GetStringValue(); } },
                 { "ageGated", n => { AgeGated = n.GetBoolValue(); } },

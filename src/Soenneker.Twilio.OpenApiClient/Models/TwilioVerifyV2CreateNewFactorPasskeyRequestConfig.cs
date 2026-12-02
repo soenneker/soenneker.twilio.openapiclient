@@ -71,7 +71,7 @@ namespace Soenneker.Twilio.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(4)
             {
                 { "authenticator_attachment", n => { var parsed = n.GetEnumValue<global::Soenneker.Twilio.OpenApiClient.Models.TwilioVerifyV2CreateNewFactorPasskeyRequestConfigAuthenticatorAttachment>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueAuthenticatorAttachment = default; _explicitNullProperties?.Remove("authenticator_attachment"); AdditionalData["authenticator_attachment"] = unknown; } else { AuthenticatorAttachment = parsed; AdditionalData.Remove("authenticator_attachment"); } } },
                 { "discoverable_credentials", n => { var parsed = n.GetEnumValue<global::Soenneker.Twilio.OpenApiClient.Models.TwilioVerifyV2CreateNewFactorPasskeyRequestConfigDiscoverableCredentials>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueDiscoverableCredentials = default; _explicitNullProperties?.Remove("discoverable_credentials"); AdditionalData["discoverable_credentials"] = unknown; } else { DiscoverableCredentials = parsed; AdditionalData.Remove("discoverable_credentials"); } } },

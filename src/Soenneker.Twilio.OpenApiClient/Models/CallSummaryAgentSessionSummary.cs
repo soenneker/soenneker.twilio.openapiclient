@@ -162,7 +162,7 @@ namespace Soenneker.Twilio.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(11)
             {
                 { "application_latency_ms", n => { ApplicationLatencyMs = n.GetObjectValue<global::Soenneker.Twilio.OpenApiClient.Models.CallSummaryCrelayRateStats>(global::Soenneker.Twilio.OpenApiClient.Models.CallSummaryCrelayRateStats.CreateFromDiscriminatorValue); } },
                 { "interruptions", n => { Interruptions = n.GetObjectValue<global::Soenneker.Twilio.OpenApiClient.Models.CallSummaryCrelayInterruptions>(global::Soenneker.Twilio.OpenApiClient.Models.CallSummaryCrelayInterruptions.CreateFromDiscriminatorValue); } },

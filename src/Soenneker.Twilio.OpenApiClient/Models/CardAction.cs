@@ -19,6 +19,8 @@ namespace Soenneker.Twilio.OpenApiClient.Models
         {
             if (parseNode.GetChildNode("code") is null) { _explicitNullValueCode = default!; _explicitNullProperties?.Remove("code"); }
             else if (parseNode.GetChildNode("code") is { } nullNodeCode && nullNodeCode.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Code = null;
+            if (parseNode.GetChildNode("digitable_line") is null) { _explicitNullValueDigitableLine = default!; _explicitNullProperties?.Remove("digitable_line"); }
+            else if (parseNode.GetChildNode("digitable_line") is { } nullNodeDigitableLine && nullNodeDigitableLine.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DigitableLine = null;
             if (parseNode.GetChildNode("id") is null) { _explicitNullValueId = default!; _explicitNullProperties?.Remove("id"); }
             else if (parseNode.GetChildNode("id") is { } nullNodeId && nullNodeId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Id = null;
             if (parseNode.GetChildNode("phone") is null) { _explicitNullValuePhone = default!; _explicitNullProperties?.Remove("phone"); }
@@ -44,6 +46,16 @@ namespace Soenneker.Twilio.OpenApiClient.Models
 #else
         public string Code { get => _explicitNullValueCode; set { _explicitNullValueCode = value; AdditionalData?.Remove("code"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("code"); else _explicitNullProperties?.Remove("code"); } }
         private string _explicitNullValueCode = default!;
+#endif
+        /// <summary>The digitable_line property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? DigitableLine { get => _explicitNullValueDigitableLine; set { _explicitNullValueDigitableLine = value; AdditionalData?.Remove("digitable_line"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("digitable_line"); else _explicitNullProperties?.Remove("digitable_line"); } }
+        private string? _explicitNullValueDigitableLine = default!;
+#nullable restore
+#else
+        public string DigitableLine { get => _explicitNullValueDigitableLine; set { _explicitNullValueDigitableLine = value; AdditionalData?.Remove("digitable_line"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("digitable_line"); else _explicitNullProperties?.Remove("digitable_line"); } }
+        private string _explicitNullValueDigitableLine = default!;
 #endif
         /// <summary>The id property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -114,9 +126,10 @@ namespace Soenneker.Twilio.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(8)
             {
                 { "code", n => { Code = n.GetStringValue(); } },
+                { "digitable_line", n => { DigitableLine = n.GetStringValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "phone", n => { Phone = n.GetStringValue(); } },
                 { "title", n => { Title = n.GetStringValue(); } },
@@ -133,6 +146,7 @@ namespace Soenneker.Twilio.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("code", Code);
+            writer.WriteStringValue("digitable_line", DigitableLine);
             writer.WriteStringValue("id", Id);
             writer.WriteStringValue("phone", Phone);
             writer.WriteStringValue("title", Title);

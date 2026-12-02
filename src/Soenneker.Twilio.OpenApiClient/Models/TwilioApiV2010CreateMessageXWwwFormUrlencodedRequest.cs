@@ -258,7 +258,7 @@ namespace Soenneker.Twilio.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(26)
             {
                 { "AddressRetention", n => { var parsed = n.GetEnumValue<global::Soenneker.Twilio.OpenApiClient.Models.MessageEnumAddressRetention>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueAddressRetention = default; _explicitNullProperties?.Remove("AddressRetention"); AdditionalData["AddressRetention"] = unknown; } else { AddressRetention = parsed; AdditionalData.Remove("AddressRetention"); } } },
                 { "ApplicationSid", n => { ApplicationSid = n.GetStringValue(); } },

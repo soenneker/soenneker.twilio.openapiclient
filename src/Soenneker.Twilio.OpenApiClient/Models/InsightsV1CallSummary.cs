@@ -269,7 +269,7 @@ namespace Soenneker.Twilio.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(24)
             {
                 { "account_sid", n => { AccountSid = n.GetStringValue(); } },
                 { "agent_session_summaries", n => { AgentSessionSummaries = n.GetCollectionOfObjectValues<global::Soenneker.Twilio.OpenApiClient.Models.CallSummaryAgentSessionSummary>(global::Soenneker.Twilio.OpenApiClient.Models.CallSummaryAgentSessionSummary.CreateFromDiscriminatorValue)?.AsList(); } },

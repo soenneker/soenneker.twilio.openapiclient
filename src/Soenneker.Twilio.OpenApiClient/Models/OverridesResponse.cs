@@ -95,7 +95,7 @@ namespace Soenneker.Twilio.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(6)
             {
                 { "original_line_type", n => { var parsed = n.GetEnumValue<global::Soenneker.Twilio.OpenApiClient.Models.OverridesResponseOriginalLineType>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueOriginalLineType = default; _explicitNullProperties?.Remove("original_line_type"); AdditionalData["original_line_type"] = unknown; } else { OriginalLineType = parsed; AdditionalData.Remove("original_line_type"); } } },
                 { "overridden_by_account_sid", n => { OverriddenByAccountSid = n.GetStringValue(); } },
