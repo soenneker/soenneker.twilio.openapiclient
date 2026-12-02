@@ -138,7 +138,7 @@ namespace Soenneker.Twilio.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(9)
             {
                 { "channelSettings", n => { ChannelSettings = n.GetObjectValue<global::Soenneker.Twilio.OpenApiClient.Models.TwilioConversationsV2PatchConfigurationRequestChannelSettings>(global::Soenneker.Twilio.OpenApiClient.Models.TwilioConversationsV2PatchConfigurationRequestChannelSettings.CreateFromDiscriminatorValue); } },
                 { "conversationGroupingType", n => { var parsed = n.GetEnumValue<global::Soenneker.Twilio.OpenApiClient.Models.TwilioConversationsV2PatchConfigurationRequestConversationGroupingType>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueConversationGroupingType = default; _explicitNullProperties?.Remove("conversationGroupingType"); AdditionalData["conversationGroupingType"] = unknown; } else { ConversationGroupingType = parsed; AdditionalData.Remove("conversationGroupingType"); } } },

@@ -19,6 +19,10 @@ namespace Soenneker.Twilio.OpenApiClient.Models
         #pragma warning disable CS1591
         Rcs,
         #pragma warning restore CS1591
+        [EnumMember(Value = "EMAIL")]
+        #pragma warning disable CS1591
+        Email,
+        #pragma warning restore CS1591
         [EnumMember(Value = "WHATSAPP")]
         #pragma warning disable CS1591
         Whatsapp,

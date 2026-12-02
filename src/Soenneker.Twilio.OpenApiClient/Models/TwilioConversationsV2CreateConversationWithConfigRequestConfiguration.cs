@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.Twilio.OpenApiClient.Models
 {
     /// <summary>
-    /// Conversation configuration settings.
+    /// Conversation configuration settings. Without `configurationId`, `conversationGroupingType` and `memoryStoreId` are required. With `configurationId`, these settings override the Configuration&apos;s own for this Conversation only.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class TwilioConversationsV2CreateConversationWithConfigRequestConfiguration : IAdditionalDataHolder, IParsable
@@ -18,10 +18,20 @@ namespace Soenneker.Twilio.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
+            if (parseNode.GetChildNode("channelSettings") is null) { _explicitNullValueChannelSettings = default!; _explicitNullProperties?.Remove("channelSettings"); }
+            else if (parseNode.GetChildNode("channelSettings") is { } nullNodeChannelSettings && nullNodeChannelSettings.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ChannelSettings = null;
+            if (parseNode.GetChildNode("conversationGroupingType") is null) { _explicitNullValueConversationGroupingType = default!; _explicitNullProperties?.Remove("conversationGroupingType"); }
+            else if (parseNode.GetChildNode("conversationGroupingType") is { } nullNodeConversationGroupingType && nullNodeConversationGroupingType.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ConversationGroupingType = null;
             if (parseNode.GetChildNode("intelligenceConfigurationIds") is null) { _explicitNullValueIntelligenceConfigurationIds = default!; _explicitNullProperties?.Remove("intelligenceConfigurationIds"); }
             else if (parseNode.GetChildNode("intelligenceConfigurationIds") is { } nullNodeIntelligenceConfigurationIds && nullNodeIntelligenceConfigurationIds.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) IntelligenceConfigurationIds = null;
+            if (parseNode.GetChildNode("memoryExtractionEnabled") is null) { _explicitNullValueMemoryExtractionEnabled = default!; _explicitNullProperties?.Remove("memoryExtractionEnabled"); }
+            else if (parseNode.GetChildNode("memoryExtractionEnabled") is { } nullNodeMemoryExtractionEnabled && nullNodeMemoryExtractionEnabled.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) MemoryExtractionEnabled = null;
+            if (parseNode.GetChildNode("memoryStoreId") is null) { _explicitNullValueMemoryStoreId = default!; _explicitNullProperties?.Remove("memoryStoreId"); }
+            else if (parseNode.GetChildNode("memoryStoreId") is { } nullNodeMemoryStoreId && nullNodeMemoryStoreId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) MemoryStoreId = null;
             if (parseNode.GetChildNode("observationExtractionStrategyIds") is null) { _explicitNullValueObservationExtractionStrategyIds = default!; _explicitNullProperties?.Remove("observationExtractionStrategyIds"); }
             else if (parseNode.GetChildNode("observationExtractionStrategyIds") is { } nullNodeObservationExtractionStrategyIds && nullNodeObservationExtractionStrategyIds.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ObservationExtractionStrategyIds = null;
+            if (parseNode.GetChildNode("statusCallbacks") is null) { _explicitNullValueStatusCallbacks = default!; _explicitNullProperties?.Remove("statusCallbacks"); }
+            else if (parseNode.GetChildNode("statusCallbacks") is { } nullNodeStatusCallbacks && nullNodeStatusCallbacks.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) StatusCallbacks = null;
             if (parseNode.GetChildNode("traitExtractionStrategyIds") is null) { _explicitNullValueTraitExtractionStrategyIds = default!; _explicitNullProperties?.Remove("traitExtractionStrategyIds"); }
             else if (parseNode.GetChildNode("traitExtractionStrategyIds") is { } nullNodeTraitExtractionStrategyIds && nullNodeTraitExtractionStrategyIds.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) TraitExtractionStrategyIds = null;
             if (parseNode.GetChildNode("workflows") is null) { _explicitNullValueWorkflows = default!; _explicitNullProperties?.Remove("workflows"); }
@@ -30,6 +40,19 @@ namespace Soenneker.Twilio.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>Status timeouts by channel type. Capture rules can only be set on a Configuration.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Twilio.OpenApiClient.Models.TwilioConversationsV2CreateConversationWithConfigRequestConfigurationChannelSettings? ChannelSettings { get => _explicitNullValueChannelSettings; set { _explicitNullValueChannelSettings = value; AdditionalData?.Remove("channelSettings"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("channelSettings"); else _explicitNullProperties?.Remove("channelSettings"); } }
+        private global::Soenneker.Twilio.OpenApiClient.Models.TwilioConversationsV2CreateConversationWithConfigRequestConfigurationChannelSettings? _explicitNullValueChannelSettings = default!;
+#nullable restore
+#else
+        public global::Soenneker.Twilio.OpenApiClient.Models.TwilioConversationsV2CreateConversationWithConfigRequestConfigurationChannelSettings ChannelSettings { get => _explicitNullValueChannelSettings; set { _explicitNullValueChannelSettings = value; AdditionalData?.Remove("channelSettings"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("channelSettings"); else _explicitNullProperties?.Remove("channelSettings"); } }
+        private global::Soenneker.Twilio.OpenApiClient.Models.TwilioConversationsV2CreateConversationWithConfigRequestConfigurationChannelSettings _explicitNullValueChannelSettings = default!;
+#endif
+        /// <summary>Type of Conversation grouping strategy:- `GROUP_BY_PROFILE`: Groups Communications by resolved Profile from the Memory Store.  A Profile is looked up or created for `CUSTOMER` Participant types. All Communications from the same Profile are in the same Conversation, regardless of address or channel.- `GROUP_BY_PARTICIPANT_ADDRESSES`: Groups Communications by Participant addresses across all channels.  A customer using +18005550100 will be in the same Conversation whether they contact by SMS, WhatsApp, or RCS.- `GROUP_BY_PARTICIPANT_ADDRESSES_AND_CHANNEL_TYPE`: Groups Communications by both Participant addresses AND channel.  A customer using +18005550100 by SMS will be in a different Conversation than the same customer by Voice.</summary>
+        public global::Soenneker.Twilio.OpenApiClient.Models.TwilioConversationsV2CreateConversationWithConfigRequestConfigurationConversationGroupingType? ConversationGroupingType { get => _explicitNullValueConversationGroupingType; set { _explicitNullValueConversationGroupingType = value; AdditionalData?.Remove("conversationGroupingType"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("conversationGroupingType"); else _explicitNullProperties?.Remove("conversationGroupingType"); } }
+        private global::Soenneker.Twilio.OpenApiClient.Models.TwilioConversationsV2CreateConversationWithConfigRequestConfigurationConversationGroupingType? _explicitNullValueConversationGroupingType = default!;
         /// <summary>A list of Conversational Intelligence configuration IDs.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -40,6 +63,19 @@ namespace Soenneker.Twilio.OpenApiClient.Models
         public List<string> IntelligenceConfigurationIds { get => _explicitNullValueIntelligenceConfigurationIds; set { _explicitNullValueIntelligenceConfigurationIds = value; AdditionalData?.Remove("intelligenceConfigurationIds"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("intelligenceConfigurationIds"); else _explicitNullProperties?.Remove("intelligenceConfigurationIds"); } }
         private List<string> _explicitNullValueIntelligenceConfigurationIds = default!;
 #endif
+        /// <summary>Whether memory extraction is enabled for this Conversation. Without `configurationId`, defaults to false; with it, defaults to the Configuration&apos;s value.</summary>
+        public bool? MemoryExtractionEnabled { get => _explicitNullValueMemoryExtractionEnabled; set { _explicitNullValueMemoryExtractionEnabled = value; AdditionalData?.Remove("memoryExtractionEnabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("memoryExtractionEnabled"); else _explicitNullProperties?.Remove("memoryExtractionEnabled"); } }
+        private bool? _explicitNullValueMemoryExtractionEnabled = default!;
+        /// <summary>The memory store ID that Conversation Orchestrator uses for profile resolution.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? MemoryStoreId { get => _explicitNullValueMemoryStoreId; set { _explicitNullValueMemoryStoreId = value; AdditionalData?.Remove("memoryStoreId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("memoryStoreId"); else _explicitNullProperties?.Remove("memoryStoreId"); } }
+        private string? _explicitNullValueMemoryStoreId = default!;
+#nullable restore
+#else
+        public string MemoryStoreId { get => _explicitNullValueMemoryStoreId; set { _explicitNullValueMemoryStoreId = value; AdditionalData?.Remove("memoryStoreId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("memoryStoreId"); else _explicitNullProperties?.Remove("memoryStoreId"); } }
+        private string _explicitNullValueMemoryStoreId = default!;
+#endif
         /// <summary>A list of Observation Extraction Strategy IDs.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -49,6 +85,16 @@ namespace Soenneker.Twilio.OpenApiClient.Models
 #else
         public List<string> ObservationExtractionStrategyIds { get => _explicitNullValueObservationExtractionStrategyIds; set { _explicitNullValueObservationExtractionStrategyIds = value; AdditionalData?.Remove("observationExtractionStrategyIds"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("observationExtractionStrategyIds"); else _explicitNullProperties?.Remove("observationExtractionStrategyIds"); } }
         private List<string> _explicitNullValueObservationExtractionStrategyIds = default!;
+#endif
+        /// <summary>The webhook configurations for this Conversation. Overrides the Configuration&apos;s own.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Soenneker.Twilio.OpenApiClient.Models.TwilioConversationsV2CreateConversationWithConfigRequestConfigurationStatusCallbacksItem>? StatusCallbacks { get => _explicitNullValueStatusCallbacks; set { _explicitNullValueStatusCallbacks = value; AdditionalData?.Remove("statusCallbacks"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("statusCallbacks"); else _explicitNullProperties?.Remove("statusCallbacks"); } }
+        private List<global::Soenneker.Twilio.OpenApiClient.Models.TwilioConversationsV2CreateConversationWithConfigRequestConfigurationStatusCallbacksItem>? _explicitNullValueStatusCallbacks = default!;
+#nullable restore
+#else
+        public List<global::Soenneker.Twilio.OpenApiClient.Models.TwilioConversationsV2CreateConversationWithConfigRequestConfigurationStatusCallbacksItem> StatusCallbacks { get => _explicitNullValueStatusCallbacks; set { _explicitNullValueStatusCallbacks = value; AdditionalData?.Remove("statusCallbacks"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("statusCallbacks"); else _explicitNullProperties?.Remove("statusCallbacks"); } }
+        private List<global::Soenneker.Twilio.OpenApiClient.Models.TwilioConversationsV2CreateConversationWithConfigRequestConfigurationStatusCallbacksItem> _explicitNullValueStatusCallbacks = default!;
 #endif
         /// <summary>A list of Trait Extraction Strategy IDs.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -93,10 +139,15 @@ namespace Soenneker.Twilio.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(9)
             {
+                { "channelSettings", n => { ChannelSettings = n.GetObjectValue<global::Soenneker.Twilio.OpenApiClient.Models.TwilioConversationsV2CreateConversationWithConfigRequestConfigurationChannelSettings>(global::Soenneker.Twilio.OpenApiClient.Models.TwilioConversationsV2CreateConversationWithConfigRequestConfigurationChannelSettings.CreateFromDiscriminatorValue); } },
+                { "conversationGroupingType", n => { var parsed = n.GetEnumValue<global::Soenneker.Twilio.OpenApiClient.Models.TwilioConversationsV2CreateConversationWithConfigRequestConfigurationConversationGroupingType>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueConversationGroupingType = default; _explicitNullProperties?.Remove("conversationGroupingType"); AdditionalData["conversationGroupingType"] = unknown; } else { ConversationGroupingType = parsed; AdditionalData.Remove("conversationGroupingType"); } } },
                 { "intelligenceConfigurationIds", n => { IntelligenceConfigurationIds = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
+                { "memoryExtractionEnabled", n => { MemoryExtractionEnabled = n.GetBoolValue(); } },
+                { "memoryStoreId", n => { MemoryStoreId = n.GetStringValue(); } },
                 { "observationExtractionStrategyIds", n => { ObservationExtractionStrategyIds = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
+                { "statusCallbacks", n => { StatusCallbacks = n.GetCollectionOfObjectValues<global::Soenneker.Twilio.OpenApiClient.Models.TwilioConversationsV2CreateConversationWithConfigRequestConfigurationStatusCallbacksItem>(global::Soenneker.Twilio.OpenApiClient.Models.TwilioConversationsV2CreateConversationWithConfigRequestConfigurationStatusCallbacksItem.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "traitExtractionStrategyIds", n => { TraitExtractionStrategyIds = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "workflows", n => { Workflows = n.GetCollectionOfObjectValues<global::Soenneker.Twilio.OpenApiClient.Models.TwilioConversationsV2CreateConversationWithConfigRequestConfigurationWorkflowsItem>(global::Soenneker.Twilio.OpenApiClient.Models.TwilioConversationsV2CreateConversationWithConfigRequestConfigurationWorkflowsItem.CreateFromDiscriminatorValue)?.AsList(); } },
             };
@@ -108,8 +159,13 @@ namespace Soenneker.Twilio.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteObjectValue<global::Soenneker.Twilio.OpenApiClient.Models.TwilioConversationsV2CreateConversationWithConfigRequestConfigurationChannelSettings>("channelSettings", ChannelSettings);
+            writer.WriteEnumValue<global::Soenneker.Twilio.OpenApiClient.Models.TwilioConversationsV2CreateConversationWithConfigRequestConfigurationConversationGroupingType>("conversationGroupingType", ConversationGroupingType);
             writer.WriteCollectionOfPrimitiveValues<string>("intelligenceConfigurationIds", IntelligenceConfigurationIds);
+            writer.WriteBoolValue("memoryExtractionEnabled", MemoryExtractionEnabled);
+            writer.WriteStringValue("memoryStoreId", MemoryStoreId);
             writer.WriteCollectionOfPrimitiveValues<string>("observationExtractionStrategyIds", ObservationExtractionStrategyIds);
+            writer.WriteCollectionOfObjectValues<global::Soenneker.Twilio.OpenApiClient.Models.TwilioConversationsV2CreateConversationWithConfigRequestConfigurationStatusCallbacksItem>("statusCallbacks", StatusCallbacks);
             writer.WriteCollectionOfPrimitiveValues<string>("traitExtractionStrategyIds", TraitExtractionStrategyIds);
             writer.WriteCollectionOfObjectValues<global::Soenneker.Twilio.OpenApiClient.Models.TwilioConversationsV2CreateConversationWithConfigRequestConfigurationWorkflowsItem>("workflows", Workflows);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);

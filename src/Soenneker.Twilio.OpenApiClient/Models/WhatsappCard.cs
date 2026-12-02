@@ -107,7 +107,7 @@ namespace Soenneker.Twilio.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(5)
             {
                 { "actions", n => { Actions = n.GetCollectionOfObjectValues<global::Soenneker.Twilio.OpenApiClient.Models.CardAction>(global::Soenneker.Twilio.OpenApiClient.Models.CardAction.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "body", n => { Body = n.GetStringValue(); } },

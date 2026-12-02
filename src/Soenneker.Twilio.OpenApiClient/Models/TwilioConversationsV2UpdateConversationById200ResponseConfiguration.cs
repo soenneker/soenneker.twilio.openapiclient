@@ -36,6 +36,8 @@ namespace Soenneker.Twilio.OpenApiClient.Models
             else if (parseNode.GetChildNode("memoryStoreId") is { } nullNodeMemoryStoreId && nullNodeMemoryStoreId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) MemoryStoreId = null;
             if (parseNode.GetChildNode("observationExtractionStrategyIds") is null) { _explicitNullValueObservationExtractionStrategyIds = default!; _explicitNullProperties?.Remove("observationExtractionStrategyIds"); }
             else if (parseNode.GetChildNode("observationExtractionStrategyIds") is { } nullNodeObservationExtractionStrategyIds && nullNodeObservationExtractionStrategyIds.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ObservationExtractionStrategyIds = null;
+            if (parseNode.GetChildNode("redactionConfigurationId") is null) { _explicitNullValueRedactionConfigurationId = default!; _explicitNullProperties?.Remove("redactionConfigurationId"); }
+            else if (parseNode.GetChildNode("redactionConfigurationId") is { } nullNodeRedactionConfigurationId && nullNodeRedactionConfigurationId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RedactionConfigurationId = null;
             if (parseNode.GetChildNode("statusCallbacks") is null) { _explicitNullValueStatusCallbacks = default!; _explicitNullProperties?.Remove("statusCallbacks"); }
             else if (parseNode.GetChildNode("statusCallbacks") is { } nullNodeStatusCallbacks && nullNodeStatusCallbacks.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) StatusCallbacks = null;
             if (parseNode.GetChildNode("traitExtractionStrategyIds") is null) { _explicitNullValueTraitExtractionStrategyIds = default!; _explicitNullProperties?.Remove("traitExtractionStrategyIds"); }
@@ -120,6 +122,16 @@ namespace Soenneker.Twilio.OpenApiClient.Models
         public List<string> ObservationExtractionStrategyIds { get => _explicitNullValueObservationExtractionStrategyIds; set { _explicitNullValueObservationExtractionStrategyIds = value; AdditionalData?.Remove("observationExtractionStrategyIds"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("observationExtractionStrategyIds"); else _explicitNullProperties?.Remove("observationExtractionStrategyIds"); } }
         private List<string> _explicitNullValueObservationExtractionStrategyIds = default!;
 #endif
+        /// <summary>The ID of the redaction configuration applied to communications in this configuration&apos;s conversations.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? RedactionConfigurationId { get => _explicitNullValueRedactionConfigurationId; set { _explicitNullValueRedactionConfigurationId = value; AdditionalData?.Remove("redactionConfigurationId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("redactionConfigurationId"); else _explicitNullProperties?.Remove("redactionConfigurationId"); } }
+        private string? _explicitNullValueRedactionConfigurationId = default!;
+#nullable restore
+#else
+        public string RedactionConfigurationId { get => _explicitNullValueRedactionConfigurationId; set { _explicitNullValueRedactionConfigurationId = value; AdditionalData?.Remove("redactionConfigurationId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("redactionConfigurationId"); else _explicitNullProperties?.Remove("redactionConfigurationId"); } }
+        private string _explicitNullValueRedactionConfigurationId = default!;
+#endif
         /// <summary>List of default webhook configurations applied to Conversations under this Configuration.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -164,7 +176,7 @@ namespace Soenneker.Twilio.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(12)
             {
                 { "channelSettings", n => { ChannelSettings = n.GetObjectValue<global::Soenneker.Twilio.OpenApiClient.Models.TwilioConversationsV2UpdateConversationById200ResponseConfigurationChannelSettings>(global::Soenneker.Twilio.OpenApiClient.Models.TwilioConversationsV2UpdateConversationById200ResponseConfigurationChannelSettings.CreateFromDiscriminatorValue); } },
                 { "conversationGroupingType", n => { var parsed = n.GetEnumValue<global::Soenneker.Twilio.OpenApiClient.Models.ConversationsV2ConversationGroupingType>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueConversationGroupingType = default; _explicitNullProperties?.Remove("conversationGroupingType"); AdditionalData["conversationGroupingType"] = unknown; } else { ConversationGroupingType = parsed; AdditionalData.Remove("conversationGroupingType"); } } },
@@ -175,6 +187,7 @@ namespace Soenneker.Twilio.OpenApiClient.Models
                 { "memoryExtractionEnabled", n => { MemoryExtractionEnabled = n.GetBoolValue(); } },
                 { "memoryStoreId", n => { MemoryStoreId = n.GetStringValue(); } },
                 { "observationExtractionStrategyIds", n => { ObservationExtractionStrategyIds = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
+                { "redactionConfigurationId", n => { RedactionConfigurationId = n.GetStringValue(); } },
                 { "statusCallbacks", n => { StatusCallbacks = n.GetCollectionOfObjectValues<global::Soenneker.Twilio.OpenApiClient.Models.ConversationsV2StatusCallbackConfig>(global::Soenneker.Twilio.OpenApiClient.Models.ConversationsV2StatusCallbackConfig.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "traitExtractionStrategyIds", n => { TraitExtractionStrategyIds = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
             };
@@ -195,6 +208,7 @@ namespace Soenneker.Twilio.OpenApiClient.Models
             writer.WriteBoolValue("memoryExtractionEnabled", MemoryExtractionEnabled);
             writer.WriteStringValue("memoryStoreId", MemoryStoreId);
             writer.WriteCollectionOfPrimitiveValues<string>("observationExtractionStrategyIds", ObservationExtractionStrategyIds);
+            writer.WriteStringValue("redactionConfigurationId", RedactionConfigurationId);
             writer.WriteCollectionOfObjectValues<global::Soenneker.Twilio.OpenApiClient.Models.ConversationsV2StatusCallbackConfig>("statusCallbacks", StatusCallbacks);
             writer.WriteCollectionOfPrimitiveValues<string>("traitExtractionStrategyIds", TraitExtractionStrategyIds);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);

@@ -121,7 +121,7 @@ namespace Soenneker.Twilio.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(7)
             {
                 { "chat_service_sid", n => { ChatServiceSid = n.GetStringValue(); } },
                 { "default_chat_service_role_sid", n => { DefaultChatServiceRoleSid = n.GetStringValue(); } },

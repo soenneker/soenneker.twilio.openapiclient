@@ -19,6 +19,8 @@ namespace Soenneker.Twilio.OpenApiClient.Models
         {
             if (parseNode.GetChildNode("allow_category_change") is null) { _explicitNullValueAllowCategoryChange = default!; _explicitNullProperties?.Remove("allow_category_change"); }
             else if (parseNode.GetChildNode("allow_category_change") is { } nullNodeAllowCategoryChange && nullNodeAllowCategoryChange.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AllowCategoryChange = null;
+            if (parseNode.GetChildNode("bid_amount") is null) { _explicitNullValueBidAmount = default!; _explicitNullProperties?.Remove("bid_amount"); }
+            else if (parseNode.GetChildNode("bid_amount") is { } nullNodeBidAmount && nullNodeBidAmount.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) BidAmount = null;
             if (parseNode.GetChildNode("category") is null) { _explicitNullValueCategory = default!; _explicitNullProperties?.Remove("category"); }
             else if (parseNode.GetChildNode("category") is { } nullNodeCategory && nullNodeCategory.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Category = null;
             if (parseNode.GetChildNode("content_type") is null) { _explicitNullValueContentType = default!; _explicitNullProperties?.Remove("content_type"); }
@@ -38,6 +40,9 @@ namespace Soenneker.Twilio.OpenApiClient.Models
         /// <summary>The allow_category_change property</summary>
         public bool? AllowCategoryChange { get => _explicitNullValueAllowCategoryChange; set { _explicitNullValueAllowCategoryChange = value; AdditionalData?.Remove("allow_category_change"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("allow_category_change"); else _explicitNullProperties?.Remove("allow_category_change"); } }
         private bool? _explicitNullValueAllowCategoryChange = default!;
+        /// <summary>Maximum price per 1,000 message deliveries, expressed in the WABA currency&apos;s smallest unit (cents for USD). Only set for MARKETING templates onboarded to Max Pricing.</summary>
+        public int? BidAmount { get => _explicitNullValueBidAmount; set { _explicitNullValueBidAmount = value; AdditionalData?.Remove("bid_amount"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("bid_amount"); else _explicitNullProperties?.Remove("bid_amount"); } }
+        private int? _explicitNullValueBidAmount = default!;
         /// <summary>The category property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -114,9 +119,10 @@ namespace Soenneker.Twilio.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(8)
             {
                 { "allow_category_change", n => { AllowCategoryChange = n.GetBoolValue(); } },
+                { "bid_amount", n => { BidAmount = n.GetIntValue(); } },
                 { "category", n => { Category = n.GetStringValue(); } },
                 { "content_type", n => { ContentType = n.GetStringValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
@@ -133,6 +139,7 @@ namespace Soenneker.Twilio.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteBoolValue("allow_category_change", AllowCategoryChange);
+            writer.WriteIntValue("bid_amount", BidAmount);
             writer.WriteStringValue("category", Category);
             writer.WriteStringValue("content_type", ContentType);
             writer.WriteStringValue("name", Name);

@@ -28,5 +28,17 @@ namespace Soenneker.Twilio.OpenApiClient.Models
         #pragma warning disable CS1591
         VoiceCall,
         #pragma warning restore CS1591
+        [EnumMember(Value = "PIX")]
+        #pragma warning disable CS1591
+        Pix,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "BOLETO")]
+        #pragma warning disable CS1591
+        Boleto,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "PAYMENT_LINK")]
+        #pragma warning disable CS1591
+        PaymentLink,
+        #pragma warning restore CS1591
     }
 }

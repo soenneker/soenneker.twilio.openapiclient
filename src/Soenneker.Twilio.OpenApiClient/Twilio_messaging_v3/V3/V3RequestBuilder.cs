@@ -3,6 +3,7 @@
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions;
 using Soenneker.Twilio.OpenApiClient.Twilio_messaging_v3.V3.Indicators;
+using Soenneker.Twilio.OpenApiClient.Twilio_messaging_v3.V3.MessageCostEstimate;
 using System.Collections.Generic;
 using System.IO;
 using System.Threading.Tasks;
@@ -19,6 +20,11 @@ namespace Soenneker.Twilio.OpenApiClient.Twilio_messaging_v3.V3
         public global::Soenneker.Twilio.OpenApiClient.Twilio_messaging_v3.V3.Indicators.IndicatorsRequestBuilder Indicators
         {
             get => new global::Soenneker.Twilio.OpenApiClient.Twilio_messaging_v3.V3.Indicators.IndicatorsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>Returns the estimated cost and delivery range for a WhatsApp marketing send at a series of bid levels, for the WhatsApp Business Account resolved from the calling account.</summary>
+        public global::Soenneker.Twilio.OpenApiClient.Twilio_messaging_v3.V3.MessageCostEstimate.MessageCostEstimateRequestBuilder MessageCostEstimate
+        {
+            get => new global::Soenneker.Twilio.OpenApiClient.Twilio_messaging_v3.V3.MessageCostEstimate.MessageCostEstimateRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Twilio.OpenApiClient.Twilio_messaging_v3.V3.V3RequestBuilder"/> and sets the default values.

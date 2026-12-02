@@ -124,7 +124,7 @@ namespace Soenneker.Twilio.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(9)
             {
                 { "authorized_connect_apps", n => { AuthorizedConnectApps = n.GetCollectionOfObjectValues<global::Soenneker.Twilio.OpenApiClient.Models.ApiV2010AccountAuthorizedConnectApp>(global::Soenneker.Twilio.OpenApiClient.Models.ApiV2010AccountAuthorizedConnectApp.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "end", n => { End = n.GetIntValue(); } },

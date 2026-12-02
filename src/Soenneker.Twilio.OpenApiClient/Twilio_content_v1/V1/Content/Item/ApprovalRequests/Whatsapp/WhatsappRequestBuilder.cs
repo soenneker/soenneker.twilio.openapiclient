@@ -34,6 +34,26 @@ namespace Soenneker.Twilio.OpenApiClient.Twilio_content_v1.V1.Content.Item.Appro
         {
         }
         /// <summary>
+        /// Update the optimization spec (bid amount) of a ContentApprovalRequest for a content item
+        /// </summary>
+        /// <returns>A <see cref="global::Soenneker.Twilio.OpenApiClient.Models.ContentV1ContentApprovalCreate"/></returns>
+        /// <param name="body">Content approval update request body. Only bid_amount can be updated.</param>
+        /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
+        /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public async Task<global::Soenneker.Twilio.OpenApiClient.Models.ContentV1ContentApprovalCreate?> PatchAsync(global::Soenneker.Twilio.OpenApiClient.Models.ContentApprovalUpdateRequest body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        {
+#nullable restore
+#else
+        public async Task<global::Soenneker.Twilio.OpenApiClient.Models.ContentV1ContentApprovalCreate> PatchAsync(global::Soenneker.Twilio.OpenApiClient.Models.ContentApprovalUpdateRequest body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        {
+#endif
+            if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
+            var requestInfo = ToPatchRequestInformation(body, requestConfiguration);
+            return await RequestAdapter.SendAsync<global::Soenneker.Twilio.OpenApiClient.Models.ContentV1ContentApprovalCreate>(requestInfo, global::Soenneker.Twilio.OpenApiClient.Models.ContentV1ContentApprovalCreate.CreateFromDiscriminatorValue, new global::System.Collections.Generic.Dictionary<string, global::Microsoft.Kiota.Abstractions.Serialization.ParsableFactory<global::Microsoft.Kiota.Abstractions.Serialization.IParsable>> { { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue }, { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue } }, cancellationToken).ConfigureAwait(false);
+        }
+        /// <summary>
         /// Create a ContentApprovalRequest for a content item
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Twilio.OpenApiClient.Models.ContentV1ContentApprovalCreate"/></returns>
@@ -52,6 +72,28 @@ namespace Soenneker.Twilio.OpenApiClient.Twilio_content_v1.V1.Content.Item.Appro
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPostRequestInformation(body, requestConfiguration);
             return await RequestAdapter.SendAsync<global::Soenneker.Twilio.OpenApiClient.Models.ContentV1ContentApprovalCreate>(requestInfo, global::Soenneker.Twilio.OpenApiClient.Models.ContentV1ContentApprovalCreate.CreateFromDiscriminatorValue, new global::System.Collections.Generic.Dictionary<string, global::Microsoft.Kiota.Abstractions.Serialization.ParsableFactory<global::Microsoft.Kiota.Abstractions.Serialization.IParsable>> { { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue }, { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue } }, cancellationToken).ConfigureAwait(false);
+        }
+        /// <summary>
+        /// Update the optimization spec (bid amount) of a ContentApprovalRequest for a content item
+        /// </summary>
+        /// <returns>A <see cref="RequestInformation"/></returns>
+        /// <param name="body">Content approval update request body. Only bid_amount can be updated.</param>
+        /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public RequestInformation ToPatchRequestInformation(global::Soenneker.Twilio.OpenApiClient.Models.ContentApprovalUpdateRequest body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
+        {
+#nullable restore
+#else
+        public RequestInformation ToPatchRequestInformation(global::Soenneker.Twilio.OpenApiClient.Models.ContentApprovalUpdateRequest body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default)
+        {
+#endif
+            if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
+            var requestInfo = new RequestInformation(Method.PATCH, global::Soenneker.OpenApi.Generated.OpenApiServiceRoutes.Resolve(UrlTemplate, RequestAdapter.BaseUrl, "https://content.twilio.com", "/twilio_content_v1/v1/Content/{contentSid}/ApprovalRequests/whatsapp", PathParameters.ContainsKey("request-raw-url")), PathParameters);
+            requestInfo.Configure(requestConfiguration);
+            requestInfo.Headers.TryAdd("Accept", "application/json");
+            requestInfo.SetContentFromParsable(RequestAdapter, "application/json", body);
+            return requestInfo;
         }
         /// <summary>
         /// Create a ContentApprovalRequest for a content item

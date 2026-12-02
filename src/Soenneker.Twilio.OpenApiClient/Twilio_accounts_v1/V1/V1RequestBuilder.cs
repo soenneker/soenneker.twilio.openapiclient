@@ -3,6 +3,7 @@
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions;
 using Soenneker.Twilio.OpenApiClient.Twilio_accounts_v1.V1.AuthTokens;
+using Soenneker.Twilio.OpenApiClient.Twilio_accounts_v1.V1.ComplianceSignals;
 using Soenneker.Twilio.OpenApiClient.Twilio_accounts_v1.V1.Consents;
 using Soenneker.Twilio.OpenApiClient.Twilio_accounts_v1.V1.Contacts;
 using Soenneker.Twilio.OpenApiClient.Twilio_accounts_v1.V1.Credentials;
@@ -24,6 +25,11 @@ namespace Soenneker.Twilio.OpenApiClient.Twilio_accounts_v1.V1
         public global::Soenneker.Twilio.OpenApiClient.Twilio_accounts_v1.V1.AuthTokens.AuthTokensRequestBuilder AuthTokens
         {
             get => new global::Soenneker.Twilio.OpenApiClient.Twilio_accounts_v1.V1.AuthTokens.AuthTokensRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The ComplianceSignals property</summary>
+        public global::Soenneker.Twilio.OpenApiClient.Twilio_accounts_v1.V1.ComplianceSignals.ComplianceSignalsRequestBuilder ComplianceSignals
+        {
+            get => new global::Soenneker.Twilio.OpenApiClient.Twilio_accounts_v1.V1.ComplianceSignals.ComplianceSignalsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The Consents property</summary>
         public global::Soenneker.Twilio.OpenApiClient.Twilio_accounts_v1.V1.Consents.ConsentsRequestBuilder Consents

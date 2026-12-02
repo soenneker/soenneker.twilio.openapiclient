@@ -132,7 +132,7 @@ namespace Soenneker.Twilio.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(12)
             {
                 { "AnnounceMethod", n => { var parsed = n.GetEnumValue<global::Soenneker.Twilio.OpenApiClient.Models.TwilioApiV2010UpdateParticipantXWwwFormUrlencodedRequestAnnounceMethod>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueAnnounceMethod = default; _explicitNullProperties?.Remove("AnnounceMethod"); AdditionalData["AnnounceMethod"] = unknown; } else { AnnounceMethod = parsed; AdditionalData.Remove("AnnounceMethod"); } } },
                 { "AnnounceUrl", n => { AnnounceUrl = n.GetStringValue(); } },

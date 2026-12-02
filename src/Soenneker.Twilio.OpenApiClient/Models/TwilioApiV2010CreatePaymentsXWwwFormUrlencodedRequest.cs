@@ -197,7 +197,7 @@ namespace Soenneker.Twilio.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(18)
             {
                 { "BankAccountType", n => { var parsed = n.GetEnumValue<global::Soenneker.Twilio.OpenApiClient.Models.PaymentsEnumBankAccountType>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueBankAccountType = default; _explicitNullProperties?.Remove("BankAccountType"); AdditionalData["BankAccountType"] = unknown; } else { BankAccountType = parsed; AdditionalData.Remove("BankAccountType"); } } },
                 { "ChargeAmount", n => { ChargeAmount = n.GetDoubleValue(); } },

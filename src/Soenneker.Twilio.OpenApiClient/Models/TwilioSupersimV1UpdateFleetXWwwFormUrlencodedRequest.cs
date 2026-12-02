@@ -107,7 +107,7 @@ namespace Soenneker.Twilio.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(7)
             {
                 { "DataLimit", n => { DataLimit = n.GetIntValue(); } },
                 { "IpCommandsMethod", n => { var parsed = n.GetEnumValue<global::Soenneker.Twilio.OpenApiClient.Models.TwilioSupersimV1UpdateFleetXWwwFormUrlencodedRequestIpCommandsMethod>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueIpCommandsMethod = default; _explicitNullProperties?.Remove("IpCommandsMethod"); AdditionalData["IpCommandsMethod"] = unknown; } else { IpCommandsMethod = parsed; AdditionalData.Remove("IpCommandsMethod"); } } },

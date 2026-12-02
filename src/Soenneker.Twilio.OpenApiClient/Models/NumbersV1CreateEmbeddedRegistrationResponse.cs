@@ -167,7 +167,7 @@ namespace Soenneker.Twilio.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(12)
             {
                 { "comments", n => { Comments = n.GetStringValue(); } },
                 { "data", n => { Data = n.GetObjectValue<global::Soenneker.Twilio.OpenApiClient.Models.NumbersV1CreateEmbeddedRegistrationResponseDataProperty>(global::Soenneker.Twilio.OpenApiClient.Models.NumbersV1CreateEmbeddedRegistrationResponseDataProperty.CreateFromDiscriminatorValue); } },

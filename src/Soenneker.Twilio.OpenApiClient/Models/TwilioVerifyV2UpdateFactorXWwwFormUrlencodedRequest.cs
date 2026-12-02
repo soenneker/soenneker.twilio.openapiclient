@@ -124,7 +124,7 @@ namespace Soenneker.Twilio.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(9)
             {
                 { "AuthPayload", n => { AuthPayload = n.GetStringValue(); } },
                 { "Config.Alg", n => { var parsed = n.GetEnumValue<global::Soenneker.Twilio.OpenApiClient.Models.FactorEnumTotpAlgorithms>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueConfigAlg = default; _explicitNullProperties?.Remove("Config.Alg"); AdditionalData["Config.Alg"] = unknown; } else { ConfigAlg = parsed; AdditionalData.Remove("Config.Alg"); } } },

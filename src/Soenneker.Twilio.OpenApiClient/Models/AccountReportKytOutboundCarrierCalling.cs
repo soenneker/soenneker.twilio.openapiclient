@@ -118,7 +118,7 @@ namespace Soenneker.Twilio.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(9)
             {
                 { "blocked_calls_by_carrier", n => { BlockedCallsByCarrier = n.GetCollectionOfObjectValues<global::Soenneker.Twilio.OpenApiClient.Models.CountyCarrierValue>(global::Soenneker.Twilio.OpenApiClient.Models.CountyCarrierValue.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "branded_calling", n => { BrandedCalling = n.GetObjectValue<global::Soenneker.Twilio.OpenApiClient.Models.BrandedCalling>(global::Soenneker.Twilio.OpenApiClient.Models.BrandedCalling.CreateFromDiscriminatorValue); } },

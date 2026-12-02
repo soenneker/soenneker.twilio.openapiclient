@@ -105,7 +105,7 @@ namespace Soenneker.Twilio.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(8)
             {
                 { "CnamLookupEnabled", n => { CnamLookupEnabled = n.GetBoolValue(); } },
                 { "DisasterRecoveryMethod", n => { var parsed = n.GetEnumValue<global::Soenneker.Twilio.OpenApiClient.Models.TwilioTrunkingV1UpdateTrunkXWwwFormUrlencodedRequestDisasterRecoveryMethod>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueDisasterRecoveryMethod = default; _explicitNullProperties?.Remove("DisasterRecoveryMethod"); AdditionalData["DisasterRecoveryMethod"] = unknown; } else { DisasterRecoveryMethod = parsed; AdditionalData.Remove("DisasterRecoveryMethod"); } } },

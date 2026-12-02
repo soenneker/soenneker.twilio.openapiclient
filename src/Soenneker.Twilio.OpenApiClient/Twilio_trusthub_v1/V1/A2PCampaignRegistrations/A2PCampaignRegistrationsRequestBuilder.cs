@@ -19,7 +19,7 @@ namespace Soenneker.Twilio.OpenApiClient.Twilio_trusthub_v1.V1.A2PCampaignRegist
     public partial class A2PCampaignRegistrationsRequestBuilder : BaseRequestBuilder
     {
         /// <summary>Gets an item from the Soenneker.Twilio.OpenApiClient.twilio_trusthub_v1.v1.A2PCampaignRegistrations.item collection</summary>
-        /// <param name="position">The unique identifier for the A2P Campaign Registration. This can be either an A2P Campaign Registration ID (formatted `tri1.us1.account.AC.../registration.BU...`) returned from the Initialize Campaign endpoint, or a Messaging Service SID (`MG...`) for campaigns created outside the embeddable.</param>
+        /// <param name="position">The unique identifier for the A2P Campaign Registration. This is the A2P Campaign Registration ID (formatted `tri1.us1.account.AC.../registration.BU...`) returned in the `id` field when the campaign registration was created. For a campaign in FAILED status, use the Messaging Service SID (`MG...`) of the campaign instead.</param>
         /// <returns>A <see cref="global::Soenneker.Twilio.OpenApiClient.Twilio_trusthub_v1.V1.A2PCampaignRegistrations.Item.A2PCampaignRegistrationsItemRequestBuilder"/></returns>
         public global::Soenneker.Twilio.OpenApiClient.Twilio_trusthub_v1.V1.A2PCampaignRegistrations.Item.A2PCampaignRegistrationsItemRequestBuilder this[string position]
         {

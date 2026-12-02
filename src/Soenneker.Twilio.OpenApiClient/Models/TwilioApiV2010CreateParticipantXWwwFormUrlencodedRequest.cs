@@ -631,7 +631,7 @@ namespace Soenneker.Twilio.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(60)
             {
                 { "AmdStatusCallback", n => { AmdStatusCallback = n.GetStringValue(); } },
                 { "AmdStatusCallbackMethod", n => { var parsed = n.GetEnumValue<global::Soenneker.Twilio.OpenApiClient.Models.TwilioApiV2010CreateParticipantXWwwFormUrlencodedRequestAmdStatusCallbackMethod>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueAmdStatusCallbackMethod = default; _explicitNullProperties?.Remove("AmdStatusCallbackMethod"); AdditionalData["AmdStatusCallbackMethod"] = unknown; } else { AmdStatusCallbackMethod = parsed; AdditionalData.Remove("AmdStatusCallbackMethod"); } } },

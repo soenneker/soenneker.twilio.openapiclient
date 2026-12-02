@@ -167,7 +167,7 @@ namespace Soenneker.Twilio.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(12)
             {
                 { "external_porting_vendor_phone_number_id", n => { ExternalPortingVendorPhoneNumberId = n.GetStringValue(); } },
                 { "not_portability_reason", n => { NotPortabilityReason = n.GetStringValue(); } },

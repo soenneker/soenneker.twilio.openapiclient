@@ -85,7 +85,7 @@ namespace Soenneker.Twilio.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(4)
             {
                 { "form_meta", n => { FormMeta = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
                 { "form_type", n => { var parsed = n.GetEnumValue<global::Soenneker.Twilio.OpenApiClient.Models.FormEnumFormTypes>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueFormType = default; _explicitNullProperties?.Remove("form_type"); AdditionalData["form_type"] = unknown; } else { FormType = parsed; AdditionalData.Remove("form_type"); } } },

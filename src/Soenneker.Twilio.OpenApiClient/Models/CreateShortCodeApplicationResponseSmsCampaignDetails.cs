@@ -242,7 +242,7 @@ namespace Soenneker.Twilio.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(17)
             {
                 { "avg_monthly_messages_received_from_subscribers", n => { AvgMonthlyMessagesReceivedFromSubscribers = n.GetStringValue(); } },
                 { "avg_monthly_messages_sent_to_each_subscriber", n => { AvgMonthlyMessagesSentToEachSubscriber = n.GetStringValue(); } },

@@ -152,7 +152,7 @@ namespace Soenneker.Twilio.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(9)
             {
                 { "configuration", n => { Configuration = n.GetObjectValue<global::Soenneker.Twilio.OpenApiClient.Models.MarketplaceV1ModuleDataManagementConfigurationProperty>(global::Soenneker.Twilio.OpenApiClient.Models.MarketplaceV1ModuleDataManagementConfigurationProperty.CreateFromDiscriminatorValue); } },
                 { "description", n => { Description = n.GetObjectValue<global::Soenneker.Twilio.OpenApiClient.Models.MarketplaceV1ModuleDataManagementDescriptionProperty>(global::Soenneker.Twilio.OpenApiClient.Models.MarketplaceV1ModuleDataManagementDescriptionProperty.CreateFromDiscriminatorValue); } },
