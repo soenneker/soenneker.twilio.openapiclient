@@ -6,6 +6,7 @@ using Microsoft.Kiota.Abstractions;
 using Soenneker.Twilio.OpenApiClient.Models;
 using Soenneker.Twilio.OpenApiClient.Twilio_conversations_v2.V2.Conversations.Item.Actions;
 using Soenneker.Twilio.OpenApiClient.Twilio_conversations_v2.V2.Conversations.Item.Communications;
+using Soenneker.Twilio.OpenApiClient.Twilio_conversations_v2.V2.Conversations.Item.Contexts;
 using Soenneker.Twilio.OpenApiClient.Twilio_conversations_v2.V2.Conversations.Item.Participants;
 using System.Collections.Generic;
 using System.IO;
@@ -29,6 +30,11 @@ namespace Soenneker.Twilio.OpenApiClient.Twilio_conversations_v2.V2.Conversation
         public global::Soenneker.Twilio.OpenApiClient.Twilio_conversations_v2.V2.Conversations.Item.Communications.CommunicationsRequestBuilder Communications
         {
             get => new global::Soenneker.Twilio.OpenApiClient.Twilio_conversations_v2.V2.Conversations.Item.Communications.CommunicationsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The Contexts property</summary>
+        public global::Soenneker.Twilio.OpenApiClient.Twilio_conversations_v2.V2.Conversations.Item.Contexts.ContextsRequestBuilder Contexts
+        {
+            get => new global::Soenneker.Twilio.OpenApiClient.Twilio_conversations_v2.V2.Conversations.Item.Contexts.ContextsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The Participants property</summary>
         public global::Soenneker.Twilio.OpenApiClient.Twilio_conversations_v2.V2.Conversations.Item.Participants.ParticipantsRequestBuilder Participants

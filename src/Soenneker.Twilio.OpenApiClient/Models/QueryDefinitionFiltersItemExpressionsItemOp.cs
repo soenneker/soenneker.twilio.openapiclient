@@ -36,5 +36,13 @@ namespace Soenneker.Twilio.OpenApiClient.Models
         #pragma warning disable CS1591
         InValue,
         #pragma warning restore CS1591
+        [EnumMember(Value = "CONTAINS")]
+        #pragma warning disable CS1591
+        Contains,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "NOT_CONTAINS")]
+        #pragma warning disable CS1591
+        NotContains,
+        #pragma warning restore CS1591
     }
 }

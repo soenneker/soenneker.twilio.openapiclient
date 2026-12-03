@@ -43,6 +43,8 @@ namespace Soenneker.Twilio.OpenApiClient.Models
             else if (parseNode.GetChildNode("RateLimits") is { } nullNodeRateLimits && nullNodeRateLimits.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RateLimits = null;
             if (parseNode.GetChildNode("RiskCheck") is null) { _explicitNullValueRiskCheck = default!; _explicitNullProperties?.Remove("RiskCheck"); }
             else if (parseNode.GetChildNode("RiskCheck") is { } nullNodeRiskCheck && nullNodeRiskCheck.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RiskCheck = null;
+            if (parseNode.GetChildNode("Risk.TelemetryId") is null) { _explicitNullValueRiskTelemetryId = default!; _explicitNullProperties?.Remove("Risk.TelemetryId"); }
+            else if (parseNode.GetChildNode("Risk.TelemetryId") is { } nullNodeRiskTelemetryId && nullNodeRiskTelemetryId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RiskTelemetryId = null;
             if (parseNode.GetChildNode("SendDigits") is null) { _explicitNullValueSendDigits = default!; _explicitNullProperties?.Remove("SendDigits"); }
             else if (parseNode.GetChildNode("SendDigits") is { } nullNodeSendDigits && nullNodeSendDigits.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SendDigits = null;
             if (parseNode.GetChildNode("Tags") is null) { _explicitNullValueTags = default!; _explicitNullProperties?.Remove("Tags"); }
@@ -176,6 +178,16 @@ namespace Soenneker.Twilio.OpenApiClient.Models
         /// <summary>Risk_check overrides Fraud Prevention measures like Fraud Guard, Geo Permissions etc per verification attempt basis, allowing Verify to block traffic considered fraudulent if enabled or bypass active protections if disabled. Can be: `enable`(default) or `disable`. For SMS channel only.</summary>
         public global::Soenneker.Twilio.OpenApiClient.Models.VerificationEnumRiskCheck? RiskCheck { get => _explicitNullValueRiskCheck; set { _explicitNullValueRiskCheck = value; AdditionalData?.Remove("RiskCheck"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("RiskCheck"); else _explicitNullProperties?.Remove("RiskCheck"); } }
         private global::Soenneker.Twilio.OpenApiClient.Models.VerificationEnumRiskCheck? _explicitNullValueRiskCheck = default!;
+        /// <summary>The device telemetry identifier produced by the Twilio device fingerprinting SDK for the session requesting the verification. When provided, Verify requests a device risk evaluation before sending the verification and returns its outcome in `risk_response`. Each value can be evaluated only once, so a new one is required for every request, including resends; a reused value is blocked. **This value should not contain PII.**</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? RiskTelemetryId { get => _explicitNullValueRiskTelemetryId; set { _explicitNullValueRiskTelemetryId = value; AdditionalData?.Remove("Risk.TelemetryId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("Risk.TelemetryId"); else _explicitNullProperties?.Remove("Risk.TelemetryId"); } }
+        private string? _explicitNullValueRiskTelemetryId = default!;
+#nullable restore
+#else
+        public string RiskTelemetryId { get => _explicitNullValueRiskTelemetryId; set { _explicitNullValueRiskTelemetryId = value; AdditionalData?.Remove("Risk.TelemetryId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("Risk.TelemetryId"); else _explicitNullProperties?.Remove("Risk.TelemetryId"); } }
+        private string _explicitNullValueRiskTelemetryId = default!;
+#endif
         /// <summary>The digits to send after a phone call is answered, for example, to dial an extension. For more information, see the Programmable Voice documentation of [sendDigits](https://www.twilio.com/docs/voice/twiml/number#attributes-sendDigits).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -259,7 +271,7 @@ namespace Soenneker.Twilio.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(19)
+            return new Dictionary<string, Action<IParseNode>>(20)
             {
                 { "Amount", n => { Amount = n.GetStringValue(); } },
                 { "AppHash", n => { AppHash = n.GetStringValue(); } },
@@ -274,6 +286,7 @@ namespace Soenneker.Twilio.OpenApiClient.Models
                 { "Payee", n => { Payee = n.GetStringValue(); } },
                 { "RateLimits", n => { RateLimits = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
                 { "RiskCheck", n => { var parsed = n.GetEnumValue<global::Soenneker.Twilio.OpenApiClient.Models.VerificationEnumRiskCheck>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueRiskCheck = default; _explicitNullProperties?.Remove("RiskCheck"); AdditionalData["RiskCheck"] = unknown; } else { RiskCheck = parsed; AdditionalData.Remove("RiskCheck"); } } },
+                { "Risk.TelemetryId", n => { RiskTelemetryId = n.GetStringValue(); } },
                 { "SendDigits", n => { SendDigits = n.GetStringValue(); } },
                 { "Tags", n => { Tags = n.GetStringValue(); } },
                 { "TemplateCustomSubstitutions", n => { TemplateCustomSubstitutions = n.GetStringValue(); } },
@@ -302,6 +315,7 @@ namespace Soenneker.Twilio.OpenApiClient.Models
             writer.WriteStringValue("Payee", Payee);
             writer.WriteObjectValue<UntypedNode>("RateLimits", RateLimits);
             writer.WriteEnumValue<global::Soenneker.Twilio.OpenApiClient.Models.VerificationEnumRiskCheck>("RiskCheck", RiskCheck);
+            writer.WriteStringValue("Risk.TelemetryId", RiskTelemetryId);
             writer.WriteStringValue("SendDigits", SendDigits);
             writer.WriteStringValue("Tags", Tags);
             writer.WriteStringValue("TemplateCustomSubstitutions", TemplateCustomSubstitutions);

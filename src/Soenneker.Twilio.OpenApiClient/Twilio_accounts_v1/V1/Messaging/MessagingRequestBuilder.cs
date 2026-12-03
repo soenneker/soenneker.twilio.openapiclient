@@ -3,6 +3,7 @@
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions;
 using Soenneker.Twilio.OpenApiClient.Twilio_accounts_v1.V1.Messaging.GeoPermissions;
+using Soenneker.Twilio.OpenApiClient.Twilio_accounts_v1.V1.Messaging.SmsPumpingProtection;
 using System.Collections.Generic;
 using System.IO;
 using System.Threading.Tasks;
@@ -19,6 +20,11 @@ namespace Soenneker.Twilio.OpenApiClient.Twilio_accounts_v1.V1.Messaging
         public global::Soenneker.Twilio.OpenApiClient.Twilio_accounts_v1.V1.Messaging.GeoPermissions.GeoPermissionsRequestBuilder GeoPermissions
         {
             get => new global::Soenneker.Twilio.OpenApiClient.Twilio_accounts_v1.V1.Messaging.GeoPermissions.GeoPermissionsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>Manage SMS Pumping Protection Configuration.</summary>
+        public global::Soenneker.Twilio.OpenApiClient.Twilio_accounts_v1.V1.Messaging.SmsPumpingProtection.SmsPumpingProtectionRequestBuilder SmsPumpingProtection
+        {
+            get => new global::Soenneker.Twilio.OpenApiClient.Twilio_accounts_v1.V1.Messaging.SmsPumpingProtection.SmsPumpingProtectionRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Twilio.OpenApiClient.Twilio_accounts_v1.V1.Messaging.MessagingRequestBuilder"/> and sets the default values.

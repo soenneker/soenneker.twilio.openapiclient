@@ -40,5 +40,17 @@ namespace Soenneker.Twilio.OpenApiClient.Models
         #pragma warning disable CS1591
         PaymentLink,
         #pragma warning restore CS1591
+        [EnumMember(Value = "REQUEST_LOCATION")]
+        #pragma warning disable CS1591
+        RequestLocation,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "VIEW_LOCATION")]
+        #pragma warning disable CS1591
+        ViewLocation,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "CALENDAR_EVENT")]
+        #pragma warning disable CS1591
+        CalendarEvent,
+        #pragma warning restore CS1591
     }
 }

@@ -27,6 +27,8 @@ namespace Soenneker.Twilio.OpenApiClient.Models
             else if (parseNode.GetChildNode("AsyncAmdStatusCallbackMethod") is { } nullNodeAsyncAmdStatusCallbackMethod && nullNodeAsyncAmdStatusCallbackMethod.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AsyncAmdStatusCallbackMethod = null;
             if (parseNode.GetChildNode("Byoc") is null) { _explicitNullValueByoc = default!; _explicitNullProperties?.Remove("Byoc"); }
             else if (parseNode.GetChildNode("Byoc") is { } nullNodeByoc && nullNodeByoc.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Byoc = null;
+            if (parseNode.GetChildNode("CallerDisplayName") is null) { _explicitNullValueCallerDisplayName = default!; _explicitNullProperties?.Remove("CallerDisplayName"); }
+            else if (parseNode.GetChildNode("CallerDisplayName") is { } nullNodeCallerDisplayName && nullNodeCallerDisplayName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CallerDisplayName = null;
             if (parseNode.GetChildNode("CallerId") is null) { _explicitNullValueCallerId = default!; _explicitNullProperties?.Remove("CallerId"); }
             else if (parseNode.GetChildNode("CallerId") is { } nullNodeCallerId && nullNodeCallerId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CallerId = null;
             if (parseNode.GetChildNode("CallReason") is null) { _explicitNullValueCallReason = default!; _explicitNullProperties?.Remove("CallReason"); }
@@ -139,6 +141,16 @@ namespace Soenneker.Twilio.OpenApiClient.Models
 #else
         public string Byoc { get => _explicitNullValueByoc; set { _explicitNullValueByoc = value; AdditionalData?.Remove("Byoc"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("Byoc"); else _explicitNullProperties?.Remove("Byoc"); } }
         private string _explicitNullValueByoc = default!;
+#endif
+        /// <summary>The name that populates the display name in the From header. Must be between 2 and 255 characters after leading and trailing whitespace is removed, and cannot contain control characters or unpaired surrogates. An empty value is treated as not provided. Only applicable for calls to a SIP address; an invalid value returns a 400 error.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? CallerDisplayName { get => _explicitNullValueCallerDisplayName; set { _explicitNullValueCallerDisplayName = value; AdditionalData?.Remove("CallerDisplayName"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("CallerDisplayName"); else _explicitNullProperties?.Remove("CallerDisplayName"); } }
+        private string? _explicitNullValueCallerDisplayName = default!;
+#nullable restore
+#else
+        public string CallerDisplayName { get => _explicitNullValueCallerDisplayName; set { _explicitNullValueCallerDisplayName = value; AdditionalData?.Remove("CallerDisplayName"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("CallerDisplayName"); else _explicitNullProperties?.Remove("CallerDisplayName"); } }
+        private string _explicitNullValueCallerDisplayName = default!;
 #endif
         /// <summary>The phone number, SIP address, or Client identifier that made this call. Phone numbers are in [E.164 format](https://wwnw.twilio.com/docs/glossary/what-e164) (e.g., +16175551212). SIP addresses are formatted as `name@company.com`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -416,7 +428,7 @@ namespace Soenneker.Twilio.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(38)
+            return new Dictionary<string, Action<IParseNode>>(39)
             {
                 { "ApplicationSid", n => { ApplicationSid = n.GetStringValue(); } },
                 { "AsyncAmd", n => { AsyncAmd = n.GetStringValue(); } },
@@ -425,6 +437,7 @@ namespace Soenneker.Twilio.OpenApiClient.Models
                 { "Byoc", n => { Byoc = n.GetStringValue(); } },
                 { "CallReason", n => { CallReason = n.GetStringValue(); } },
                 { "CallToken", n => { CallToken = n.GetStringValue(); } },
+                { "CallerDisplayName", n => { CallerDisplayName = n.GetStringValue(); } },
                 { "CallerId", n => { CallerId = n.GetStringValue(); } },
                 { "ClientNotificationUrl", n => { ClientNotificationUrl = n.GetStringValue(); } },
                 { "FallbackMethod", n => { var parsed = n.GetEnumValue<global::Soenneker.Twilio.OpenApiClient.Models.TwilioApiV2010CreateCallXWwwFormUrlencodedRequestFallbackMethod>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueFallbackMethod = default; _explicitNullProperties?.Remove("FallbackMethod"); AdditionalData["FallbackMethod"] = unknown; } else { FallbackMethod = parsed; AdditionalData.Remove("FallbackMethod"); } } },
@@ -470,6 +483,7 @@ namespace Soenneker.Twilio.OpenApiClient.Models
             writer.WriteStringValue("AsyncAmdStatusCallback", AsyncAmdStatusCallback);
             writer.WriteEnumValue<global::Soenneker.Twilio.OpenApiClient.Models.TwilioApiV2010CreateCallXWwwFormUrlencodedRequestAsyncAmdStatusCallbackMethod>("AsyncAmdStatusCallbackMethod", AsyncAmdStatusCallbackMethod);
             writer.WriteStringValue("Byoc", Byoc);
+            writer.WriteStringValue("CallerDisplayName", CallerDisplayName);
             writer.WriteStringValue("CallerId", CallerId);
             writer.WriteStringValue("CallReason", CallReason);
             writer.WriteStringValue("CallToken", CallToken);

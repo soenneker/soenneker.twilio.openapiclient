@@ -31,6 +31,8 @@ namespace Soenneker.Twilio.OpenApiClient.Models
             else if (parseNode.GetChildNode("lookup") is { } nullNodeLookup && nullNodeLookup.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Lookup = null;
             if (parseNode.GetChildNode("payee") is null) { _explicitNullValuePayee = default!; _explicitNullProperties?.Remove("payee"); }
             else if (parseNode.GetChildNode("payee") is { } nullNodePayee && nullNodePayee.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Payee = null;
+            if (parseNode.GetChildNode("risk_response") is null) { _explicitNullValueRiskResponse = default!; _explicitNullProperties?.Remove("risk_response"); }
+            else if (parseNode.GetChildNode("risk_response") is { } nullNodeRiskResponse && nullNodeRiskResponse.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RiskResponse = null;
             if (parseNode.GetChildNode("send_code_attempts") is null) { _explicitNullValueSendCodeAttempts = default!; _explicitNullProperties?.Remove("send_code_attempts"); }
             else if (parseNode.GetChildNode("send_code_attempts") is { } nullNodeSendCodeAttempts && nullNodeSendCodeAttempts.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SendCodeAttempts = null;
             if (parseNode.GetChildNode("service_sid") is null) { _explicitNullValueServiceSid = default!; _explicitNullProperties?.Remove("service_sid"); }
@@ -99,6 +101,16 @@ namespace Soenneker.Twilio.OpenApiClient.Models
 #else
         public string Payee { get => _explicitNullValuePayee; set { _explicitNullValuePayee = value; AdditionalData?.Remove("payee"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("payee"); else _explicitNullProperties?.Remove("payee"); } }
         private string _explicitNullValuePayee = default!;
+#endif
+        /// <summary>The outcome of the device risk evaluation requested with `Risk.TelemetryId`. Can be: `allow`, `block`, `unavailable` (the risk engine could not be reached in time) or `error` (the risk engine returned an error). Whether a `block` is enforced depends on the service configuration: in log only mode it is recorded and the verification proceeds; when enforced, no verification is created and create returns a 403. Omitted when no evaluation was attempted, either because `Risk.TelemetryId` was not provided or because the account is not enabled for device risk evaluation.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? RiskResponse { get => _explicitNullValueRiskResponse; set { _explicitNullValueRiskResponse = value; AdditionalData?.Remove("risk_response"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("risk_response"); else _explicitNullProperties?.Remove("risk_response"); } }
+        private string? _explicitNullValueRiskResponse = default!;
+#nullable restore
+#else
+        public string RiskResponse { get => _explicitNullValueRiskResponse; set { _explicitNullValueRiskResponse = value; AdditionalData?.Remove("risk_response"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("risk_response"); else _explicitNullProperties?.Remove("risk_response"); } }
+        private string _explicitNullValueRiskResponse = default!;
 #endif
         /// <summary>An array of verification attempt objects containing the channel attempted and the channel-specific transaction SID.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -196,7 +208,7 @@ namespace Soenneker.Twilio.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(15)
+            return new Dictionary<string, Action<IParseNode>>(16)
             {
                 { "account_sid", n => { AccountSid = n.GetStringValue(); } },
                 { "amount", n => { Amount = n.GetStringValue(); } },
@@ -205,6 +217,7 @@ namespace Soenneker.Twilio.OpenApiClient.Models
                 { "date_updated", n => { DateUpdated = n.GetDateTimeOffsetValue(); } },
                 { "lookup", n => { Lookup = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
                 { "payee", n => { Payee = n.GetStringValue(); } },
+                { "risk_response", n => { RiskResponse = n.GetStringValue(); } },
                 { "send_code_attempts", n => { SendCodeAttempts = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
                 { "service_sid", n => { ServiceSid = n.GetStringValue(); } },
                 { "sid", n => { Sid = n.GetStringValue(); } },
@@ -229,6 +242,7 @@ namespace Soenneker.Twilio.OpenApiClient.Models
             writer.WriteDateTimeOffsetValue("date_updated", DateUpdated);
             writer.WriteObjectValue<UntypedNode>("lookup", Lookup);
             writer.WriteStringValue("payee", Payee);
+            writer.WriteStringValue("risk_response", RiskResponse);
             writer.WriteObjectValue<UntypedNode>("send_code_attempts", SendCodeAttempts);
             writer.WriteStringValue("service_sid", ServiceSid);
             writer.WriteStringValue("sid", Sid);

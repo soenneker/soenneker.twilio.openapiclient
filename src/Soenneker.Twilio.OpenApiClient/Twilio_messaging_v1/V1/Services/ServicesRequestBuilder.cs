@@ -47,7 +47,7 @@ namespace Soenneker.Twilio.OpenApiClient.Twilio_messaging_v1.V1.Services
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public ServicesRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/twilio_messaging_v1/v1/Services{?Page*,PageSize*,PageToken*}", pathParameters)
+        public ServicesRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/twilio_messaging_v1/v1/Services{?FriendlyNameQuery*,Page*,PageSize*,PageToken*,SenderSidQuery*}", pathParameters)
         {
         }
         /// <summary>
@@ -55,7 +55,7 @@ namespace Soenneker.Twilio.OpenApiClient.Twilio_messaging_v1.V1.Services
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public ServicesRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/twilio_messaging_v1/v1/Services{?Page*,PageSize*,PageToken*}", rawUrl)
+        public ServicesRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/twilio_messaging_v1/v1/Services{?FriendlyNameQuery*,Page*,PageSize*,PageToken*,SenderSidQuery*}", rawUrl)
         {
         }
         /// <returns>A <see cref="global::Soenneker.Twilio.OpenApiClient.Models.TwilioMessagingV1ListService200Response"/></returns>
@@ -139,17 +139,33 @@ namespace Soenneker.Twilio.OpenApiClient.Twilio_messaging_v1.V1.Services
         public partial class ServicesRequestBuilderGetQueryParameters 
         #pragma warning restore CS1591
         {
+            /// <summary>Optional case-insensitive filter on the Messaging Service friendly name, between 3 and 255 characters; returns an empty list if none match. Matches any substring of the name. Not supported for accounts with 100,000 or more Messaging Services; those requests are rejected with a 400.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public string? FriendlyNameQuery { get; set; }
+#nullable restore
+#else
+            public string FriendlyNameQuery { get; set; }
+#endif
             /// <summary>The page index. This value is simply for client state.</summary>
             public int? Page { get; set; }
             /// <summary>How many resources to return in each list page. The default is 50, and the maximum is 1000.</summary>
             public long? PageSize { get; set; }
-            /// <summary>The page token. This is provided by the API.</summary>
+            /// <summary>The page token. This is provided by the API. A page token is specific to other filters provided, namely FriendlyNameQuery and/or SenderSidQuery. Changing those parameters will invalidate a page token and result in a failed request.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             public string? PageToken { get; set; }
 #nullable restore
 #else
             public string PageToken { get; set; }
+#endif
+            /// <summary>Optional filter returning only the Messaging Service the given sender is currently associated with; returns an empty list if the sender is not associated with any service. Accepts a Phone Number (PN), Short Code (SC), Alpha Sender (AI), or Channel Sender (XE) sid.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            public string? SenderSidQuery { get; set; }
+#nullable restore
+#else
+            public string SenderSidQuery { get; set; }
 #endif
         }
     }

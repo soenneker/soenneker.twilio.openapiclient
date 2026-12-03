@@ -1964,6 +1964,246 @@
         "pathType": "list"
       }
     },
+    "/twilio_accounts_v1/v1/Messaging/SmsPumpingProtection": {
+      "description": "Manage SMS Pumping Protection Configuration.",
+      "post": {
+        "tags": [
+          "AccountsV1MessagingSmsPumpingProtection"
+        ],
+        "summary": "",
+        "description": "",
+        "operationId": "twilio_accounts_v1_UpdateMessagingSmsPumpingProtection",
+        "requestBody": {
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "title": "UpdateMessagingSmsPumpingProtectionRequest",
+                "required": [
+                  "ProtectionMode"
+                ],
+                "type": "object",
+                "properties": {
+                  "ProtectionMode": {
+                    "type": "string",
+                    "description": "Protection mode for SMS pumping protection. Options: sms-pumping-protection, disabled."
+                  },
+                  "DefaultProtectionLevel": {
+                    "type": "string",
+                    "description": "Required when protection_mode is \"sms-pumping-protection\". Default SMS pumping protection level. Options: low, medium, high. Must be omitted when protection_mode is \"disabled\"."
+                  },
+                  "MessageIntent": {
+                    "type": "string",
+                    "description": "Required when protection_mode is \"sms-pumping-protection\". Message intent/purpose for SMS pumping protection. Example: otp, marketing, etc. Options: otp, notifications, fraud, security, customercare, delivery, education, events, polling, announcement, marketing, ai_classification. Must be omitted when protection_mode is \"disabled\"."
+                  },
+                  "CountrySpecificProtectionLevel": {
+                    "description": "Required when protection_mode is \"sms-pumping-protection\". JSON object mapping protection levels to country arrays. Must contain all four keys (low, medium, high, disabled) with their respective country arrays. Must be omitted when protection_mode is \"disabled\"."
+                  }
+                }
+              },
+              "examples": {
+                "update": {
+                  "value": {
+                    "ProtectionMode": "sms-pumping-protection",
+                    "DefaultProtectionLevel": "medium",
+                    "MessageIntent": "otp",
+                    "CountrySpecificProtectionLevel": "{\"low\":[\"IN\",\"GB\"],\"medium\":[\"BD\",\"SL\"],\"high\":[\"PK\",\"AF\"],\"disabled\":[\"US\",\"CA\"]}"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "headers": {
+              "Access-Control-Allow-Origin": {
+                "description": "Specify the origin(s) allowed to access the resource",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "*"
+              },
+              "Access-Control-Allow-Methods": {
+                "description": "Specify the HTTP methods allowed when accessing the resource",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "POST, OPTIONS"
+              },
+              "Access-Control-Allow-Headers": {
+                "description": "Specify the headers allowed when accessing the resource",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "Content-Type, Authorization"
+              },
+              "Access-Control-Allow-Credentials": {
+                "description": "Indicates whether the browser should include credentials",
+                "schema": {
+                  "type": "boolean"
+                }
+              },
+              "Access-Control-Expose-Headers": {
+                "description": "Headers exposed to the client",
+                "schema": {
+                  "type": "string",
+                  "example": "X-Custom-Header1, X-Custom-Header2"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/accounts.v1.messaging_sms_pumping_protection"
+                },
+                "examples": {
+                  "update": {
+                    "value": {
+                      "protection_mode": "sms-pumping-protection",
+                      "default_protection_level": "medium",
+                      "message_intent": "otp",
+                      "country_specific_protection_level": {
+                        "low": [
+                          "IN",
+                          "GB"
+                        ],
+                        "medium": [
+                          "BD",
+                          "SL"
+                        ],
+                        "high": [
+                          "PK",
+                          "AF"
+                        ],
+                        "disabled": [
+                          "US",
+                          "CA"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "accountSid_authToken": [ ]
+          }
+        ],
+        "servers": [
+          {
+            "url": "https://accounts.twilio.com"
+          }
+        ]
+      },
+      "get": {
+        "tags": [
+          "AccountsV1MessagingSmsPumpingProtection"
+        ],
+        "summary": "",
+        "description": "",
+        "operationId": "twilio_accounts_v1_FetchMessagingSmsPumpingProtection",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "headers": {
+              "Access-Control-Allow-Origin": {
+                "description": "Specify the origin(s) allowed to access the resource",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "*"
+              },
+              "Access-Control-Allow-Methods": {
+                "description": "Specify the HTTP methods allowed when accessing the resource",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "POST, OPTIONS"
+              },
+              "Access-Control-Allow-Headers": {
+                "description": "Specify the headers allowed when accessing the resource",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "Content-Type, Authorization"
+              },
+              "Access-Control-Allow-Credentials": {
+                "description": "Indicates whether the browser should include credentials",
+                "schema": {
+                  "type": "boolean"
+                }
+              },
+              "Access-Control-Expose-Headers": {
+                "description": "Headers exposed to the client",
+                "schema": {
+                  "type": "string",
+                  "example": "X-Custom-Header1, X-Custom-Header2"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/accounts.v1.messaging_sms_pumping_protection"
+                },
+                "examples": {
+                  "get": {
+                    "value": {
+                      "protection_mode": "sms-pumping-protection",
+                      "default_protection_level": "medium",
+                      "message_intent": "otp",
+                      "country_specific_protection_level": {
+                        "low": [
+                          "IN",
+                          "GB"
+                        ],
+                        "medium": [
+                          "BD",
+                          "SL"
+                        ],
+                        "high": [
+                          "PK",
+                          "AF"
+                        ],
+                        "disabled": [
+                          "US",
+                          "CA"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "accountSid_authToken": [ ]
+          }
+        ],
+        "servers": [
+          {
+            "url": "https://accounts.twilio.com"
+          }
+        ]
+      },
+      "x-twilio": {
+        "defaultOutputProperties": [
+          "protection_mode",
+          "default_protection_level",
+          "message_intent",
+          "country_specific_protection_level"
+        ],
+        "mountName": "messaging_sms_pumping_protection",
+        "className": "messaging_sms_pumping_protection",
+        "pathType": "list"
+      }
+    },
     "/twilio_accounts_v1/v1/SafeList/Numbers": {
       "description": "",
       "post": {
@@ -8550,6 +8790,10 @@
                   "CallerId": {
                     "type": "string",
                     "description": "The phone number, SIP address, or Client identifier that made this call. Phone numbers are in [E.164 format](https://wwnw.twilio.com/docs/glossary/what-e164) (e.g., +16175551212). SIP addresses are formatted as `name@company.com`."
+                  },
+                  "CallerDisplayName": {
+                    "type": "string",
+                    "description": "The name that populates the display name in the From header. Must be between 2 and 255 characters after leading and trailing whitespace is removed, and cannot contain control characters or unpaired surrogates. An empty value is treated as not provided. Only applicable for calls to a SIP address; an invalid value returns a 400 error."
                   },
                   "MachineDetectionSpeechThreshold": {
                     "type": "integer",
@@ -81498,6 +81742,510 @@
         "pathType": "instance"
       }
     },
+    "/twilio_conversations_v2/v2/Conversations/{conversationId}/Contexts": {
+      "get": {
+        "tags": [
+          "ConversationsV2Context"
+        ],
+        "summary": "List Contexts",
+        "description": "Retrieve a list of Contexts in a Conversation, newest first by default. Use `order=ASC` to list the oldest Contexts first.",
+        "operationId": "twilio_conversations_v2_ListContextByConversation",
+        "parameters": [
+          {
+            "name": "conversationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "x-twilio": {
+              "shortDescription": "Conversation ID",
+              "normalizeSid": true
+            }
+          },
+          {
+            "name": "order",
+            "in": "query",
+            "description": "Sort order by creation time: `DESC` (newest first) or `ASC` (oldest first).\nIgnored when `pageToken` is set; the page continues in the order of the request that issued it.\n",
+            "schema": {
+              "enum": [
+                "DESC",
+                "ASC"
+              ],
+              "type": "string",
+              "default": "DESC",
+              "example": "ASC"
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "description": "Maximum number of items to return",
+            "schema": {
+              "maximum": 100,
+              "minimum": 1,
+              "type": "integer",
+              "default": 20,
+              "example": 20
+            }
+          },
+          {
+            "name": "pageToken",
+            "in": "query",
+            "description": "Page token for pagination. Pages continue in the order of the request that issued the token.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "required": [
+                    "contexts",
+                    "meta"
+                  ],
+                  "type": "object",
+                  "properties": {
+                    "contexts": {
+                      "type": "array",
+                      "items": {
+                        "allOf": [
+                          {
+                            "required": [
+                              "id",
+                              "conversationId",
+                              "accountId",
+                              "createdAt"
+                            ],
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "description": "Context ID.",
+                                "example": "conv_context_01k1etx3jbfx88476ccja0889a"
+                              },
+                              "conversationId": {
+                                "type": "string",
+                                "description": "Conversation ID.",
+                                "example": "conv_conversation_01k1etx3jbfx88476ccja0889c"
+                              },
+                              "accountId": {
+                                "type": "string",
+                                "description": "Account ID.",
+                                "example": "AC00000000000000000000000000000000"
+                              },
+                              "createdAt": {
+                                "type": "string",
+                                "description": "Timestamp when this Context was created.",
+                                "format": "date-time",
+                                "example": "2026-09-10T14:30:00Z"
+                              }
+                            }
+                          },
+                          {
+                            "$ref": "#/components/schemas/conversations.v2.context_request"
+                          }
+                        ],
+                        "description": "A Context on a Conversation."
+                      }
+                    },
+                    "meta": {
+                      "type": "object",
+                      "properties": {
+                        "key": {
+                          "type": "string",
+                          "example": "contexts"
+                        },
+                        "pageSize": {
+                          "type": "integer"
+                        },
+                        "previousToken": {
+                          "type": "string"
+                        },
+                        "nextToken": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable"
+          }
+        },
+        "security": [
+          {
+            "basic_apikey_or_accountsid": [ ]
+          }
+        ],
+        "servers": [
+          {
+            "url": "https://conversations.twilio.com"
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "ConversationsV2Context"
+        ],
+        "summary": "Create Context",
+        "description": "Create a Context in a Conversation. Contexts are immutable: they can be created or deleted, but not updated.\n\n`data` accepts any JSON object, with no schema enforcement, and is limited to 32 KB serialized.\nA Conversation can hold at most 500 Contexts.\n",
+        "operationId": "twilio_conversations_v2_CreateContextInConversation",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/IdempotencyKeyHeader"
+          },
+          {
+            "name": "conversationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "x-twilio": {
+              "shortDescription": "Conversation ID",
+              "normalizeSid": true
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "required": [
+                  "data"
+                ],
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "additionalProperties": { },
+                    "description": "Any JSON object, with no schema enforcement. Limited to 32 KB serialized.\nClients interpret their own data.\n",
+                    "example": {
+                      "operatorId": "LY00000000000000000000000000000000",
+                      "operatorType": "SENTIMENT",
+                      "trigger": "COMMUNICATION",
+                      "firstCommunicationId": "conv_communication_01k1etx3jbfx88476ccja0889b",
+                      "lastCommunicationId": "conv_communication_01k1etx3jbfx88476ccja0889d",
+                      "result": {
+                        "label": "negative"
+                      }
+                    }
+                  }
+                },
+                "description": "A Context payload."
+              },
+              "example": {
+                "data": {
+                  "operatorId": "LY00000000000000000000000000000000",
+                  "operatorType": "SENTIMENT",
+                  "trigger": "COMMUNICATION",
+                  "firstCommunicationId": "conv_communication_01k1etx3jbfx88476ccja0889b",
+                  "lastCommunicationId": "conv_communication_01k1etx3jbfx88476ccja0889d",
+                  "result": {
+                    "label": "negative"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "required": [
+                    "id",
+                    "data",
+                    "createdAt",
+                    "accountId",
+                    "conversationId"
+                  ],
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "description": "Context ID.",
+                      "example": "conv_context_01k1etx3jbfx88476ccja0889a"
+                    },
+                    "conversationId": {
+                      "type": "string",
+                      "description": "Conversation ID.",
+                      "example": "conv_conversation_01k1etx3jbfx88476ccja0889c"
+                    },
+                    "accountId": {
+                      "type": "string",
+                      "description": "Account ID.",
+                      "example": "AC00000000000000000000000000000000"
+                    },
+                    "createdAt": {
+                      "type": "string",
+                      "description": "Timestamp when this Context was created.",
+                      "format": "date-time",
+                      "example": "2026-09-10T14:30:00Z"
+                    },
+                    "data": {
+                      "type": "object",
+                      "additionalProperties": { },
+                      "description": "Any JSON object, with no schema enforcement. Limited to 32 KB serialized.\nClients interpret their own data.\n",
+                      "example": {
+                        "operatorId": "LY00000000000000000000000000000000",
+                        "operatorType": "SENTIMENT",
+                        "trigger": "COMMUNICATION",
+                        "firstCommunicationId": "conv_communication_01k1etx3jbfx88476ccja0889b",
+                        "lastCommunicationId": "conv_communication_01k1etx3jbfx88476ccja0889d",
+                        "result": {
+                          "label": "negative"
+                        }
+                      }
+                    }
+                  },
+                  "description": "A Context on a Conversation."
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable"
+          }
+        },
+        "security": [
+          {
+            "basic_apikey_or_accountsid": [ ]
+          }
+        ],
+        "servers": [
+          {
+            "url": "https://conversations.twilio.com"
+          }
+        ]
+      },
+      "x-twilio": {
+        "pathType": "list"
+      }
+    },
+    "/twilio_conversations_v2/v2/Conversations/{conversationId}/Contexts/{contextId}": {
+      "get": {
+        "tags": [
+          "ConversationsV2Context"
+        ],
+        "summary": "Fetch Context",
+        "description": "Retrieve a Context.",
+        "operationId": "twilio_conversations_v2_FetchContext",
+        "parameters": [
+          {
+            "name": "contextId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "x-twilio": {
+              "shortDescription": "Context ID",
+              "normalizeSid": true
+            }
+          },
+          {
+            "name": "conversationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "x-twilio": {
+              "shortDescription": "Conversation ID",
+              "normalizeSid": true
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "required": [
+                    "id",
+                    "data",
+                    "createdAt",
+                    "accountId",
+                    "conversationId"
+                  ],
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "description": "Context ID.",
+                      "example": "conv_context_01k1etx3jbfx88476ccja0889a"
+                    },
+                    "conversationId": {
+                      "type": "string",
+                      "description": "Conversation ID.",
+                      "example": "conv_conversation_01k1etx3jbfx88476ccja0889c"
+                    },
+                    "accountId": {
+                      "type": "string",
+                      "description": "Account ID.",
+                      "example": "AC00000000000000000000000000000000"
+                    },
+                    "createdAt": {
+                      "type": "string",
+                      "description": "Timestamp when this Context was created.",
+                      "format": "date-time",
+                      "example": "2026-09-10T14:30:00Z"
+                    },
+                    "data": {
+                      "type": "object",
+                      "additionalProperties": { },
+                      "description": "Any JSON object, with no schema enforcement. Limited to 32 KB serialized.\nClients interpret their own data.\n",
+                      "example": {
+                        "operatorId": "LY00000000000000000000000000000000",
+                        "operatorType": "SENTIMENT",
+                        "trigger": "COMMUNICATION",
+                        "firstCommunicationId": "conv_communication_01k1etx3jbfx88476ccja0889b",
+                        "lastCommunicationId": "conv_communication_01k1etx3jbfx88476ccja0889d",
+                        "result": {
+                          "label": "negative"
+                        }
+                      }
+                    }
+                  },
+                  "description": "A Context on a Conversation."
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable"
+          }
+        },
+        "security": [
+          {
+            "basic_apikey_or_accountsid": [ ]
+          }
+        ],
+        "servers": [
+          {
+            "url": "https://conversations.twilio.com"
+          }
+        ]
+      },
+      "delete": {
+        "tags": [
+          "ConversationsV2Context"
+        ],
+        "summary": "Delete Context",
+        "description": "Delete a Context.",
+        "operationId": "twilio_conversations_v2_DeleteContext",
+        "parameters": [
+          {
+            "name": "contextId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "x-twilio": {
+              "shortDescription": "Context ID",
+              "normalizeSid": true
+            }
+          },
+          {
+            "name": "conversationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "x-twilio": {
+              "shortDescription": "Conversation ID",
+              "normalizeSid": true
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable"
+          }
+        },
+        "security": [
+          {
+            "basic_apikey_or_accountsid": [ ]
+          }
+        ],
+        "servers": [
+          {
+            "url": "https://conversations.twilio.com"
+          }
+        ]
+      },
+      "x-twilio": {
+        "pathType": "instance"
+      }
+    },
     "/twilio_conversations_v2/v2/ControlPlane/Operations/{id}": {
       "get": {
         "tags": [
@@ -81615,8 +82363,7 @@
                     "statusUrl": "https://conversations.twilio.com/v2/ControlPlane/Operations/proc_job_01h9d8r0vte3hz8tykdj329t7r",
                     "related": {
                       "configurationId": "cfg_configuration_01h9d8r0vte3hz8tykdj329t7r"
-                    },
-                    "error": null
+                    }
                   }
                 }
               }
@@ -110334,6 +111081,269 @@
             "url": "https://insights.twilio.com"
           }
         ]
+      },
+      "delete": {
+        "tags": [
+          "TwilioInsightsAsync"
+        ],
+        "summary": "Cancel an asynchronous query",
+        "description": "Request cancellation of a PENDING or RUNNING asynchronous query operation.\nReturns 200 OK with the operation's current status. The client\nshould poll the status endpoint to confirm the terminal CANCELLED state.\n",
+        "operationId": "twilio_insights_v3_DeleteQueryJob",
+        "parameters": [
+          {
+            "name": "operationId",
+            "in": "path",
+            "description": "The unique identifier for the asynchronous query operation, in TTID format.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "Proc_JobTtid",
+              "example": "proc_job_01h9d8r0vte3hz8tykdj329t7r"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Cancellation request processed — returns the operation's current status",
+            "headers": {
+              "Retry-After": {
+                "description": "Seconds before the client should poll for confirmation.",
+                "schema": {
+                  "type": "integer",
+                  "example": 2
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QueryJobStatusResponse"
+                },
+                "example": {
+                  "operationId": "proc_job_01h9d8r0vte3hz8tykdj329t7r",
+                  "status": "RUNNING",
+                  "createdAt": "2026-05-25T14:30:00Z",
+                  "statusUrl": "https://insights.twilio.com/v3/InsightsDomains/Conversations/QueryJobs/proc_job_01h9d8r0vte3hz8tykdj329t7r"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Operation already in a terminal state (CANCELLED, COMPLETED, or FAILED)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "required": [
+                    "code",
+                    "message",
+                    "httpStatusCode"
+                  ],
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "description": "Twilio-specific error code",
+                      "format": "int32"
+                    },
+                    "message": {
+                      "type": "string",
+                      "description": "A human readable error message"
+                    },
+                    "httpStatusCode": {
+                      "type": "integer",
+                      "description": "HTTP response status code",
+                      "format": "int32"
+                    },
+                    "userError": {
+                      "type": "boolean",
+                      "description": "Whether the error is a user error (true) or a system error (false)"
+                    },
+                    "params": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "string"
+                      },
+                      "description": "A map of parameters related to the error, for example, a `params.twilioErrorCodeUrl` might hold a URL or link to additional information"
+                    }
+                  }
+                },
+                "example": {
+                  "code": 40900,
+                  "message": "Operation is already in terminal state CANCELLED",
+                  "httpStatusCode": 409
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "required": [
+                    "code",
+                    "message",
+                    "httpStatusCode"
+                  ],
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "description": "Twilio-specific error code",
+                      "format": "int32"
+                    },
+                    "message": {
+                      "type": "string",
+                      "description": "A human readable error message"
+                    },
+                    "httpStatusCode": {
+                      "type": "integer",
+                      "description": "HTTP response status code",
+                      "format": "int32"
+                    },
+                    "userError": {
+                      "type": "boolean",
+                      "description": "Whether the error is a user error (true) or a system error (false)"
+                    },
+                    "params": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "string"
+                      },
+                      "description": "A map of parameters related to the error, for example, a `params.twilioErrorCodeUrl` might hold a URL or link to additional information"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many requests (rate limit exceeded for request originating from public API)",
+            "headers": {
+              "X-RateLimit-Limit": {
+                "description": "Maximum number of requests allowed in the time window",
+                "schema": {
+                  "type": "integer"
+                },
+                "example": 5
+              },
+              "X-RateLimit-Remaining": {
+                "description": "Number of requests remaining in the current time window",
+                "schema": {
+                  "type": "integer"
+                },
+                "example": 0
+              },
+              "X-RateLimit-Reset": {
+                "description": "Time in seconds until the rate limit resets",
+                "schema": {
+                  "type": "integer"
+                },
+                "example": 45
+              },
+              "X-Rate-Limit-Limit": {
+                "$ref": "#/components/headers/X-Rate-Limit-Limit"
+              },
+              "X-Rate-Limit-Remaining": {
+                "$ref": "#/components/headers/X-Rate-Limit-Remaining"
+              },
+              "X-Rate-Limit-Config": {
+                "$ref": "#/components/headers/X-Rate-Limit-Config"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "required": [
+                    "code",
+                    "message",
+                    "httpStatusCode"
+                  ],
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "description": "Twilio-specific error code",
+                      "format": "int32"
+                    },
+                    "message": {
+                      "type": "string",
+                      "description": "A human readable error message"
+                    },
+                    "httpStatusCode": {
+                      "type": "integer",
+                      "description": "HTTP response status code",
+                      "format": "int32"
+                    },
+                    "userError": {
+                      "type": "boolean",
+                      "description": "Whether the error is a user error (true) or a system error (false)"
+                    },
+                    "params": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "string"
+                      },
+                      "description": "A map of parameters related to the error, for example, a `params.twilioErrorCodeUrl` might hold a URL or link to additional information"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "required": [
+                    "code",
+                    "message",
+                    "httpStatusCode"
+                  ],
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "description": "Twilio-specific error code",
+                      "format": "int32"
+                    },
+                    "message": {
+                      "type": "string",
+                      "description": "A human readable error message"
+                    },
+                    "httpStatusCode": {
+                      "type": "integer",
+                      "description": "HTTP response status code",
+                      "format": "int32"
+                    },
+                    "userError": {
+                      "type": "boolean",
+                      "description": "Whether the error is a user error (true) or a system error (false)"
+                    },
+                    "params": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "string"
+                      },
+                      "description": "A map of parameters related to the error, for example, a `params.twilioErrorCodeUrl` might hold a URL or link to additional information"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "twilio_insights_v3_basic_apikey_or_accountsid": [ ]
+          }
+        ],
+        "servers": [
+          {
+            "url": "https://insights.twilio.com"
+          }
+        ]
       }
     },
     "/twilio_insights_v3/v3/InsightsDomains/Conversations/QueryJobs/{operationId}/Results": {
@@ -138244,6 +139254,9 @@
               "fetchSimSwapWithFalseSwapped": {
                 "value": "sim_swap"
               },
+              "fetchSimSwapWithError": {
+                "value": "sim_swap"
+              },
               "fetchCallForwarding": {
                 "value": "call_forwarding"
               },
@@ -138631,6 +139644,33 @@
                       "phone_number_quality_score": null,
                       "pre_fill": null,
                       "url": "https://lookups.twilio.com/v2/PhoneNumbers/+447772000001"
+                    }
+                  },
+                  "fetchSimSwapWithError": {
+                    "value": {
+                      "calling_country_code": "1",
+                      "country_code": "CA",
+                      "phone_number": "+16472345683",
+                      "national_format": "(647) 234-5683",
+                      "valid": true,
+                      "validation_errors": null,
+                      "caller_name": null,
+                      "sim_swap": {
+                        "last_sim_swap": null,
+                        "carrier_name": null,
+                        "mobile_country_code": null,
+                        "mobile_network_code": null,
+                        "error_code": 60619
+                      },
+                      "call_forwarding": null,
+                      "line_status": null,
+                      "line_type_intelligence": null,
+                      "identity_match": null,
+                      "reassigned_number": null,
+                      "sms_pumping_risk": null,
+                      "phone_number_quality_score": null,
+                      "pre_fill": null,
+                      "url": "https://lookups.twilio.com/v2/PhoneNumbers/+16472345683"
                     }
                   },
                   "fetchCallForwarding": {
@@ -153302,6 +154342,21 @@
         "operationId": "twilio_messaging_v1_ListService",
         "parameters": [
           {
+            "name": "FriendlyNameQuery",
+            "in": "query",
+            "description": "Optional case-insensitive filter on the Messaging Service friendly name, between 3 and 255 characters; returns an empty list if none match. Matches any substring of the name. Not supported for accounts with 100,000 or more Messaging Services; those requests are rejected with a 400.",
+            "schema": {
+              "maxLength": 255,
+              "minLength": 3,
+              "type": "string"
+            },
+            "examples": {
+              "filterByFriendlyName": {
+                "value": "My App"
+              }
+            }
+          },
+          {
             "name": "Page",
             "in": "query",
             "description": "The page index. This value is simply for client state.",
@@ -153324,9 +154379,23 @@
           {
             "name": "PageToken",
             "in": "query",
-            "description": "The page token. This is provided by the API.",
+            "description": "The page token. This is provided by the API. A page token is specific to other filters provided, namely FriendlyNameQuery and/or SenderSidQuery. Changing those parameters will invalidate a page token and result in a failed request.",
             "schema": {
               "type": "string"
+            }
+          },
+          {
+            "name": "SenderSidQuery",
+            "in": "query",
+            "description": "Optional filter returning only the Messaging Service the given sender is currently associated with; returns an empty list if the sender is not associated with any service. Accepts a Phone Number (PN), Short Code (SC), Alpha Sender (AI), or Channel Sender (XE) sid.",
+            "schema": {
+              "pattern": "(AI|PN|SC|XE)[0-9a-f]{32}",
+              "type": "string"
+            },
+            "examples": {
+              "filterBySenderSid": {
+                "value": "PNdeadbeef55043a43b62be6d67c105b87"
+              }
             }
           }
         ],
@@ -186675,6 +187744,144 @@
         ],
         "parent": "/Services/{ServiceSid}/Builds/{Sid}",
         "mountName": "build_status",
+        "pathType": "instance"
+      }
+    },
+    "/twilio_serverless_v1/v1/Services/{ServiceSid}/Builds/{Sid}/StatusDetails": {
+      "description": "The detailed status of a Build resource, including error information.",
+      "get": {
+        "tags": [
+          "ServerlessV1BuildStatusDetails"
+        ],
+        "summary": "Retrieve the detailed status of a specific Build resource.",
+        "description": "Retrieve the detailed status of a specific Build resource, including the error code and message when the build has failed.",
+        "operationId": "twilio_serverless_v1_FetchBuildStatusDetails",
+        "parameters": [
+          {
+            "name": "ServiceSid",
+            "in": "path",
+            "description": "The SID of the Service to fetch the Build resource from.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Sid",
+            "in": "path",
+            "description": "The SID of the Build resource to fetch.",
+            "required": true,
+            "schema": {
+              "maxLength": 34,
+              "minLength": 34,
+              "pattern": "^ZB[0-9a-fA-F]{32}$",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "headers": {
+              "Access-Control-Allow-Origin": {
+                "description": "Specify the origin(s) allowed to access the resource",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "*"
+              },
+              "Access-Control-Allow-Methods": {
+                "description": "Specify the HTTP methods allowed when accessing the resource",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "POST, OPTIONS"
+              },
+              "Access-Control-Allow-Headers": {
+                "description": "Specify the headers allowed when accessing the resource",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "Content-Type, Authorization"
+              },
+              "Access-Control-Allow-Credentials": {
+                "description": "Indicates whether the browser should include credentials",
+                "schema": {
+                  "type": "boolean"
+                }
+              },
+              "Access-Control-Expose-Headers": {
+                "description": "Headers exposed to the client",
+                "schema": {
+                  "type": "string",
+                  "example": "X-Custom-Header1, X-Custom-Header2"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/serverless.v1.service.build.build_status_details"
+                },
+                "examples": {
+                  "fetch_failed": {
+                    "value": {
+                      "sid": "ZB00000000000000000000000000000000",
+                      "account_sid": "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                      "service_sid": "ZS00000000000000000000000000000000",
+                      "status": "failed",
+                      "error_code": 82200,
+                      "error_message": "Package size too big",
+                      "url": "https://serverless.twilio.com/v1/Services/ZS00000000000000000000000000000000/Builds/ZB00000000000000000000000000000000/StatusDetails"
+                    }
+                  },
+                  "fetch_completed": {
+                    "value": {
+                      "sid": "ZB00000000000000000000000000000000",
+                      "account_sid": "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                      "service_sid": "ZS00000000000000000000000000000000",
+                      "status": "completed",
+                      "error_code": null,
+                      "error_message": null,
+                      "url": "https://serverless.twilio.com/v1/Services/ZS00000000000000000000000000000000/Builds/ZB00000000000000000000000000000000/StatusDetails"
+                    }
+                  },
+                  "fetch_building": {
+                    "value": {
+                      "sid": "ZB00000000000000000000000000000000",
+                      "account_sid": "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                      "service_sid": "ZS00000000000000000000000000000000",
+                      "status": "building",
+                      "error_code": null,
+                      "error_message": null,
+                      "url": "https://serverless.twilio.com/v1/Services/ZS00000000000000000000000000000000/Builds/ZB00000000000000000000000000000000/StatusDetails"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "twilio_serverless_v1_accountSid_authToken": [ ]
+          }
+        ],
+        "servers": [
+          {
+            "url": "https://serverless.twilio.com"
+          }
+        ]
+      },
+      "x-twilio": {
+        "defaultOutputProperties": [
+          "sid",
+          "status",
+          "error_code",
+          "error_message"
+        ],
+        "parent": "/Services/{ServiceSid}/Builds/{Sid}",
+        "mountName": "build_status_details",
         "pathType": "instance"
       }
     },
@@ -241124,6 +242331,13 @@
                   "Tags": {
                     "type": "string",
                     "description": "A string containing a JSON map of key value pairs of tags to be recorded as metadata for the message. The tags will also be included as part of the verification and message status event type payloads. The object may contain up to 10 tags. Keys and values can each be up to 128 characters in length. **This value should not contain PII.**"
+                  },
+                  "Risk.TelemetryId": {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
+                    "type": "string",
+                    "description": "The device telemetry identifier produced by the Twilio device fingerprinting SDK for the session requesting the verification. When provided, Verify requests a device risk evaluation before sending the verification and returns its outcome in `risk_response`. Each value can be evaluated only once, so a new one is required for every request, including resends; a reused value is blocked. **This value should not contain PII.**"
                   }
                 }
               },
@@ -241197,6 +242411,20 @@
                     "To": "+15017122661",
                     "Channel": "auto",
                     "DeviceIp": "0.000.00.000"
+                  }
+                },
+                "createVerificationWithRiskEvaluation": {
+                  "value": {
+                    "To": "+15017122661",
+                    "Channel": "sms",
+                    "Risk.TelemetryId": "b490980c-36db-430d-8e99-bd2300dd9663"
+                  }
+                },
+                "createVerificationBlockedByRiskEvaluation": {
+                  "value": {
+                    "To": "+15017122661",
+                    "Channel": "sms",
+                    "Risk.TelemetryId": "b490980c-36db-430d-8e99-bd2300dd9663"
                   }
                 },
                 "createVerificationRateLimitExceeded": {
@@ -241432,6 +242660,108 @@
                         "url": "https://mi.dnlsrv.com/m/id/ANBByzx7?data=AAAglRRdNn02iTFWfDWwdTjOzM8o%2F6JB86fH%2Bt%2FFftUPj0pFA0u8%2FibWuYwzmMeMOtdTwYlsO8V%2FXF%2BJmngMhbeGKYhHeTOF2H9VrGEYKcEEklPxHgb5GgL3XtYa33j3lIU%2By6InvoV%2FowWHBzA0QeFPBh6vmJ8LoUPJqGE7q0PRz618Z4ym1AGq%2BaomSq9PlP4rCduv9Cmtxu%2FrvPSBwocs0GCWDE8seK8t9epmPQW7gwODxkAiKr9UxhJd9KvmBVuAQPf%2BoFQVo86USXkhXqTvUzB2bNUYY9FCy3CWgZFTOa1D3H1CVxf1eHzYIswNA7SmOzP%2FBX8g6%2B0hkzwMRkcit3gBNs4evAVJiqAgYvUlrtGwwv9bFx4X7jWSHY4%3D&cipherSalt=yANeDq09bwM38SJs"
                       },
                       "url": "https://verify.twilio.com/v2/Services/VAaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/Verifications/VEaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+                    }
+                  },
+                  "createVerificationWithRiskEvaluation": {
+                    "value": {
+                      "sid": "VEaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                      "service_sid": "VAaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                      "account_sid": "ACaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                      "to": "+15017122661",
+                      "channel": "sms",
+                      "status": "pending",
+                      "valid": false,
+                      "date_created": "2015-07-30T20:00:00Z",
+                      "date_updated": "2015-07-30T20:00:00Z",
+                      "lookup": { },
+                      "amount": null,
+                      "payee": null,
+                      "send_code_attempts": [
+                        {
+                          "time": "2015-07-30T20:00:00Z",
+                          "channel": "SMS",
+                          "attempt_sid": "VLaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+                        }
+                      ],
+                      "sna": null,
+                      "risk_response": "allow",
+                      "url": "https://verify.twilio.com/v2/Services/VAaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/Verifications/VEaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "headers": {
+              "Access-Control-Allow-Origin": {
+                "description": "Specify the origin(s) allowed to access the resource",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "*"
+              },
+              "Access-Control-Allow-Methods": {
+                "description": "Specify the HTTP methods allowed when accessing the resource",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "POST, OPTIONS"
+              },
+              "Access-Control-Allow-Headers": {
+                "description": "Specify the headers allowed when accessing the resource",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "Content-Type, Authorization"
+              },
+              "Access-Control-Allow-Credentials": {
+                "description": "Indicates whether the browser should include credentials",
+                "schema": {
+                  "type": "boolean"
+                }
+              },
+              "Access-Control-Expose-Headers": {
+                "description": "Headers exposed to the client",
+                "schema": {
+                  "type": "string",
+                  "example": "X-Custom-Header1, X-Custom-Header2"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "description": "Twilio-specific error code",
+                      "format": "int32"
+                    },
+                    "message": {
+                      "type": "string",
+                      "description": "Error message"
+                    },
+                    "more_info": {
+                      "type": "string",
+                      "description": "Link to Error Code References"
+                    },
+                    "status": {
+                      "type": "integer",
+                      "description": "HTTP response status code",
+                      "format": "int32"
+                    }
+                  }
+                },
+                "examples": {
+                  "createVerificationBlockedByRiskEvaluation": {
+                    "value": {
+                      "code": 60413,
+                      "message": "Verification blocked by device risk evaluation",
+                      "more_info": "https://www.twilio.com/docs/errors/60413",
+                      "status": 403
                     }
                   }
                 }
@@ -265626,19 +266956,19 @@
         "properties": {
           "protection_mode": {
             "type": "string",
-            "description": "Protection mode for SMS pumping protection (basic or advanced).",
+            "description": "Protection mode for SMS pumping protection (sms-pumping-protection or disabled).",
             "nullable": true,
-            "example": "advanced"
+            "example": "sms-pumping-protection"
           },
           "default_protection_level": {
             "type": "string",
-            "description": "Required when protection_mode is \"advanced\". Default SMS pumping protection level. Note: disable is NOT allowed for default protection level. Options: low, medium, high. Must be omitted when protection_mode is \"basic\".",
+            "description": "Required when protection_mode is \"sms-pumping-protection\". Default SMS pumping protection level. Options: low, medium, high. Must be omitted when protection_mode is \"disabled\".",
             "nullable": true,
             "example": "medium"
           },
           "message_intent": {
             "type": "string",
-            "description": "Required when protection_mode is \"advanced\". Message intent/purpose for SMS pumping protection. Example: otp, marketing, etc. Options: otp, notifications, fraud, security, customercare, delivery, education, events, polling, announcement, marketing, ai_classification. Must be omitted when protection_mode is \"basic\".",
+            "description": "Required when protection_mode is \"sms-pumping-protection\". Message intent/purpose for SMS pumping protection. Example: otp, marketing, etc. Options: otp, notifications, fraud, security, customercare, delivery, education, events, polling, announcement, marketing, ai_classification. Must be omitted when protection_mode is \"disabled\".",
             "nullable": true,
             "example": "otp"
           },
@@ -265698,7 +267028,7 @@
                 ]
               }
             },
-            "description": "Required when protection_mode is \"advanced\". Object mapping protection levels to country arrays. Must contain all four keys (low, medium, high, disabled) with their respective country arrays. Must be omitted when protection_mode is \"basic\".",
+            "description": "Required when protection_mode is \"sms-pumping-protection\". Object mapping protection levels to country arrays. Must contain all four keys (low, medium, high, disabled) with their respective country arrays. Must be omitted when protection_mode is \"disabled\".",
             "nullable": true
           }
         }
@@ -275553,7 +276883,10 @@
           "VOICE_CALL",
           "PIX",
           "BOLETO",
-          "PAYMENT_LINK"
+          "PAYMENT_LINK",
+          "REQUEST_LOCATION",
+          "VIEW_LOCATION",
+          "CALENDAR_EVENT"
         ],
         "type": "string"
       },
@@ -275594,6 +276927,32 @@
             "$ref": "#/components/schemas/webviewSizeType"
           },
           "digitable_line": {
+            "type": "string"
+          },
+          "latitude": {
+            "type": "string"
+          },
+          "longitude": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "startTime": {
+            "type": "string",
+            "description": "RFC 3339 timestamp, for CALENDAR_EVENT (RCS only)."
+          },
+          "endTime": {
+            "type": "string",
+            "description": "RFC 3339 timestamp, for CALENDAR_EVENT (RCS only)."
+          },
+          "eventTitle": {
+            "type": "string"
+          },
+          "eventDescription": {
+            "type": "string"
+          },
+          "fallbackURL": {
             "type": "string"
           }
         },
@@ -280039,6 +281398,79 @@
           "address": "+18005550100"
         }
       },
+      "conversations.v2.context": {
+        "required": [
+          "id",
+          "data",
+          "createdAt",
+          "accountId",
+          "conversationId"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Context ID.",
+            "example": "conv_context_01k1etx3jbfx88476ccja0889a"
+          },
+          "conversationId": {
+            "type": "string",
+            "description": "Conversation ID.",
+            "example": "conv_conversation_01k1etx3jbfx88476ccja0889c"
+          },
+          "accountId": {
+            "type": "string",
+            "description": "Account ID.",
+            "example": "AC00000000000000000000000000000000"
+          },
+          "createdAt": {
+            "type": "string",
+            "description": "Timestamp when this Context was created.",
+            "format": "date-time",
+            "example": "2026-09-10T14:30:00Z"
+          },
+          "data": {
+            "type": "object",
+            "additionalProperties": { },
+            "description": "Any JSON object, with no schema enforcement. Limited to 32 KB serialized.\nClients interpret their own data.\n",
+            "example": {
+              "operatorId": "LY00000000000000000000000000000000",
+              "operatorType": "SENTIMENT",
+              "trigger": "COMMUNICATION",
+              "firstCommunicationId": "conv_communication_01k1etx3jbfx88476ccja0889b",
+              "lastCommunicationId": "conv_communication_01k1etx3jbfx88476ccja0889d",
+              "result": {
+                "label": "negative"
+              }
+            }
+          }
+        },
+        "description": "A Context on a Conversation."
+      },
+      "conversations.v2.context_request": {
+        "required": [
+          "data"
+        ],
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "additionalProperties": { },
+            "description": "Any JSON object, with no schema enforcement. Limited to 32 KB serialized.\nClients interpret their own data.\n",
+            "example": {
+              "operatorId": "LY00000000000000000000000000000000",
+              "operatorType": "SENTIMENT",
+              "trigger": "COMMUNICATION",
+              "firstCommunicationId": "conv_communication_01k1etx3jbfx88476ccja0889b",
+              "lastCommunicationId": "conv_communication_01k1etx3jbfx88476ccja0889d",
+              "result": {
+                "label": "negative"
+              }
+            }
+          }
+        },
+        "description": "A Context payload."
+      },
       "conversations.v2.communication": {
         "required": [
           "id",
@@ -281705,8 +283137,7 @@
           "statusUrl": "https://conversations.twilio.com/v2/ControlPlane/Operations/proc_job_01h9d8r0vte3hz8tykdj329t7r",
           "related": {
             "configurationId": "cfg_configuration_01h9d8r0vte3hz8tykdj329t7r"
-          },
-          "error": null
+          }
         }
       },
       "conversations.v2.operation_accepted": {
@@ -285939,6 +287370,51 @@
           }
         }
       },
+      "iam.v1.IsvClassificationAccount": {
+        "type": "object",
+        "properties": {
+          "pcp": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "enum": [
+                  "ISV",
+                  "NOT_ISV",
+                  "UNKNOWN"
+                ],
+                "type": "string"
+              },
+              "evaluated_at": {
+                "type": "string",
+                "description": "When the PCP was approved",
+                "format": "date-time"
+              }
+            },
+            "description": "The classification from the approved PCP"
+          },
+          "preclassification": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "enum": [
+                  "ISV",
+                  "ISV_WITH_OWN_TRAFFIC",
+                  "NOT_ISV",
+                  "UNKNOWN"
+                ],
+                "type": "string"
+              },
+              "evaluated_at": {
+                "type": "string",
+                "description": "When the domain was researched",
+                "format": "date-time"
+              }
+            },
+            "description": "The classification from the research of the account's email domain"
+          }
+        },
+        "description": "A field is absent when its data is missing; UNKNOWN is a value, not an absence"
+      },
       "iam.v1.OrganizationToJoin": {
         "type": "object",
         "properties": {
@@ -286958,6 +288434,113 @@
           }
         }
       },
+      "iam.v1.AccountInvitationRequest": {
+        "required": [
+          "emails",
+          "roleSids"
+        ],
+        "type": "object",
+        "properties": {
+          "emails": {
+            "maxItems": 10,
+            "minItems": 1,
+            "uniqueItems": true,
+            "type": "array",
+            "items": {
+              "maxLength": 160,
+              "type": "string"
+            },
+            "description": "Email addresses to invite. An address that is not valid is reported for that email in the response, not as a 400."
+          },
+          "roleSids": {
+            "maxItems": 5,
+            "minItems": 1,
+            "uniqueItems": true,
+            "type": "array",
+            "items": {
+              "pattern": "^IX[0-9a-fA-F]{32}$",
+              "type": "string",
+              "format": "IamRoleSid",
+              "example": "IX00000000000000000000000000000000"
+            }
+          }
+        },
+        "description": "Invite users to the account of the access token. The account is taken from the token and cannot be set in the body."
+      },
+      "iam.v1.AccountInvitationCreateResponse": {
+        "type": "object",
+        "properties": {
+          "results": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "email": {
+                  "type": "string",
+                  "format": "email"
+                },
+                "accountInvites": {
+                  "type": "boolean"
+                }
+              }
+            }
+          }
+        }
+      },
+      "iam.v1.AccountInvitationRole": {
+        "type": "object",
+        "properties": {
+          "sid": {
+            "pattern": "^IX[0-9a-fA-F]{32}$",
+            "type": "string",
+            "format": "IamRoleSid",
+            "example": "IX1234567890abcdef1234567890abcdef"
+          },
+          "name": {
+            "type": "string",
+            "example": "Administrator"
+          },
+          "description": {
+            "type": "string",
+            "example": "Full access to the account."
+          }
+        }
+      },
+      "iam.v1.AccountInvitationValidateResponse": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean"
+          },
+          "emails": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "email": {
+                  "type": "string",
+                  "format": "email"
+                },
+                "type": {
+                  "enum": [
+                    "OK",
+                    "UNVERIFIED_DOMAIN",
+                    "MANAGED_BY_SAME_ORG",
+                    "MANAGED_BY_DIFFERENT_ORG",
+                    "INVALID_FORMAT"
+                  ],
+                  "type": "string",
+                  "description": "Validation result type"
+                },
+                "error": {
+                  "type": "string",
+                  "nullable": true
+                }
+              }
+            }
+          }
+        }
+      },
       "iam.v1.InvitedUser": {
         "type": "object",
         "properties": {
@@ -287258,6 +288841,101 @@
         },
         "description": "One part of an organization's agent permissions."
       },
+      "iam.v1.organization.AgentAccountAccessRequest": {
+        "required": [
+          "mode"
+        ],
+        "type": "object",
+        "properties": {
+          "mode": {
+            "enum": [
+              "ALL_ACCOUNTS",
+              "SPECIFIC_ACCOUNTS"
+            ],
+            "type": "string",
+            "description": "ALL_ACCOUNTS, every account and subaccount of the organization, including ones created later. SPECIFIC_ACCOUNTS, only the accounts in accountSids and their subaccounts. A chosen account covers its subaccounts, so a subaccount is not listed."
+          },
+          "accountSids": {
+            "maxItems": 20,
+            "uniqueItems": true,
+            "type": "array",
+            "items": {
+              "pattern": "^AC[a-zA-Z0-9]{32}$",
+              "type": "string"
+            },
+            "description": "The main accounts, from 1 to 20. A subaccount is a 400, choose its parent. Replaces the saved list. Required and not empty for SPECIFIC_ACCOUNTS (to take the limit off, send ALL_ACCOUNTS), empty or absent for ALL_ACCOUNTS."
+          }
+        },
+        "description": "Which accounts a category's agents may reach. The mode and the list must agree."
+      },
+      "iam.v1.organization.AgentAccountAccessAccount": {
+        "required": [
+          "account_sid"
+        ],
+        "type": "object",
+        "properties": {
+          "account_sid": {
+            "pattern": "^AC[a-zA-Z0-9]{32}$",
+            "type": "string"
+          },
+          "friendly_name": {
+            "type": "string",
+            "description": "The account's friendly name. Null when it could not be read.",
+            "nullable": true
+          },
+          "account_type": {
+            "enum": [
+              "ACCOUNT",
+              "SUBACCOUNT"
+            ],
+            "type": "string",
+            "description": "Whether the account is a subaccount of another. The chosen accounts are main accounts, so this is ACCOUNT. Null when it could not be read.",
+            "nullable": true
+          },
+          "added_by": {
+            "type": "string",
+            "description": "The name of the user who added the account to the selection, looked up when the selection is read. Null for an account chosen before this was recorded, or when the name could not be looked up.",
+            "nullable": true
+          },
+          "added_by_sid": {
+            "pattern": "^US[a-zA-Z0-9]{32}$",
+            "type": "string",
+            "description": "The SID of the user who added the account to the selection. Null for an account chosen before this was recorded. An account that stays in the selection when it is saved again keeps its added_by_sid.",
+            "nullable": true
+          },
+          "date_added": {
+            "type": "string",
+            "description": "When the account was added to the selection. Null for an account chosen before this was recorded.",
+            "format": "date-time",
+            "nullable": true
+          }
+        },
+        "description": "An account a category's agents may reach."
+      },
+      "iam.v1.organization.AgentAccountAccess": {
+        "required": [
+          "mode",
+          "accounts"
+        ],
+        "type": "object",
+        "properties": {
+          "mode": {
+            "enum": [
+              "ALL_ACCOUNTS",
+              "SPECIFIC_ACCOUNTS"
+            ],
+            "type": "string"
+          },
+          "accounts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/iam.v1.organization.AgentAccountAccessAccount"
+            },
+            "description": "The accounts, ordered by account_sid. Empty for ALL_ACCOUNTS."
+          }
+        },
+        "description": "Which accounts a category's agents may reach."
+      },
       "iam.v1.organization.AgentPermissionsRequest": {
         "minProperties": 1,
         "type": "object",
@@ -287278,14 +288956,18 @@
           },
           "user": {
             "$ref": "#/components/schemas/iam.v1.organization.AgentPermissionPart"
+          },
+          "accountAccess": {
+            "$ref": "#/components/schemas/iam.v1.organization.AgentAccountAccessRequest"
           }
         },
-        "description": "The parts to change. A part left out keeps its setting, and at least one part is required. A part the category does not have is a 400, so CLI takes account only."
+        "description": "The parts to change. A part left out keeps its setting, and at least one part is required, accountAccess counting as a part. A part the category does not have is a 400, so CLI takes account only, and accountAccess is allowed for CLI and MCP alike."
       },
       "iam.v1.organization.AgentPermissions": {
         "required": [
           "account",
-          "pools"
+          "pools",
+          "account_access"
         ],
         "type": "object",
         "properties": {
@@ -287326,9 +289008,55 @@
               }
             },
             "description": "The permissions each context offers agents of the category, for rendering a selection. A context the category does not have is empty."
+          },
+          "account_access": {
+            "$ref": "#/components/schemas/iam.v1.organization.AgentAccountAccess"
           }
         },
         "description": "What any agent of the category may do in the organization. A part the category does not have is null, so CLI has organization and user null."
+      },
+      "iam.v1.organization.KnownAgentClient": {
+        "required": [
+          "name",
+          "url",
+          "registered"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "The agent's name. The client_name its CIMD document publishes, read when the service started, else the name the domain of its URL gives."
+          },
+          "url": {
+            "type": "string",
+            "description": "The agent's CIMD document URL, to send as clientUrl when registering it.",
+            "format": "uri"
+          },
+          "registered": {
+            "type": "boolean",
+            "description": "True when the caller's organization has a registration for the URL, enabled or disabled."
+          }
+        },
+        "description": "An agent the service knows, which an admin can register by its URL."
+      },
+      "iam.v1.organization.KnownAgentClients": {
+        "required": [
+          "known_clients"
+        ],
+        "type": "object",
+        "properties": {
+          "known_clients": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/iam.v1.organization.KnownAgentClient"
+              }
+            },
+            "description": "The known agents by CIMD category, MCP and CLI. Every configured category is present, with an empty list when it knows none. Agents are in the order the service lists them."
+          }
+        },
+        "description": "The agents each CIMD category knows."
       },
       "iam.v1.organization.vendoroauthapp": {
         "type": "object",
@@ -288442,6 +290170,20 @@
             "format": "date-time",
             "nullable": true,
             "example": "2026-07-27T12:10:00Z"
+          }
+        }
+      },
+      "iam.v1.SubaccountCount": {
+        "required": [
+          "count"
+        ],
+        "type": "object",
+        "properties": {
+          "count": {
+            "type": "integer",
+            "description": "The number of active subaccounts of the authenticated account.",
+            "format": "int64",
+            "example": 3
           }
         }
       },
@@ -291867,7 +293609,9 @@
                           "NE",
                           "GT",
                           "LT",
-                          "IN"
+                          "IN",
+                          "CONTAINS",
+                          "NOT_CONTAINS"
                         ],
                         "type": "string",
                         "example": "IN"
@@ -291929,6 +293673,17 @@
             "type": "string",
             "description": "The business domain to execute the query against",
             "example": "Conversations"
+          },
+          "properties": {
+            "type": "object",
+            "properties": {
+              "timezone": {
+                "type": "string",
+                "description": "Optional IANA timezone identifier used to evaluate and group time-based fields. Defaults to `UTC`.",
+                "example": "America/Los_Angeles"
+              }
+            },
+            "description": "Optional query properties."
           },
           "query": {
             "$ref": "#/components/schemas/QueryDefinition"
@@ -292463,6 +294218,32 @@
           }
         },
         "description": "Slots consumed and remaining for the measure category. By default an\naccount can register up to 3 custom measures, so `consumed + remaining`\nis the account's limit. Registering a new mapping when `remaining` is\n`0` returns `403`.\n"
+      },
+      "ChatResponse": {
+        "required": [
+          "chatId",
+          "token",
+          "ttlSeconds"
+        ],
+        "type": "object",
+        "properties": {
+          "chatId": {
+            "type": "string",
+            "description": "The conversation's chat. Maps 1:1 to the AgentCore `runtimeSessionId`.",
+            "example": "chat_chat_01jz8k3m4n5p6q7r8s9t111111"
+          },
+          "token": {
+            "type": "string",
+            "description": "Token the Chat SDK uses to subscribe to the chat's events. Scoped to this single `chatId`\nand **subscribe-only**. This is a credential. It must not be logged by any component on the path.\n",
+            "example": "eyJhbGciOiJIUzI1NiIsInR5cCI600000000..."
+          },
+          "ttlSeconds": {
+            "minimum": 1,
+            "type": "integer",
+            "description": "Seconds until `token` expires.",
+            "example": 900
+          }
+        }
       },
       "intelligence.v2.custom_operator": {
         "type": "object",
@@ -293459,17 +295240,17 @@
       "TextResult": {
         "title": "Text result",
         "required": [
-          "accountId",
-          "executionDetails",
-          "intelligenceConfiguration",
+          "id",
           "referenceIds",
           "operator",
-          "id",
-          "outputFormat",
           "metadata",
-          "conversationId",
+          "result",
           "dateCreated",
-          "result"
+          "executionDetails",
+          "outputFormat",
+          "accountId",
+          "intelligenceConfiguration",
+          "conversationId"
         ],
         "type": "object",
         "properties": {
@@ -293545,17 +295326,17 @@
       "JSONResult": {
         "title": "JSON result",
         "required": [
-          "accountId",
-          "executionDetails",
-          "intelligenceConfiguration",
+          "id",
           "referenceIds",
           "operator",
-          "id",
-          "outputFormat",
           "metadata",
-          "conversationId",
+          "result",
           "dateCreated",
-          "result"
+          "executionDetails",
+          "outputFormat",
+          "accountId",
+          "intelligenceConfiguration",
+          "conversationId"
         ],
         "type": "object",
         "properties": {
@@ -293623,17 +295404,17 @@
       "ClassificationResult": {
         "title": "Classification result",
         "required": [
-          "accountId",
-          "executionDetails",
-          "intelligenceConfiguration",
+          "id",
           "referenceIds",
           "operator",
-          "id",
-          "outputFormat",
           "metadata",
-          "conversationId",
+          "result",
           "dateCreated",
-          "result"
+          "executionDetails",
+          "outputFormat",
+          "accountId",
+          "intelligenceConfiguration",
+          "conversationId"
         ],
         "type": "object",
         "properties": {
@@ -293709,17 +295490,17 @@
       "ExtractionResult": {
         "title": "Extraction result",
         "required": [
-          "accountId",
-          "executionDetails",
-          "intelligenceConfiguration",
+          "id",
           "referenceIds",
           "operator",
-          "id",
-          "outputFormat",
           "metadata",
-          "conversationId",
+          "result",
           "dateCreated",
-          "result"
+          "executionDetails",
+          "outputFormat",
+          "accountId",
+          "intelligenceConfiguration",
+          "conversationId"
         ],
         "type": "object",
         "properties": {
@@ -294681,9 +296462,9 @@
       },
       "CreateOrUpdateOperatorRequest": {
         "required": [
-          "displayName",
+          "prompt",
           "outputFormat",
-          "prompt"
+          "displayName"
         ],
         "type": "object",
         "properties": {
@@ -297442,10 +299223,10 @@
       },
       "Knowledge": {
         "required": [
-          "name",
-          "updatedAt",
           "id",
+          "updatedAt",
           "status",
+          "name",
           "createdAt"
         ],
         "type": "object",
@@ -297893,12 +299674,12 @@
       },
       "KnowledgeBase": {
         "required": [
-          "updatedAt",
           "id",
-          "displayName",
+          "updatedAt",
           "status",
           "createdAt",
-          "version"
+          "version",
+          "displayName"
         ],
         "type": "object",
         "properties": {
@@ -298424,6 +300205,53 @@
           }
         }
       },
+      "LookupQueryRequest": {
+        "title": "LookupQueryRequest",
+        "required": [
+          "phone_number"
+        ],
+        "type": "object",
+        "properties": {
+          "phone_number": {
+            "maxLength": 64,
+            "minLength": 1,
+            "type": "string",
+            "description": "The phone number to lookup in E.164 or national format. Default country code is +1 (North America)."
+          },
+          "country_code": {
+            "type": "string",
+            "description": "The [country code](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) used if the phone number provided is in national format."
+          },
+          "fields": {
+            "maxItems": 10,
+            "type": "array",
+            "items": {
+              "enum": [
+                "validation",
+                "caller_name",
+                "sim_swap",
+                "call_forwarding",
+                "line_status",
+                "line_type_intelligence",
+                "identity_match",
+                "reassigned_number",
+                "sms_pumping_risk"
+              ],
+              "type": "string"
+            },
+            "description": "Packages of information to return for the phone number. Each package needs to be listed once. When no package is sent, only number validation is performed."
+          },
+          "identity_match": {
+            "$ref": "#/components/schemas/IdentityMatchParameters"
+          },
+          "reassigned_number": {
+            "$ref": "#/components/schemas/ReassignedNumberParameters"
+          },
+          "sms_pumping_risk": {
+            "$ref": "#/components/schemas/RiskParameters"
+          }
+        }
+      },
       "RiskParameters": {
         "title": "RiskParameters",
         "type": "object",
@@ -298439,34 +300267,94 @@
         "type": "object",
         "properties": {
           "first_name": {
-            "type": "string"
+            "type": "string",
+            "x-twilio": {
+              "pii": {
+                "handling": "sensitive",
+                "deleteSla": 0
+              }
+            }
           },
           "last_name": {
-            "type": "string"
+            "type": "string",
+            "x-twilio": {
+              "pii": {
+                "handling": "sensitive",
+                "deleteSla": 0
+              }
+            }
           },
           "address_line1": {
-            "type": "string"
+            "type": "string",
+            "x-twilio": {
+              "pii": {
+                "handling": "sensitive",
+                "deleteSla": 0
+              }
+            }
           },
           "address_line2": {
-            "type": "string"
+            "type": "string",
+            "x-twilio": {
+              "pii": {
+                "handling": "sensitive",
+                "deleteSla": 0
+              }
+            }
           },
           "city": {
-            "type": "string"
+            "type": "string",
+            "x-twilio": {
+              "pii": {
+                "handling": "sensitive",
+                "deleteSla": 0
+              }
+            }
           },
           "state": {
-            "type": "string"
+            "type": "string",
+            "x-twilio": {
+              "pii": {
+                "handling": "sensitive",
+                "deleteSla": 0
+              }
+            }
           },
           "postal_code": {
-            "type": "string"
+            "type": "string",
+            "x-twilio": {
+              "pii": {
+                "handling": "sensitive",
+                "deleteSla": 0
+              }
+            }
           },
           "address_country_code": {
-            "type": "string"
+            "type": "string",
+            "x-twilio": {
+              "pii": {
+                "handling": "sensitive",
+                "deleteSla": 0
+              }
+            }
           },
           "national_id": {
-            "type": "string"
+            "type": "string",
+            "x-twilio": {
+              "pii": {
+                "handling": "sensitive",
+                "deleteSla": 0
+              }
+            }
           },
           "date_of_birth": {
-            "type": "string"
+            "type": "string",
+            "x-twilio": {
+              "pii": {
+                "handling": "sensitive",
+                "deleteSla": 0
+              }
+            }
           }
         }
       },
@@ -298475,7 +300363,6 @@
         "type": "object",
         "properties": {
           "last_verified_date": {
-            "maxLength": 8,
             "type": "string"
           }
         }
@@ -298750,6 +300637,86 @@
             "type": "string",
             "description": "The absolute URL of the resource.",
             "format": "uri"
+          }
+        }
+      },
+      "LookupQueryResponse": {
+        "title": "LookupQueryResponse",
+        "type": "object",
+        "properties": {
+          "calling_country_code": {
+            "type": "string",
+            "description": "International dialing prefix of the phone number defined in the E.164 standard.",
+            "nullable": true
+          },
+          "country_code": {
+            "type": "string",
+            "description": "The phone number's [ISO country code](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2).",
+            "nullable": true,
+            "x-twilio": {
+              "pii": {
+                "handling": "standard",
+                "deleteSla": 30
+              }
+            }
+          },
+          "phone_number": {
+            "type": "string",
+            "description": "The phone number in [E.164](https://www.twilio.com/docs/glossary/what-e164) format, which consists of a + followed by the country code and subscriber number.",
+            "format": "phone-number",
+            "nullable": true,
+            "x-twilio": {
+              "pii": {
+                "handling": "standard",
+                "deleteSla": 30
+              }
+            }
+          },
+          "national_format": {
+            "type": "string",
+            "description": "The phone number in [national format](https://en.wikipedia.org/wiki/National_conventions_for_writing_telephone_numbers).",
+            "nullable": true,
+            "x-twilio": {
+              "pii": {
+                "handling": "standard",
+                "deleteSla": 30
+              }
+            }
+          },
+          "valid": {
+            "type": "boolean",
+            "description": "Boolean which indicates if the phone number is in a valid range that can be freely assigned by a carrier to a user."
+          },
+          "validation_errors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "description": "Contains reasons why a phone number is invalid. Possible values: TOO_SHORT, TOO_LONG, INVALID_BUT_POSSIBLE, INVALID_COUNTRY_CODE, INVALID_LENGTH, NOT_A_NUMBER."
+          },
+          "caller_name": {
+            "$ref": "#/components/schemas/CallerNameInfo"
+          },
+          "sim_swap": {
+            "$ref": "#/components/schemas/SimSwapInfo"
+          },
+          "call_forwarding": {
+            "$ref": "#/components/schemas/CallForwardingInfo"
+          },
+          "line_type_intelligence": {
+            "$ref": "#/components/schemas/LineTypeIntelligenceInfo"
+          },
+          "line_status": {
+            "$ref": "#/components/schemas/LineStatusInfo"
+          },
+          "identity_match": {
+            "$ref": "#/components/schemas/IdentityMatchInfo"
+          },
+          "reassigned_number": {
+            "$ref": "#/components/schemas/ReassignedNumberInfo"
+          },
+          "sms_pumping_risk": {
+            "$ref": "#/components/schemas/SmsPumpingRiskInfo"
           }
         }
       },
@@ -299708,9 +301675,9 @@
       },
       "ObservationInfo": {
         "required": [
-          "createdAt",
+          "id",
           "updatedAt",
-          "id"
+          "createdAt"
         ],
         "type": "object",
         "properties": {
@@ -299797,12 +301764,12 @@
       },
       "SummaryInfo": {
         "required": [
-          "occurredAt",
-          "updatedAt",
           "id",
+          "updatedAt",
+          "occurredAt",
+          "createdAt",
           "content",
-          "conversationId",
-          "createdAt"
+          "conversationId"
         ],
         "type": "object",
         "properties": {
@@ -299965,10 +301932,10 @@
             "type": "array",
             "items": {
               "required": [
+                "id",
                 "address",
                 "name",
-                "channel",
-                "id"
+                "channel"
               ],
               "type": "object",
               "properties": {
@@ -300481,10 +302448,10 @@
       "Store": {
         "required": [
           "id",
-          "displayName",
           "status",
           "intelligenceServiceId",
-          "version"
+          "version",
+          "displayName"
         ],
         "type": "object",
         "properties": {
@@ -300603,9 +302570,9 @@
       },
       "IdentityResolutionSettings": {
         "required": [
-          "matchingRules",
+          "version",
           "identifierConfigs",
-          "version"
+          "matchingRules"
         ],
         "type": "object",
         "properties": {
@@ -300791,8 +302758,8 @@
       },
       "TraitGroup": {
         "required": [
-          "displayName",
-          "version"
+          "version",
+          "displayName"
         ],
         "type": "object",
         "properties": {
@@ -301327,9 +303294,9 @@
       },
       "CreateDataMappingInput": {
         "required": [
-          "displayName",
+          "mappingTo",
           "mappingFrom",
-          "mappingTo"
+          "displayName"
         ],
         "type": "object",
         "properties": {
@@ -301360,13 +303327,13 @@
       },
       "DataMapping": {
         "required": [
-          "mappingFrom",
-          "updatedAt",
-          "mappingTo",
           "id",
-          "displayName",
+          "updatedAt",
+          "mappingFrom",
+          "mappingTo",
           "createdAt",
-          "version"
+          "version",
+          "displayName"
         ],
         "type": "object",
         "properties": {
@@ -301439,12 +303406,12 @@
       },
       "RecallObservationInfo": {
         "required": [
-          "occurredAt",
-          "updatedAt",
           "id",
-          "content",
+          "updatedAt",
+          "occurredAt",
           "source",
-          "createdAt"
+          "createdAt",
+          "content"
         ],
         "type": "object",
         "properties": {
@@ -301505,12 +303472,12 @@
       },
       "RecallSummaryInfo": {
         "required": [
-          "occurredAt",
-          "updatedAt",
           "id",
+          "updatedAt",
+          "occurredAt",
+          "createdAt",
           "content",
-          "conversationId",
-          "createdAt"
+          "conversationId"
         ],
         "type": "object",
         "properties": {
@@ -302153,8 +304120,8 @@
       },
       "CreateTraitExtractionStrategyInput": {
         "required": [
-          "displayName",
-          "storeId"
+          "storeId",
+          "displayName"
         ],
         "type": "object",
         "properties": {
@@ -302192,12 +304159,12 @@
       },
       "TraitExtractionStrategy": {
         "required": [
-          "updatedAt",
           "id",
-          "displayName",
+          "updatedAt",
           "storeId",
           "createdAt",
-          "version"
+          "version",
+          "displayName"
         ],
         "type": "object",
         "properties": {
@@ -302443,11 +304410,11 @@
       },
       "ObservationExtractionStrategy": {
         "required": [
-          "updatedAt",
           "id",
-          "displayName",
+          "updatedAt",
           "createdAt",
-          "version"
+          "version",
+          "displayName"
         ],
         "type": "object",
         "properties": {
@@ -302902,6 +304869,463 @@
           }
         },
         "description": "Response for a successfully created profile import task."
+      },
+      "CreateEntitiesInput": {
+        "maxProperties": 1,
+        "required": [
+          "entities"
+        ],
+        "type": "object",
+        "properties": {
+          "entities": {
+            "maxItems": 1000,
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EntityInput"
+            },
+            "description": "The entities to write. Each one names its own type and is validated against it. If\nany fails validation, none are written."
+          }
+        },
+        "additionalProperties": {
+          "not": { }
+        },
+        "description": "Request body for writing entities."
+      },
+      "EntitiesAccepted": {
+        "maxProperties": 3,
+        "required": [
+          "operationId"
+        ],
+        "type": "object",
+        "properties": {
+          "message": {
+            "maxLength": 1024,
+            "type": "string",
+            "example": "Entities accepted for processing."
+          },
+          "operationId": {
+            "pattern": "^mem_entityop_[0-7][0-9a-z]{25}$",
+            "type": "string",
+            "description": "Identifies the operation that tracks the request until it is applied.",
+            "example": "mem_entityop_00000000000000000000000000"
+          },
+          "entityIds": {
+            "maxItems": 1000,
+            "type": "array",
+            "items": {
+              "pattern": "^mem_entity_[0-7][0-9a-z]{25}$",
+              "type": "string",
+              "example": "mem_entity_00000000000000000000000000"
+            },
+            "description": "The identifier of each entity, in the order they were sent. An entity that names its\nown `id`, or whose type declares no keys, has its identifier here. An entity whose\ntype declares keys and that names no `id` is `null`: if its keys already identify an\nentity, the write keeps that entity's identifier, so read it by its keys instead."
+          }
+        },
+        "additionalProperties": {
+          "not": { }
+        },
+        "description": "Confirmation that a request was accepted, with the operation that tracks it."
+      },
+      "EntitiesMeta": {
+        "maxProperties": 4,
+        "type": "object",
+        "properties": {
+          "key": {
+            "maxLength": 64,
+            "type": "string",
+            "description": "The key of the list property that contains the actual data items.\nThis enables programmatic iteration over paginated results.\n",
+            "example": "entities"
+          },
+          "pageSize": {
+            "maximum": 1000,
+            "minimum": 1,
+            "type": "integer",
+            "description": "The number of entities returned in this page of results.",
+            "default": 50,
+            "example": 50
+          },
+          "nextToken": {
+            "maxLength": 4096,
+            "type": "string",
+            "description": "The token for the next page of results, absent on the last page.",
+            "example": "eyJlYXN0ZXIiOiJlZ2cifQ"
+          },
+          "previousToken": {
+            "maxLength": 4096,
+            "type": "string",
+            "description": "The token for the previous page of results, absent on the first page.",
+            "example": "eyJlYXN0ZXIiOiJlZ2cifQ"
+          }
+        },
+        "additionalProperties": {
+          "not": { }
+        },
+        "description": "Pagination cursors for a page of entities."
+      },
+      "Entity": {
+        "maxProperties": 9,
+        "required": [
+          "id",
+          "entityType",
+          "subject",
+          "source",
+          "createdAt",
+          "updatedAt",
+          "properties"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "pattern": "^mem_entity_[0-7][0-9a-z]{25}$",
+            "type": "string",
+            "description": "The unique identifier for this entity, which does not change when its values do.",
+            "example": "mem_entity_00000000000000000000000000"
+          },
+          "entityType": {
+            "$ref": "#/components/schemas/EntityTypeName"
+          },
+          "subject": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/EntityReferenceId"
+              }
+            ],
+            "description": "The profile or other entity this entity is held under.",
+            "example": "mem_profile_00000000000000000000000000"
+          },
+          "source": {
+            "$ref": "#/components/schemas/EntitySource"
+          },
+          "createdAt": {
+            "type": "string",
+            "description": "When this entity was first stored.",
+            "format": "date-time",
+            "example": "2026-01-15T10:30:01.000Z"
+          },
+          "updatedAt": {
+            "type": "string",
+            "description": "When this entity's present values were observed: the `occurredAt` of the write that\nset them, or the time it was processed if it gave none.",
+            "format": "date-time",
+            "example": "2026-01-15T10:30:00.000Z"
+          },
+          "deletedAt": {
+            "type": "string",
+            "description": "When this entity was deleted. Absent unless it has been. A deleted entity keeps its\nidentifier, and stops appearing in lists and queries.",
+            "format": "date-time",
+            "example": "2026-09-11T12:00:00.000Z"
+          },
+          "keys": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/EntityKeys"
+              }
+            ],
+            "description": "The values that identify this entity. Absent for a type that declares no keys."
+          },
+          "properties": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/EntityProperties"
+              }
+            ],
+            "description": "The entity's values."
+          }
+        },
+        "additionalProperties": {
+          "not": { }
+        },
+        "description": "A structured item held by a store, whose keys and properties are declared by its Entity\nType."
+      },
+      "EntityInput": {
+        "maxProperties": 7,
+        "required": [
+          "entityType",
+          "subject",
+          "source",
+          "properties"
+        ],
+        "type": "object",
+        "properties": {
+          "entityType": {
+            "$ref": "#/components/schemas/EntityTypeName"
+          },
+          "subject": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/EntityReferenceId"
+              }
+            ],
+            "description": "The profile or other entity this entity is held under, which has to be one of the\nentity type's subject types. It decides where the entity is stored and cannot be\nchanged once written.",
+            "example": "mem_profile_00000000000000000000000000"
+          },
+          "source": {
+            "$ref": "#/components/schemas/EntitySource"
+          },
+          "occurredAt": {
+            "type": "string",
+            "description": "When this entity's values were observed or produced, as distinct from when the write\nwas received. It becomes the entity's `updatedAt`, and defaults to the time the\nrequest is processed. A write replaces the stored values only when this is later than\ntheir `updatedAt`. Required for `twilio-consent`.",
+            "format": "date-time",
+            "example": "2026-01-15T10:30:00.000Z"
+          },
+          "id": {
+            "pattern": "^mem_entity_[0-7][0-9a-z]{25}$",
+            "type": "string",
+            "description": "An optional caller-supplied identifier, so that an entity later in the same request\ncan reference this one. It is kept for the entity's lifetime. For a keyed type, the\nfirst write of a key fixes the entity's identifier, later writes of that key keep it,\nand a write naming a different one is rejected. Omit it to have one assigned.",
+            "example": "mem_entity_00000000000000000000000000"
+          },
+          "properties": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/EntityProperties"
+              }
+            ],
+            "description": "The entity's values, validated against its type."
+          },
+          "keys": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/EntityKeys"
+              }
+            ],
+            "description": "The values that identify this entity, validated against the keys its type declares.\nThe first key is required; a later one may be left out. Omit this for a type that\ndeclares no keys."
+          }
+        },
+        "additionalProperties": {
+          "not": { }
+        },
+        "description": "One entity to write."
+      },
+      "EntityKeys": {
+        "title": "EntityKeys",
+        "maxProperties": 4,
+        "type": "object",
+        "additionalProperties": {
+          "title": "EntityPropertyValue",
+          "description": "The value of one entity key or property. A string, number, boolean, or array property carries\nits literal value. Numbers, including those inside an array, must be between\n-9007199254740992 and 9007199254740992 (±2^53). A reference property carries the\nreferenced entity's identifier, which states the kind of thing it names on its own. When the read set `expand`, it instead\ncarries an object holding that identifier, the referenced entity's type, and\nits values."
+        },
+        "description": "Key values, as a map of key name to value. On an entity these are the values that\nidentify it; in a query they narrow the results, and any key you leave out is\nunconstrained. Entity types that declare no keys have none. A reference key carries the\nreferenced identifier, or the resolved reference when the read set `expand`.",
+        "example": {
+          "channelType": "EMAIL",
+          "channelAddress": "alex@example.com",
+          "sender": "news@acme.com",
+          "scope": "marketing"
+        }
+      },
+      "EntityList": {
+        "maxProperties": 2,
+        "type": "object",
+        "properties": {
+          "entities": {
+            "maxItems": 1000,
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Entity"
+            },
+            "description": "The page of entities."
+          },
+          "meta": {
+            "$ref": "#/components/schemas/EntitiesMeta"
+          }
+        },
+        "additionalProperties": {
+          "not": { }
+        },
+        "description": "A page of entities."
+      },
+      "EntityPatch": {
+        "maxProperties": 3,
+        "required": [
+          "source",
+          "properties"
+        ],
+        "type": "object",
+        "properties": {
+          "source": {
+            "$ref": "#/components/schemas/EntitySource"
+          },
+          "occurredAt": {
+            "type": "string",
+            "description": "When this change was observed or produced, as distinct from when the request was\nreceived. It becomes the entity's `updatedAt`, and defaults to the time the request is\nprocessed. The change applies only when this is later than the entity's present\n`updatedAt`. Required for `twilio-consent`.",
+            "format": "date-time",
+            "example": "2026-09-11T12:00:00.000Z"
+          },
+          "properties": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/EntityProperties"
+              }
+            ],
+            "description": "The properties to change, merged over the entity's present values. A property set to\n`null` is removed. The merged result is validated against the entity type."
+          }
+        },
+        "additionalProperties": {
+          "not": { }
+        },
+        "description": "The changes to merge over an entity's present values."
+      },
+      "EntityProperties": {
+        "title": "EntityProperties",
+        "maxProperties": 100,
+        "type": "object",
+        "additionalProperties": {
+          "title": "EntityPropertyValue",
+          "description": "The value of one entity key or property. A string, number, boolean, or array property carries\nits literal value. Numbers, including those inside an array, must be between\n-9007199254740992 and 9007199254740992 (±2^53). A reference property carries the\nreferenced entity's identifier, which states the kind of thing it names on its own. When the read set `expand`, it instead\ncarries an object holding that identifier, the referenced entity's type, and\nits values."
+        },
+        "description": "An entity's values, as a map of property name to value. Every property is declared by the\nentity's type.",
+        "example": {
+          "status": "OPT_IN"
+        }
+      },
+      "EntityPropertyName": {
+        "maxLength": 64,
+        "minLength": 1,
+        "pattern": "^[a-z][a-zA-Z0-9]{0,63}$",
+        "type": "string",
+        "description": "The name of a key or property declared by an Entity Type.",
+        "example": "channelAddress"
+      },
+      "EntityQuery": {
+        "maxProperties": 7,
+        "required": [
+          "entityType",
+          "subject"
+        ],
+        "type": "object",
+        "properties": {
+          "entityType": {
+            "$ref": "#/components/schemas/EntityTypeName"
+          },
+          "subject": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/EntityReferenceId"
+              }
+            ],
+            "description": "The identifier of the subject to read under, such as the profile a consent is held\nfor.",
+            "example": "mem_profile_00000000000000000000000000"
+          },
+          "keys": {
+            "$ref": "#/components/schemas/EntityKeys"
+          },
+          "occurredAfter": {
+            "type": "string",
+            "description": "Only return entities whose `updatedAt` is at or after this time.",
+            "format": "date-time",
+            "example": "2026-01-01T00:00:00.000Z"
+          },
+          "occurredBefore": {
+            "type": "string",
+            "description": "Only return entities whose `updatedAt` is before this time.",
+            "format": "date-time",
+            "example": "2026-02-01T00:00:00.000Z"
+          },
+          "pageSize": {
+            "maximum": 1000,
+            "minimum": 1,
+            "type": "integer",
+            "description": "The maximum number of entities to return per page.",
+            "default": 50,
+            "example": 50
+          },
+          "pageToken": {
+            "maxLength": 4096,
+            "type": "string",
+            "description": "The token for the page of results to retrieve.",
+            "example": "eyJlYXN0ZXIiOiJlZ2cifQ"
+          },
+          "orderBy": {
+            "enum": [
+              "ASC",
+              "DESC"
+            ],
+            "type": "string",
+            "description": "The order of results by `updatedAt`. Defaults to newest first.",
+            "default": "DESC",
+            "example": "DESC"
+          }
+        },
+        "additionalProperties": {
+          "not": { }
+        },
+        "description": "The subject, keys, and time range to narrow a read of one entity type by."
+      },
+      "EntityReferenceId": {
+        "maxLength": 64,
+        "pattern": "^[a-z][a-z0-9]*_[a-z0-9]+_[0-7][0-9a-z]{25}$",
+        "type": "string",
+        "description": "The identifier of a referenced entity, profile, or conversation. It is the value a\nreference property carries, and the form an entity's subject takes. The identifier states which kind of thing it names, so the\ntype is not repeated alongside it. A reference to a built-in type that names something\nthe platform already holds, such as a profile or a conversation, carries that\nresource's own identifier.",
+        "example": "mem_profile_00000000000000000000000000"
+      },
+      "EntitySource": {
+        "maxLength": 128,
+        "pattern": "^[a-z0-9-]+/[a-z0-9-]+/v[0-9]{1,2}(/[a-z0-9-_]+)*$",
+        "type": "string",
+        "description": "Where this entity came from, as `{company}/{product}/{version}`, optionally followed by\nfurther path segments. The `twilio` company namespace is reserved for entities written by\nTwilio itself.",
+        "example": "acme/crm/v1"
+      },
+      "EntityTypeName": {
+        "maxLength": 64,
+        "minLength": 3,
+        "pattern": "^[a-z][a-z0-9-]*$",
+        "type": "string",
+        "description": "The name of an Entity Type registered for the store. Names beginning `twilio-` are\nbuilt-in types.",
+        "example": "twilio-consent"
+      },
+      "twilio_memory_v1_TwilioServiceErrorResponse": {
+        "required": [
+          "type",
+          "title",
+          "status",
+          "code"
+        ],
+        "type": "object",
+        "properties": {
+          "type": {
+            "maxLength": 256,
+            "type": "string",
+            "description": "A URL to the [Twilio error directory](https://www.twilio.com/docs/api/errors) page for the error code.",
+            "format": "uri-reference"
+          },
+          "title": {
+            "maxLength": 128,
+            "minLength": 1,
+            "type": "string",
+            "description": "A short summary of the kind of error, the same for every occurrence of it."
+          },
+          "status": {
+            "maximum": 599,
+            "minimum": 400,
+            "type": "integer",
+            "description": "The HTTP status code of the response."
+          },
+          "detail": {
+            "maxLength": 1024,
+            "minLength": 1,
+            "type": "string",
+            "description": "An explanation of this occurrence of the error."
+          },
+          "instance": {
+            "maxLength": 2048,
+            "type": "string",
+            "description": "The path of the request that failed.",
+            "format": "uri-reference"
+          },
+          "code": {
+            "maximum": 99999,
+            "minimum": 10000,
+            "type": "integer",
+            "description": "The Twilio error code."
+          }
+        },
+        "description": "An error, in the Problem Details format of [RFC 9457](https://www.rfc-editor.org/rfc/rfc9457.html), with the Twilio error code added.",
+        "example": {
+          "type": "https://www.twilio.com/docs/api/errors/20422",
+          "title": "Invalid Parameter",
+          "status": 400,
+          "detail": "Field 'entities' cannot be empty",
+          "instance": "/v1/Stores/mem_store_01jbs1xvpbe1yb8ywr0dd6ze10/Entities",
+          "code": 20422
+        }
       },
       "messaging.v1.service.alpha_sender": {
         "type": "object",
@@ -304948,6 +307372,55 @@
           }
         },
         "description": "Request body for creating or updating a sender circuit breaker."
+      },
+      "messaging.v1.service.circuit_breaker_bulk_upsert_request": {
+        "required": [
+          "circuit_breakers"
+        ],
+        "type": "object",
+        "properties": {
+          "circuit_breakers": {
+            "maxItems": 500,
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/messaging.v1.service.circuit_breaker_bulk_upsert_item"
+            },
+            "description": "Circuit breakers to set. Each MCC and MNC pair may appear once."
+          }
+        },
+        "description": "Request body for creating or updating several circuit breakers of a sender at once."
+      },
+      "messaging.v1.service.circuit_breaker_bulk_upsert_item": {
+        "required": [
+          "throttle"
+        ],
+        "type": "object",
+        "properties": {
+          "mcc": {
+            "pattern": "^[0-9]{3}$",
+            "type": "string",
+            "description": "Mobile country code, three digits. Leave out or null for every network.",
+            "nullable": true,
+            "example": "310"
+          },
+          "mnc": {
+            "pattern": "^[0-9]{3}$",
+            "type": "string",
+            "description": "Mobile network code, three digits. Leave out or null for every network of the MCC.",
+            "nullable": true,
+            "example": "260"
+          },
+          "throttle": {
+            "maximum": 1,
+            "minimum": 0,
+            "type": "number",
+            "description": "Share of traffic, from 0 to 1, the sender is throttled to.",
+            "format": "double",
+            "example": 0.25
+          }
+        },
+        "description": "A circuit breaker of a bulk upsert. An MNC requires an MCC."
       },
       "messaging.v1.service.circuit_breaker_upsert": {
         "required": [
@@ -308456,10 +310929,10 @@
       },
       "numbers.v1.a2p_registration_details_fetch": {
         "required": [
-          "phoneNumber",
-          "phoneNumberSid",
           "accountSid",
-          "externalPhoneNumberStatus"
+          "phoneNumberSid",
+          "externalPhoneNumberStatus",
+          "phoneNumber"
         ],
         "type": "object",
         "properties": {
@@ -309005,10 +311478,10 @@
       },
       "numbers.v2.a2p_registration_details_fetch": {
         "required": [
-          "phoneNumber",
-          "phoneNumberSid",
           "accountSid",
-          "externalPhoneNumberStatus"
+          "phoneNumberSid",
+          "externalPhoneNumberStatus",
+          "phoneNumber"
         ],
         "type": "object",
         "properties": {
@@ -315701,6 +318174,54 @@
           "url": {
             "type": "string",
             "description": "The absolute URL of the Build Status resource.",
+            "format": "uri",
+            "nullable": true
+          }
+        }
+      },
+      "serverless.v1.service.build.build_status_details": {
+        "type": "object",
+        "properties": {
+          "sid": {
+            "maxLength": 34,
+            "minLength": 34,
+            "pattern": "^ZB[0-9a-fA-F]{32}$",
+            "type": "string",
+            "description": "The unique string that we created to identify the Build resource.",
+            "nullable": true
+          },
+          "account_sid": {
+            "maxLength": 34,
+            "minLength": 34,
+            "pattern": "^AC[0-9a-fA-F]{32}$",
+            "type": "string",
+            "description": "The SID of the [Account](https://www.twilio.com/docs/iam/api/account) that created the Build resource.",
+            "nullable": true
+          },
+          "service_sid": {
+            "maxLength": 34,
+            "minLength": 34,
+            "pattern": "^ZS[0-9a-fA-F]{32}$",
+            "type": "string",
+            "description": "The SID of the Service that the Build resource is associated with.",
+            "nullable": true
+          },
+          "status": {
+            "$ref": "#/components/schemas/build_status_enum_status"
+          },
+          "error_code": {
+            "type": "integer",
+            "description": "The code of the error that failed the build. Only present when `status` is `failed`, otherwise `null`. See the [Twilio error codes](https://www.twilio.com/docs/api/errors) for the meaning of each code.",
+            "nullable": true
+          },
+          "error_message": {
+            "type": "string",
+            "description": "A message that describes why the build failed. Only present when `status` is `failed`, otherwise `null`. It does not include stack traces or internal paths.",
+            "nullable": true
+          },
+          "url": {
+            "type": "string",
+            "description": "The absolute URL of the Build Status Details resource.",
             "format": "uri",
             "nullable": true
           }
@@ -324273,6 +326794,11 @@
           "sna": {
             "description": "The set of fields used for a silent network auth (`sna`) verification. Contains a single field with the URL to be invoked to verify the phone number."
           },
+          "risk_response": {
+            "type": "string",
+            "description": "The outcome of the device risk evaluation requested with `Risk.TelemetryId`. Can be: `allow`, `block`, `unavailable` (the risk engine could not be reached in time) or `error` (the risk engine returned an error). Whether a `block` is enforced depends on the service configuration: in log only mode it is recorded and the verification proceeds; when enforced, no verification is created and create returns a 403. Omitted when no evaluation was attempted, either because `Risk.TelemetryId` was not provided or because the account is not enabled for device risk evaluation.",
+            "nullable": true
+          },
           "url": {
             "type": "string",
             "description": "The absolute URL of the Verification resource.",
@@ -328293,11 +330819,11 @@
       },
       "SharedKeyWithSecret": {
         "required": [
-          "friendlyName",
-          "updatedAt",
           "id",
-          "secret",
-          "createdAt"
+          "updatedAt",
+          "friendlyName",
+          "createdAt",
+          "secret"
         ],
         "type": "object",
         "properties": {
@@ -331267,6 +333793,48 @@
           }
         }
       },
+      "BadGatewayError": {
+        "description": "A chat-domain dependency failed - chat-user lookup, chat creation, participant addition or\ntoken minting. A create may be partially complete; retrying with the same `Idempotency-Key`\nlets the service reconcile rather than duplicate.\n",
+        "content": {
+          "application/json": {
+            "schema": {
+              "required": [
+                "code",
+                "message",
+                "httpStatusCode"
+              ],
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "integer",
+                  "description": "Twilio-specific error code",
+                  "format": "int32"
+                },
+                "message": {
+                  "type": "string",
+                  "description": "A human readable error message"
+                },
+                "httpStatusCode": {
+                  "type": "integer",
+                  "description": "HTTP response status code",
+                  "format": "int32"
+                },
+                "userError": {
+                  "type": "boolean",
+                  "description": "Whether the error is a user error (true) or a system error (false)"
+                },
+                "params": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "description": "A map of parameters related to the error, for example, a `params.twilioErrorCodeUrl` might hold a URL or link to additional information"
+                }
+              }
+            }
+          }
+        }
+      },
       "RateLimitError": {
         "description": "Too Many requests (rate limit exceeded for request originating from public API)",
         "headers": {
@@ -331709,6 +334277,122 @@
               "message": "Precondition Failed",
               "more_info": "https://www.twilio.com/docs/api/errors/20412",
               "status": 412
+            }
+          }
+        }
+      },
+      "BadRequestProblem": {
+        "description": "The request is not valid. `detail` says why.",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/twilio_memory_v1_TwilioServiceErrorResponse"
+            },
+            "example": {
+              "type": "https://www.twilio.com/docs/api/errors/20422",
+              "title": "Invalid Parameter",
+              "status": 400,
+              "detail": "Field 'entities' cannot be empty",
+              "instance": "/v1/Stores/mem_store_01jbs1xvpbe1yb8ywr0dd6ze10/Entities",
+              "code": 20422
+            }
+          }
+        }
+      },
+      "ConflictProblem": {
+        "description": "The request conflicts with what is stored. `detail` says why.",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/twilio_memory_v1_TwilioServiceErrorResponse"
+            },
+            "example": {
+              "type": "https://www.twilio.com/docs/api/errors/20409",
+              "title": "Conflict",
+              "status": 409,
+              "detail": "conflict: entity mem_entity_01jbs1xvpbe1yb8ywr0dd6ze11 is still referenced by other entities; delete those first",
+              "instance": "/v1/Stores/mem_store_01jbs1xvpbe1yb8ywr0dd6ze10/Entities/mem_entity_01jbs1xvpbe1yb8ywr0dd6ze11",
+              "code": 20409
+            }
+          }
+        }
+      },
+      "InternalServerErrorProblem": {
+        "description": "The request failed because of an error in the service.",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/twilio_memory_v1_TwilioServiceErrorResponse"
+            },
+            "example": {
+              "type": "https://www.twilio.com/docs/api/errors/20500",
+              "title": "Internal Server Error",
+              "status": 500,
+              "detail": "Failed to read the entity",
+              "instance": "/v1/Stores/mem_store_01jbs1xvpbe1yb8ywr0dd6ze10/Entities/mem_entity_01jbs1xvpbe1yb8ywr0dd6ze11",
+              "code": 20500
+            }
+          }
+        }
+      },
+      "NotFoundProblem": {
+        "description": "The resource was not found.",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/twilio_memory_v1_TwilioServiceErrorResponse"
+            },
+            "example": {
+              "type": "https://www.twilio.com/docs/api/errors/20404",
+              "title": "Not Found",
+              "status": 404,
+              "detail": "Entity not found",
+              "instance": "/v1/Stores/mem_store_01jbs1xvpbe1yb8ywr0dd6ze10/Entities/mem_entity_01jbs1xvpbe1yb8ywr0dd6ze11",
+              "code": 20404
+            }
+          }
+        }
+      },
+      "ServiceUnavailableProblem": {
+        "description": "The service could not serve the request right now. Retry it later.",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/twilio_memory_v1_TwilioServiceErrorResponse"
+            },
+            "example": {
+              "type": "https://www.twilio.com/docs/api/errors/20503",
+              "title": "Service Unavailable",
+              "status": 503,
+              "detail": "Failed to write the entities; retry the request",
+              "instance": "/v1/Stores/mem_store_01jbs1xvpbe1yb8ywr0dd6ze10/Entities",
+              "code": 20503
+            }
+          }
+        }
+      },
+      "TooManyRequestsProblem": {
+        "description": "Too many requests were sent. Retry according to the `Retry-After` response header.",
+        "headers": {
+          "Retry-After": {
+            "description": "The number of seconds to wait before sending another request.",
+            "schema": {
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          }
+        },
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/twilio_memory_v1_TwilioServiceErrorResponse"
+            },
+            "example": {
+              "type": "https://www.twilio.com/docs/api/errors/20429",
+              "title": "Too Many Requests",
+              "status": 429,
+              "detail": "Too many requests. Retry according to the Retry-After response header.",
+              "code": 20429
             }
           }
         }
@@ -332500,6 +335184,26 @@
           "pattern": "^mem_obsextraction_[0-7][0-9a-z]{25}$",
           "type": "string",
           "example": "mem_obsextraction_00000000000000000000000000"
+        }
+      },
+      "EntityId": {
+        "name": "entityId",
+        "in": "path",
+        "description": "A unique Entity ID using Twilio Type ID (TTID) format",
+        "required": true,
+        "schema": {
+          "pattern": "^mem_entity_[0-7][0-9a-z]{25}$",
+          "type": "string",
+          "example": "mem_entity_00000000000000000000000000"
+        }
+      },
+      "Expand": {
+        "name": "expand",
+        "in": "query",
+        "description": "Resolve every reference key and property inline, so that each one carries the referenced\nentity's type and values rather than its identifier alone. A reference key expands under\n`keys` and a reference property under `properties`. References are resolved one level\ndeep, and an entity's subject is not expanded.",
+        "schema": {
+          "type": "boolean",
+          "default": false
         }
       },
       "XTwilioApiVersion": {
@@ -334294,6 +336998,15 @@
           "example": 5
         }
       },
+      "Operation-Id": {
+        "description": "The identifier of the operation that tracks an accepted asynchronous request.",
+        "schema": {
+          "pattern": "^mem_[a-z]{3,44}op_[0-7][0-9a-z]{25}$",
+          "type": "string",
+          "description": "The operation identifier.",
+          "example": "mem_entityop_00000000000000000000000000"
+        }
+      },
       "Access-Control-Max-Age": {
         "description": "Indicates how long the results of preflight request can be cached for",
         "schema": {
@@ -334427,6 +337140,10 @@
       "twilio_insights_v3_basic_apikey_or_accountsid": {
         "type": "http",
         "description": "This API uses [basic authentication](https://www.twilio.com/docs/glossary/what-is-basic-authentication). Use an [API key](https://www.twilio.com/docs/iam/api-keys) as the username and the API key secret as the password. You can also use your account SID and auth token, but limit their use to local testing.",
+        "scheme": "basic"
+      },
+      "twilio_insights_v3_accountSid_authToken": {
+        "type": "http",
         "scheme": "basic"
       },
       "twilio_intelligence_v2_accountSid_authToken": {
@@ -335134,6 +337851,10 @@
       "description": "A communication is the smallest unit of interaction within a conversation. Each communication represents a single event—such as an SMS message or a voice utterance."
     },
     {
+      "name": "ConversationsV2Context",
+      "description": "A context is a freeform JSON data item attached to a conversation, such as an AI agent tool call, an intelligence operator result, or custom data from an external system. Contexts are immutable; they can be created or deleted, but not updated."
+    },
+    {
       "name": "ConversationsV2Action",
       "description": "Perform actions within a Conversation. Actions trigger side effects such as sending messages and return 202 Accepted."
     },
@@ -335526,6 +338247,10 @@
     {
       "name": "TwilioInsightsConfig",
       "description": "Twilio Insights Config API for custom measure field mapping registration."
+    },
+    {
+      "name": "TwilioInsightsExplorer",
+      "description": "Twilio Insights Explorer API, for integrating with 1Console Insights AI assistant."
     },
     {
       "name": "IntelligenceV2CustomOperator"
@@ -336141,6 +338866,9 @@
     },
     {
       "name": "ServerlessV1BuildStatus"
+    },
+    {
+      "name": "ServerlessV1BuildStatusDetails"
     },
     {
       "name": "ServerlessV1Deployment"

@@ -5,6 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using Microsoft.Kiota.Abstractions;
 using Soenneker.Twilio.OpenApiClient.Models;
 using Soenneker.Twilio.OpenApiClient.Twilio_serverless_v1.V1.Services.Item.Builds.Item.Status;
+using Soenneker.Twilio.OpenApiClient.Twilio_serverless_v1.V1.Services.Item.Builds.Item.StatusDetails;
 using System.Collections.Generic;
 using System.IO;
 using System.Threading.Tasks;
@@ -22,6 +23,11 @@ namespace Soenneker.Twilio.OpenApiClient.Twilio_serverless_v1.V1.Services.Item.B
         public global::Soenneker.Twilio.OpenApiClient.Twilio_serverless_v1.V1.Services.Item.Builds.Item.Status.StatusRequestBuilder Status
         {
             get => new global::Soenneker.Twilio.OpenApiClient.Twilio_serverless_v1.V1.Services.Item.Builds.Item.Status.StatusRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The detailed status of a Build resource, including error information.</summary>
+        public global::Soenneker.Twilio.OpenApiClient.Twilio_serverless_v1.V1.Services.Item.Builds.Item.StatusDetails.StatusDetailsRequestBuilder StatusDetails
+        {
+            get => new global::Soenneker.Twilio.OpenApiClient.Twilio_serverless_v1.V1.Services.Item.Builds.Item.StatusDetails.StatusDetailsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Twilio.OpenApiClient.Twilio_serverless_v1.V1.Services.Item.Builds.Item.WithSItemRequestBuilder"/> and sets the default values.
