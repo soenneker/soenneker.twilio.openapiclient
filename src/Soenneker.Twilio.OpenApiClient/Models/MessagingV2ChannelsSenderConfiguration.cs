@@ -20,6 +20,8 @@ namespace Soenneker.Twilio.OpenApiClient.Models
         {
             if (parseNode.GetChildNode("account_type") is null) { _explicitNullValueAccountType = default!; _explicitNullProperties?.Remove("account_type"); }
             else if (parseNode.GetChildNode("account_type") is { } nullNodeAccountType && nullNodeAccountType.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AccountType = null;
+            if (parseNode.GetChildNode("user_access_token") is null) { _explicitNullValueUserAccessToken = default!; _explicitNullProperties?.Remove("user_access_token"); }
+            else if (parseNode.GetChildNode("user_access_token") is { } nullNodeUserAccessToken && nullNodeUserAccessToken.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) UserAccessToken = null;
             if (parseNode.GetChildNode("verification_code") is null) { _explicitNullValueVerificationCode = default!; _explicitNullProperties?.Remove("verification_code"); }
             else if (parseNode.GetChildNode("verification_code") is { } nullNodeVerificationCode && nullNodeVerificationCode.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) VerificationCode = null;
             if (parseNode.GetChildNode("verification_method") is null) { _explicitNullValueVerificationMethod = default!; _explicitNullProperties?.Remove("verification_method"); }
@@ -35,6 +37,16 @@ namespace Soenneker.Twilio.OpenApiClient.Models
         private global::Soenneker.Twilio.OpenApiClient.Models.MessagingV2ChannelsSenderConfigurationAccountType? _explicitNullValueAccountType = default!;
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>A user access token for the sender. Write-only; it is never returned in responses.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? UserAccessToken { get => _explicitNullValueUserAccessToken; set { _explicitNullValueUserAccessToken = value; AdditionalData?.Remove("user_access_token"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("user_access_token"); else _explicitNullProperties?.Remove("user_access_token"); } }
+        private string? _explicitNullValueUserAccessToken = default!;
+#nullable restore
+#else
+        public string UserAccessToken { get => _explicitNullValueUserAccessToken; set { _explicitNullValueUserAccessToken = value; AdditionalData?.Remove("user_access_token"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("user_access_token"); else _explicitNullProperties?.Remove("user_access_token"); } }
+        private string _explicitNullValueUserAccessToken = default!;
+#endif
         /// <summary>The verification code.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -93,9 +105,10 @@ namespace Soenneker.Twilio.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(5)
+            return new Dictionary<string, Action<IParseNode>>(6)
             {
                 { "account_type", n => { var parsed = n.GetEnumValue<global::Soenneker.Twilio.OpenApiClient.Models.MessagingV2ChannelsSenderConfigurationAccountType>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueAccountType = default; _explicitNullProperties?.Remove("account_type"); AdditionalData["account_type"] = unknown; } else { AccountType = parsed; AdditionalData.Remove("account_type"); } } },
+                { "user_access_token", n => { UserAccessToken = n.GetStringValue(); } },
                 { "verification_code", n => { VerificationCode = n.GetStringValue(); } },
                 { "verification_method", n => { var parsed = n.GetEnumValue<global::Soenneker.Twilio.OpenApiClient.Models.MessagingV2ChannelsSenderConfigurationVerificationMethod>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueVerificationMethod = default; _explicitNullProperties?.Remove("verification_method"); AdditionalData["verification_method"] = unknown; } else { VerificationMethod = parsed; AdditionalData.Remove("verification_method"); } } },
                 { "voice_application_sid", n => { VoiceApplicationSid = n.GetStringValue(); } },
@@ -110,6 +123,7 @@ namespace Soenneker.Twilio.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteEnumValue<global::Soenneker.Twilio.OpenApiClient.Models.MessagingV2ChannelsSenderConfigurationAccountType>("account_type", AccountType);
+            writer.WriteStringValue("user_access_token", UserAccessToken);
             writer.WriteStringValue("verification_code", VerificationCode);
             writer.WriteEnumValue<global::Soenneker.Twilio.OpenApiClient.Models.MessagingV2ChannelsSenderConfigurationVerificationMethod>("verification_method", VerificationMethod);
             writer.WriteStringValue("voice_application_sid", VoiceApplicationSid);

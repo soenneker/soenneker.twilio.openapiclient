@@ -27,6 +27,12 @@ namespace Soenneker.Twilio.OpenApiClient.Models
             else if (parseNode.GetChildNode("DoNotShareWarningEnabled") is { } nullNodeDoNotShareWarningEnabled && nullNodeDoNotShareWarningEnabled.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DoNotShareWarningEnabled = null;
             if (parseNode.GetChildNode("DtmfInputRequired") is null) { _explicitNullValueDtmfInputRequired = default!; _explicitNullProperties?.Remove("DtmfInputRequired"); }
             else if (parseNode.GetChildNode("DtmfInputRequired") is { } nullNodeDtmfInputRequired && nullNodeDtmfInputRequired.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DtmfInputRequired = null;
+            if (parseNode.GetChildNode("Email.From") is null) { _explicitNullValueEmailFrom = default!; _explicitNullProperties?.Remove("Email.From"); }
+            else if (parseNode.GetChildNode("Email.From") is { } nullNodeEmailFrom && nullNodeEmailFrom.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) EmailFrom = null;
+            if (parseNode.GetChildNode("Email.FromName") is null) { _explicitNullValueEmailFromName = default!; _explicitNullProperties?.Remove("Email.FromName"); }
+            else if (parseNode.GetChildNode("Email.FromName") is { } nullNodeEmailFromName && nullNodeEmailFromName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) EmailFromName = null;
+            if (parseNode.GetChildNode("Email.TemplateId") is null) { _explicitNullValueEmailTemplateId = default!; _explicitNullProperties?.Remove("Email.TemplateId"); }
+            else if (parseNode.GetChildNode("Email.TemplateId") is { } nullNodeEmailTemplateId && nullNodeEmailTemplateId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) EmailTemplateId = null;
             if (parseNode.GetChildNode("FriendlyName") is null) { _explicitNullValueFriendlyName = default!; _explicitNullProperties?.Remove("FriendlyName"); }
             else if (parseNode.GetChildNode("FriendlyName") is { } nullNodeFriendlyName && nullNodeFriendlyName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) FriendlyName = null;
             if (parseNode.GetChildNode("LookupEnabled") is null) { _explicitNullValueLookupEnabled = default!; _explicitNullProperties?.Remove("LookupEnabled"); }
@@ -95,6 +101,36 @@ namespace Soenneker.Twilio.OpenApiClient.Models
         /// <summary>Whether to ask the user to press a number before delivering the verify code in a phone call.</summary>
         public bool? DtmfInputRequired { get => _explicitNullValueDtmfInputRequired; set { _explicitNullValueDtmfInputRequired = value; AdditionalData?.Remove("DtmfInputRequired"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("DtmfInputRequired"); else _explicitNullProperties?.Remove("DtmfInputRequired"); } }
         private bool? _explicitNullValueDtmfInputRequired = default!;
+        /// <summary>The email address to use as the sender of Verify emails for the service.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? EmailFrom { get => _explicitNullValueEmailFrom; set { _explicitNullValueEmailFrom = value; AdditionalData?.Remove("Email.From"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("Email.From"); else _explicitNullProperties?.Remove("Email.From"); } }
+        private string? _explicitNullValueEmailFrom = default!;
+#nullable restore
+#else
+        public string EmailFrom { get => _explicitNullValueEmailFrom; set { _explicitNullValueEmailFrom = value; AdditionalData?.Remove("Email.From"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("Email.From"); else _explicitNullProperties?.Remove("Email.From"); } }
+        private string _explicitNullValueEmailFrom = default!;
+#endif
+        /// <summary>The name to display as the sender of Verify emails for the service.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? EmailFromName { get => _explicitNullValueEmailFromName; set { _explicitNullValueEmailFromName = value; AdditionalData?.Remove("Email.FromName"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("Email.FromName"); else _explicitNullProperties?.Remove("Email.FromName"); } }
+        private string? _explicitNullValueEmailFromName = default!;
+#nullable restore
+#else
+        public string EmailFromName { get => _explicitNullValueEmailFromName; set { _explicitNullValueEmailFromName = value; AdditionalData?.Remove("Email.FromName"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("Email.FromName"); else _explicitNullProperties?.Remove("Email.FromName"); } }
+        private string _explicitNullValueEmailFromName = default!;
+#endif
+        /// <summary>The ID of the Twilio Email content template that Verify uses to build the emails of the service. Not to be confused with `DefaultTemplateSid`, a Verify template available for the SMS, RBM and WhatsApp channels.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? EmailTemplateId { get => _explicitNullValueEmailTemplateId; set { _explicitNullValueEmailTemplateId = value; AdditionalData?.Remove("Email.TemplateId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("Email.TemplateId"); else _explicitNullProperties?.Remove("Email.TemplateId"); } }
+        private string? _explicitNullValueEmailTemplateId = default!;
+#nullable restore
+#else
+        public string EmailTemplateId { get => _explicitNullValueEmailTemplateId; set { _explicitNullValueEmailTemplateId = value; AdditionalData?.Remove("Email.TemplateId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("Email.TemplateId"); else _explicitNullProperties?.Remove("Email.TemplateId"); } }
+        private string _explicitNullValueEmailTemplateId = default!;
+#endif
         /// <summary>A descriptive string that you create to describe the verification service. It can be up to 32 characters long. **This value should not contain PII.**</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -272,13 +308,16 @@ namespace Soenneker.Twilio.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(26)
+            return new Dictionary<string, Action<IParseNode>>(29)
             {
                 { "CodeLength", n => { CodeLength = n.GetIntValue(); } },
                 { "CustomCodeEnabled", n => { CustomCodeEnabled = n.GetBoolValue(); } },
                 { "DefaultTemplateSid", n => { DefaultTemplateSid = n.GetStringValue(); } },
                 { "DoNotShareWarningEnabled", n => { DoNotShareWarningEnabled = n.GetBoolValue(); } },
                 { "DtmfInputRequired", n => { DtmfInputRequired = n.GetBoolValue(); } },
+                { "Email.From", n => { EmailFrom = n.GetStringValue(); } },
+                { "Email.FromName", n => { EmailFromName = n.GetStringValue(); } },
+                { "Email.TemplateId", n => { EmailTemplateId = n.GetStringValue(); } },
                 { "FriendlyName", n => { FriendlyName = n.GetStringValue(); } },
                 { "LookupEnabled", n => { LookupEnabled = n.GetBoolValue(); } },
                 { "Passkeys.AuthenticatorAttachment", n => { PasskeysAuthenticatorAttachment = n.GetStringValue(); } },
@@ -314,6 +353,9 @@ namespace Soenneker.Twilio.OpenApiClient.Models
             writer.WriteStringValue("DefaultTemplateSid", DefaultTemplateSid);
             writer.WriteBoolValue("DoNotShareWarningEnabled", DoNotShareWarningEnabled);
             writer.WriteBoolValue("DtmfInputRequired", DtmfInputRequired);
+            writer.WriteStringValue("Email.From", EmailFrom);
+            writer.WriteStringValue("Email.FromName", EmailFromName);
+            writer.WriteStringValue("Email.TemplateId", EmailTemplateId);
             writer.WriteStringValue("FriendlyName", FriendlyName);
             writer.WriteBoolValue("LookupEnabled", LookupEnabled);
             writer.WriteStringValue("Passkeys.AuthenticatorAttachment", PasskeysAuthenticatorAttachment);

@@ -27,6 +27,8 @@ namespace Soenneker.Twilio.OpenApiClient.Models
             else if (parseNode.GetChildNode("errors") is { } nullNodeErrors && nullNodeErrors.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Errors = null;
             if (parseNode.GetChildNode("url") is null) { _explicitNullValueUrl = default!; _explicitNullProperties?.Remove("url"); }
             else if (parseNode.GetChildNode("url") is { } nullNodeUrl && nullNodeUrl.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Url = null;
+            if (parseNode.GetChildNode("urlFilters") is null) { _explicitNullValueUrlFilters = default!; _explicitNullProperties?.Remove("urlFilters"); }
+            else if (parseNode.GetChildNode("urlFilters") is { } nullNodeUrlFilters && nullNodeUrlFilters.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) UrlFilters = null;
         }
 
         /// <summary>The maximum depth to crawl from the source URL</summary>
@@ -54,6 +56,16 @@ namespace Soenneker.Twilio.OpenApiClient.Models
 #else
         public string Url { get => _explicitNullValueUrl; set { _explicitNullValueUrl = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("url"); else _explicitNullProperties?.Remove("url"); } }
         private string _explicitNullValueUrl = default!;
+#endif
+        /// <summary>Regular expression rules that decide which crawled URLs are kept. Patterns use RE2 syntax (Go regexp; lookaround and backreferences are rejected) and are matched with an unanchored search against the URL path plus query string. Scheme, host and fragment are not included. A URL is crawled when it matches at least one include pattern (an empty or absent include list allows all) and no exclude pattern. The starting URL must be allowed by the filters, otherwise the request is rejected with 400 and error code 420040. An invalid include pattern is rejected with 400 and error code 420037, and an invalid exclude pattern with error code 420038. A pattern whose estimated size is too large is rejected with 400 and error code 420041. When one pattern is over budget the message names the list and the pattern index; when only the combined size of a list is over budget it names the list. Size is our estimate of the compiled program, not an exact count. Each pattern is limited to an estimated size of about 7,500 instructions and all patterns in one list to about 37,500. For example, . repeated more than about 930 times (.{1000}) exceeds the budget, and so does a Unicode class such as \pL repeated 3 or more times (\pL{3}). Simplify such a pattern or split it into several. On update, omitting urlFilters or a list keeps the stored value and an empty list clears it. A cleared list is omitted from responses. This field is in beta. For accounts without the beta enabled, a non-empty includePatterns or excludePatterns is rejected with 400 and error code 420039, and an empty list is accepted.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Twilio.OpenApiClient.Models.WebUrlFilters? UrlFilters { get => _explicitNullValueUrlFilters; set { _explicitNullValueUrlFilters = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("urlFilters"); else _explicitNullProperties?.Remove("urlFilters"); } }
+        private global::Soenneker.Twilio.OpenApiClient.Models.WebUrlFilters? _explicitNullValueUrlFilters = default!;
+#nullable restore
+#else
+        public global::Soenneker.Twilio.OpenApiClient.Models.WebUrlFilters UrlFilters { get => _explicitNullValueUrlFilters; set { _explicitNullValueUrlFilters = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("urlFilters"); else _explicitNullProperties?.Remove("urlFilters"); } }
+        private global::Soenneker.Twilio.OpenApiClient.Models.WebUrlFilters _explicitNullValueUrlFilters = default!;
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Twilio.OpenApiClient.Models.KnowledgeSourceTypesWebSourceDetails"/> and sets the default values.
@@ -84,6 +96,7 @@ namespace Soenneker.Twilio.OpenApiClient.Models
                 { "crawlPeriod", n => { CrawlPeriod = n.GetEnumValue<global::Soenneker.Twilio.OpenApiClient.Models.WebSourceDetailsCrawlPeriod>(); } },
                 { "errors", n => { Errors = n.GetCollectionOfObjectValues<global::Soenneker.Twilio.OpenApiClient.Models.KnowledgeErrorGroup>(global::Soenneker.Twilio.OpenApiClient.Models.KnowledgeErrorGroup.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "url", n => { Url = n.GetStringValue(); } },
+                { "urlFilters", n => { UrlFilters = n.GetObjectValue<global::Soenneker.Twilio.OpenApiClient.Models.WebUrlFilters>(global::Soenneker.Twilio.OpenApiClient.Models.WebUrlFilters.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -97,7 +110,8 @@ namespace Soenneker.Twilio.OpenApiClient.Models
             writer.WriteIntValue("crawlDepth", CrawlDepth);
             writer.WriteEnumValue<global::Soenneker.Twilio.OpenApiClient.Models.WebSourceDetailsCrawlPeriod>("crawlPeriod", CrawlPeriod);
             writer.WriteCollectionOfObjectValues<global::Soenneker.Twilio.OpenApiClient.Models.KnowledgeErrorGroup>("errors", Errors);
-            writer.WriteStringValue("url", Url);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
+            writer.WriteStringValue("url", Url);
+            writer.WriteObjectValue<global::Soenneker.Twilio.OpenApiClient.Models.WebUrlFilters>("urlFilters", UrlFilters);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             
         }
     }

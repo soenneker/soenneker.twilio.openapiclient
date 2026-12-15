@@ -5,6 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using Microsoft.Kiota.Abstractions;
 using Soenneker.Twilio.OpenApiClient.Models;
 using Soenneker.Twilio.OpenApiClient.Twilio_verify_v2.V2.Services.Item.AccessTokens;
+using Soenneker.Twilio.OpenApiClient.Twilio_verify_v2.V2.Services.Item.AitProtection;
 using Soenneker.Twilio.OpenApiClient.Twilio_verify_v2.V2.Services.Item.Entities;
 using Soenneker.Twilio.OpenApiClient.Twilio_verify_v2.V2.Services.Item.MessagingConfigurations;
 using Soenneker.Twilio.OpenApiClient.Twilio_verify_v2.V2.Services.Item.Passkeys;
@@ -29,6 +30,11 @@ namespace Soenneker.Twilio.OpenApiClient.Twilio_verify_v2.V2.Services.Item
         public global::Soenneker.Twilio.OpenApiClient.Twilio_verify_v2.V2.Services.Item.AccessTokens.AccessTokensRequestBuilder AccessTokens
         {
             get => new global::Soenneker.Twilio.OpenApiClient.Twilio_verify_v2.V2.Services.Item.AccessTokens.AccessTokensRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The AitProtection property</summary>
+        public global::Soenneker.Twilio.OpenApiClient.Twilio_verify_v2.V2.Services.Item.AitProtection.AitProtectionRequestBuilder AitProtection
+        {
+            get => new global::Soenneker.Twilio.OpenApiClient.Twilio_verify_v2.V2.Services.Item.AitProtection.AitProtectionRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The Entities property</summary>
         public global::Soenneker.Twilio.OpenApiClient.Twilio_verify_v2.V2.Services.Item.Entities.EntitiesRequestBuilder Entities
@@ -104,6 +110,7 @@ namespace Soenneker.Twilio.OpenApiClient.Twilio_verify_v2.V2.Services.Item
         /// <returns>A <see cref="global::Soenneker.Twilio.OpenApiClient.Models.VerifyV2Service"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Soenneker.Twilio.OpenApiClient.Models.TwilioVerifyV2FetchService429Response">When receiving a 429 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Soenneker.Twilio.OpenApiClient.Models.VerifyV2Service?> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -114,7 +121,13 @@ namespace Soenneker.Twilio.OpenApiClient.Twilio_verify_v2.V2.Services.Item
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Soenneker.Twilio.OpenApiClient.Models.VerifyV2Service>(requestInfo, global::Soenneker.Twilio.OpenApiClient.Models.VerifyV2Service.CreateFromDiscriminatorValue, new global::System.Collections.Generic.Dictionary<string, global::Microsoft.Kiota.Abstractions.Serialization.ParsableFactory<global::Microsoft.Kiota.Abstractions.Serialization.IParsable>> { { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue }, { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue } }, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "429", global::Soenneker.Twilio.OpenApiClient.Models.TwilioVerifyV2FetchService429Response.CreateFromDiscriminatorValue },
+                { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue },
+                { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Soenneker.Twilio.OpenApiClient.Models.VerifyV2Service>(requestInfo, global::Soenneker.Twilio.OpenApiClient.Models.VerifyV2Service.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
         /// Update a specific Verification Service.

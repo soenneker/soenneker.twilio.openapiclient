@@ -33,6 +33,8 @@ namespace Soenneker.Twilio.OpenApiClient.Models
             else if (parseNode.GetChildNode("do_not_share_warning_enabled") is { } nullNodeDoNotShareWarningEnabled && nullNodeDoNotShareWarningEnabled.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DoNotShareWarningEnabled = null;
             if (parseNode.GetChildNode("dtmf_input_required") is null) { _explicitNullValueDtmfInputRequired = default!; _explicitNullProperties?.Remove("dtmf_input_required"); }
             else if (parseNode.GetChildNode("dtmf_input_required") is { } nullNodeDtmfInputRequired && nullNodeDtmfInputRequired.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DtmfInputRequired = null;
+            if (parseNode.GetChildNode("email") is null) { _explicitNullValueEmail = default!; _explicitNullProperties?.Remove("email"); }
+            else if (parseNode.GetChildNode("email") is { } nullNodeEmail && nullNodeEmail.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Email = null;
             if (parseNode.GetChildNode("friendly_name") is null) { _explicitNullValueFriendlyName = default!; _explicitNullProperties?.Remove("friendly_name"); }
             else if (parseNode.GetChildNode("friendly_name") is { } nullNodeFriendlyName && nullNodeFriendlyName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) FriendlyName = null;
             if (parseNode.GetChildNode("links") is null) { _explicitNullValueLinks = default!; _explicitNullProperties?.Remove("links"); }
@@ -101,6 +103,16 @@ namespace Soenneker.Twilio.OpenApiClient.Models
         /// <summary>Whether to ask the user to press a number before delivering the verify code in a phone call.</summary>
         public bool? DtmfInputRequired { get => _explicitNullValueDtmfInputRequired; set { _explicitNullValueDtmfInputRequired = value; AdditionalData?.Remove("dtmf_input_required"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("dtmf_input_required"); else _explicitNullProperties?.Remove("dtmf_input_required"); } }
         private bool? _explicitNullValueDtmfInputRequired = default!;
+        /// <summary>The Twilio Email settings of the Service.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Twilio.OpenApiClient.Models.VerifyV2ServiceEmail? Email { get => _explicitNullValueEmail; set { _explicitNullValueEmail = value; AdditionalData?.Remove("email"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("email"); else _explicitNullProperties?.Remove("email"); } }
+        private global::Soenneker.Twilio.OpenApiClient.Models.VerifyV2ServiceEmail? _explicitNullValueEmail = default!;
+#nullable restore
+#else
+        public global::Soenneker.Twilio.OpenApiClient.Models.VerifyV2ServiceEmail Email { get => _explicitNullValueEmail; set { _explicitNullValueEmail = value; AdditionalData?.Remove("email"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("email"); else _explicitNullProperties?.Remove("email"); } }
+        private global::Soenneker.Twilio.OpenApiClient.Models.VerifyV2ServiceEmail _explicitNullValueEmail = default!;
+#endif
         /// <summary>The name that appears in the body of your verification messages. It can be up to 30 characters long and can include letters, numbers, spaces, dashes, underscores. Phone numbers, special characters or links are NOT allowed. It cannot contain more than 4 (consecutive or non-consecutive) digits. **This value should not contain PII.**</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -227,7 +239,7 @@ namespace Soenneker.Twilio.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(21)
+            return new Dictionary<string, Action<IParseNode>>(22)
             {
                 { "account_sid", n => { AccountSid = n.GetStringValue(); } },
                 { "code_length", n => { CodeLength = n.GetIntValue(); } },
@@ -237,6 +249,7 @@ namespace Soenneker.Twilio.OpenApiClient.Models
                 { "default_template_sid", n => { DefaultTemplateSid = n.GetStringValue(); } },
                 { "do_not_share_warning_enabled", n => { DoNotShareWarningEnabled = n.GetBoolValue(); } },
                 { "dtmf_input_required", n => { DtmfInputRequired = n.GetBoolValue(); } },
+                { "email", n => { Email = n.GetObjectValue<global::Soenneker.Twilio.OpenApiClient.Models.VerifyV2ServiceEmail>(global::Soenneker.Twilio.OpenApiClient.Models.VerifyV2ServiceEmail.CreateFromDiscriminatorValue); } },
                 { "friendly_name", n => { FriendlyName = n.GetStringValue(); } },
                 { "links", n => { Links = n.GetObjectValue<global::Soenneker.Twilio.OpenApiClient.Models.VerifyV2ServiceLinksProperty>(global::Soenneker.Twilio.OpenApiClient.Models.VerifyV2ServiceLinksProperty.CreateFromDiscriminatorValue); } },
                 { "lookup_enabled", n => { LookupEnabled = n.GetBoolValue(); } },
@@ -267,6 +280,7 @@ namespace Soenneker.Twilio.OpenApiClient.Models
             writer.WriteStringValue("default_template_sid", DefaultTemplateSid);
             writer.WriteBoolValue("do_not_share_warning_enabled", DoNotShareWarningEnabled);
             writer.WriteBoolValue("dtmf_input_required", DtmfInputRequired);
+            writer.WriteObjectValue<global::Soenneker.Twilio.OpenApiClient.Models.VerifyV2ServiceEmail>("email", Email);
             writer.WriteStringValue("friendly_name", FriendlyName);
             writer.WriteObjectValue<global::Soenneker.Twilio.OpenApiClient.Models.VerifyV2ServiceLinksProperty>("links", Links);
             writer.WriteBoolValue("lookup_enabled", LookupEnabled);

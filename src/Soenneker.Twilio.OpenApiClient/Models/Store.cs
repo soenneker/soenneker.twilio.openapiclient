@@ -68,7 +68,8 @@ namespace Soenneker.Twilio.OpenApiClient.Models
         public string Id { get => _explicitNullValueId; set { _explicitNullValueId = value; AdditionalData?.Remove("id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("id"); else _explicitNullProperties?.Remove("id"); } }
         private string _explicitNullValueId = default!;
 #endif
-        /// <summary>The ID of the associated intelligence service that was provisioned for memory extraction.</summary>
+        /// <summary>Deprecated and always null.</summary>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? IntelligenceServiceId { get => _explicitNullValueIntelligenceServiceId; set { _explicitNullValueIntelligenceServiceId = value; AdditionalData?.Remove("intelligenceServiceId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("intelligenceServiceId"); else _explicitNullProperties?.Remove("intelligenceServiceId"); } }

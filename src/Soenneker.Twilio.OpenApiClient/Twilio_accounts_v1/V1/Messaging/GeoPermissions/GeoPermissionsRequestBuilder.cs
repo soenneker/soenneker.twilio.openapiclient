@@ -4,6 +4,7 @@ using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions.Serialization;
 using Microsoft.Kiota.Abstractions;
 using Soenneker.Twilio.OpenApiClient.Models;
+using Soenneker.Twilio.OpenApiClient.Twilio_accounts_v1.V1.Messaging.GeoPermissions.Inheritance;
 using System.Collections.Generic;
 using System.IO;
 using System.Threading.Tasks;
@@ -17,6 +18,11 @@ namespace Soenneker.Twilio.OpenApiClient.Twilio_accounts_v1.V1.Messaging.GeoPerm
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class GeoPermissionsRequestBuilder : BaseRequestBuilder
     {
+        /// <summary>Whether a sub-account inherits the SMS Geo Permissions of its parent account.</summary>
+        public global::Soenneker.Twilio.OpenApiClient.Twilio_accounts_v1.V1.Messaging.GeoPermissions.Inheritance.InheritanceRequestBuilder Inheritance
+        {
+            get => new global::Soenneker.Twilio.OpenApiClient.Twilio_accounts_v1.V1.Messaging.GeoPermissions.Inheritance.InheritanceRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Twilio.OpenApiClient.Twilio_accounts_v1.V1.Messaging.GeoPermissions.GeoPermissionsRequestBuilder"/> and sets the default values.
         /// </summary>

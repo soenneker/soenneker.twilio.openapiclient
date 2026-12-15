@@ -34,6 +34,8 @@ namespace Soenneker.Twilio.OpenApiClient.Models
             else if (parseNode.GetChildNode("twilio/location") is { } nullNodeTwilioLocation && nullNodeTwilioLocation.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) TwilioLocation = null;
             if (parseNode.GetChildNode("twilio/media") is null) { _explicitNullValueTwilioMedia = default!; _explicitNullProperties?.Remove("twilio/media"); }
             else if (parseNode.GetChildNode("twilio/media") is { } nullNodeTwilioMedia && nullNodeTwilioMedia.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) TwilioMedia = null;
+            if (parseNode.GetChildNode("twilio/pay") is null) { _explicitNullValueTwilioPay = default!; _explicitNullProperties?.Remove("twilio/pay"); }
+            else if (parseNode.GetChildNode("twilio/pay") is { } nullNodeTwilioPay && nullNodeTwilioPay.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) TwilioPay = null;
             if (parseNode.GetChildNode("twilio/quick-reply") is null) { _explicitNullValueTwilioQuickReply = default!; _explicitNullProperties?.Remove("twilio/quick-reply"); }
             else if (parseNode.GetChildNode("twilio/quick-reply") is { } nullNodeTwilioQuickReply && nullNodeTwilioQuickReply.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) TwilioQuickReply = null;
             if (parseNode.GetChildNode("twilio/schedule") is null) { _explicitNullValueTwilioSchedule = default!; _explicitNullProperties?.Remove("twilio/schedule"); }
@@ -130,6 +132,16 @@ namespace Soenneker.Twilio.OpenApiClient.Models
         public global::Soenneker.Twilio.OpenApiClient.Models.TwilioMedia TwilioMedia { get => _explicitNullValueTwilioMedia; set { _explicitNullValueTwilioMedia = value; AdditionalData?.Remove("twilio/media"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("twilio/media"); else _explicitNullProperties?.Remove("twilio/media"); } }
         private global::Soenneker.Twilio.OpenApiClient.Models.TwilioMedia _explicitNullValueTwilioMedia = default!;
 #endif
+        /// <summary>twilio/pay is used to complete a financial transaction over WhatsApp. At least one of payment_url, pix, boleto, payment_link or payment_offsite_card is required. Most fields support variables.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Twilio.OpenApiClient.Models.TwilioPay? TwilioPay { get => _explicitNullValueTwilioPay; set { _explicitNullValueTwilioPay = value; AdditionalData?.Remove("twilio/pay"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("twilio/pay"); else _explicitNullProperties?.Remove("twilio/pay"); } }
+        private global::Soenneker.Twilio.OpenApiClient.Models.TwilioPay? _explicitNullValueTwilioPay = default!;
+#nullable restore
+#else
+        public global::Soenneker.Twilio.OpenApiClient.Models.TwilioPay TwilioPay { get => _explicitNullValueTwilioPay; set { _explicitNullValueTwilioPay = value; AdditionalData?.Remove("twilio/pay"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("twilio/pay"); else _explicitNullProperties?.Remove("twilio/pay"); } }
+        private global::Soenneker.Twilio.OpenApiClient.Models.TwilioPay _explicitNullValueTwilioPay = default!;
+#endif
         /// <summary>twilio/quick-reply templates let recipients tap, rather than type, to respond to the message.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -213,7 +225,7 @@ namespace Soenneker.Twilio.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(14)
+            return new Dictionary<string, Action<IParseNode>>(15)
             {
                 { "twilio/call-to-action", n => { TwilioCallToAction = n.GetObjectValue<global::Soenneker.Twilio.OpenApiClient.Models.TwilioCallToAction>(global::Soenneker.Twilio.OpenApiClient.Models.TwilioCallToAction.CreateFromDiscriminatorValue); } },
                 { "twilio/card", n => { TwilioCard = n.GetObjectValue<global::Soenneker.Twilio.OpenApiClient.Models.TwilioCard>(global::Soenneker.Twilio.OpenApiClient.Models.TwilioCard.CreateFromDiscriminatorValue); } },
@@ -223,6 +235,7 @@ namespace Soenneker.Twilio.OpenApiClient.Models
                 { "twilio/list-picker", n => { TwilioListPicker = n.GetObjectValue<global::Soenneker.Twilio.OpenApiClient.Models.TwilioListPicker>(global::Soenneker.Twilio.OpenApiClient.Models.TwilioListPicker.CreateFromDiscriminatorValue); } },
                 { "twilio/location", n => { TwilioLocation = n.GetObjectValue<global::Soenneker.Twilio.OpenApiClient.Models.TwilioLocation>(global::Soenneker.Twilio.OpenApiClient.Models.TwilioLocation.CreateFromDiscriminatorValue); } },
                 { "twilio/media", n => { TwilioMedia = n.GetObjectValue<global::Soenneker.Twilio.OpenApiClient.Models.TwilioMedia>(global::Soenneker.Twilio.OpenApiClient.Models.TwilioMedia.CreateFromDiscriminatorValue); } },
+                { "twilio/pay", n => { TwilioPay = n.GetObjectValue<global::Soenneker.Twilio.OpenApiClient.Models.TwilioPay>(global::Soenneker.Twilio.OpenApiClient.Models.TwilioPay.CreateFromDiscriminatorValue); } },
                 { "twilio/quick-reply", n => { TwilioQuickReply = n.GetObjectValue<global::Soenneker.Twilio.OpenApiClient.Models.TwilioQuickReply>(global::Soenneker.Twilio.OpenApiClient.Models.TwilioQuickReply.CreateFromDiscriminatorValue); } },
                 { "twilio/schedule", n => { TwilioSchedule = n.GetObjectValue<global::Soenneker.Twilio.OpenApiClient.Models.TwilioSchedule>(global::Soenneker.Twilio.OpenApiClient.Models.TwilioSchedule.CreateFromDiscriminatorValue); } },
                 { "twilio/text", n => { TwilioText = n.GetObjectValue<global::Soenneker.Twilio.OpenApiClient.Models.TwilioText>(global::Soenneker.Twilio.OpenApiClient.Models.TwilioText.CreateFromDiscriminatorValue); } },
@@ -246,6 +259,7 @@ namespace Soenneker.Twilio.OpenApiClient.Models
             writer.WriteObjectValue<global::Soenneker.Twilio.OpenApiClient.Models.TwilioListPicker>("twilio/list-picker", TwilioListPicker);
             writer.WriteObjectValue<global::Soenneker.Twilio.OpenApiClient.Models.TwilioLocation>("twilio/location", TwilioLocation);
             writer.WriteObjectValue<global::Soenneker.Twilio.OpenApiClient.Models.TwilioMedia>("twilio/media", TwilioMedia);
+            writer.WriteObjectValue<global::Soenneker.Twilio.OpenApiClient.Models.TwilioPay>("twilio/pay", TwilioPay);
             writer.WriteObjectValue<global::Soenneker.Twilio.OpenApiClient.Models.TwilioQuickReply>("twilio/quick-reply", TwilioQuickReply);
             writer.WriteObjectValue<global::Soenneker.Twilio.OpenApiClient.Models.TwilioSchedule>("twilio/schedule", TwilioSchedule);
             writer.WriteObjectValue<global::Soenneker.Twilio.OpenApiClient.Models.TwilioText>("twilio/text", TwilioText);

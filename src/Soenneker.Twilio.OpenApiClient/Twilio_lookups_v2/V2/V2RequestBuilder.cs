@@ -3,6 +3,7 @@
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions;
 using Soenneker.Twilio.OpenApiClient.Twilio_lookups_v2.V2.Batch;
+using Soenneker.Twilio.OpenApiClient.Twilio_lookups_v2.V2.Jobs;
 using Soenneker.Twilio.OpenApiClient.Twilio_lookups_v2.V2.PhoneNumbers;
 using Soenneker.Twilio.OpenApiClient.Twilio_lookups_v2.V2.RateLimits;
 using System.Collections.Generic;
@@ -21,6 +22,11 @@ namespace Soenneker.Twilio.OpenApiClient.Twilio_lookups_v2.V2
         public global::Soenneker.Twilio.OpenApiClient.Twilio_lookups_v2.V2.Batch.BatchRequestBuilder Batch
         {
             get => new global::Soenneker.Twilio.OpenApiClient.Twilio_lookups_v2.V2.Batch.BatchRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The Jobs property</summary>
+        public global::Soenneker.Twilio.OpenApiClient.Twilio_lookups_v2.V2.Jobs.JobsRequestBuilder Jobs
+        {
+            get => new global::Soenneker.Twilio.OpenApiClient.Twilio_lookups_v2.V2.Jobs.JobsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The PhoneNumbers property</summary>
         public global::Soenneker.Twilio.OpenApiClient.Twilio_lookups_v2.V2.PhoneNumbers.PhoneNumbersRequestBuilder PhoneNumbers

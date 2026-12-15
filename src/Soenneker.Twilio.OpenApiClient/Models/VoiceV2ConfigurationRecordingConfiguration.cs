@@ -28,6 +28,8 @@ namespace Soenneker.Twilio.OpenApiClient.Models
             else if (parseNode.GetChildNode("configurationType") is { } nullNodeConfigurationType && nullNodeConfigurationType.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ConfigurationType = null;
             if (parseNode.GetChildNode("features") is null) { _explicitNullValueFeatures = default!; _explicitNullProperties?.Remove("features"); }
             else if (parseNode.GetChildNode("features") is { } nullNodeFeatures && nullNodeFeatures.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Features = null;
+            if (parseNode.GetChildNode("mediaTransformations") is null) { _explicitNullValueMediaTransformations = default!; _explicitNullProperties?.Remove("mediaTransformations"); }
+            else if (parseNode.GetChildNode("mediaTransformations") is { } nullNodeMediaTransformations && nullNodeMediaTransformations.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) MediaTransformations = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
@@ -75,6 +77,16 @@ namespace Soenneker.Twilio.OpenApiClient.Models
         public List<global::Soenneker.Twilio.OpenApiClient.Models.VoiceV2ConfigurationRecordingFeature> Features { get => _explicitNullValueFeatures; set { _explicitNullValueFeatures = value; AdditionalData?.Remove("features"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("features"); else _explicitNullProperties?.Remove("features"); } }
         private List<global::Soenneker.Twilio.OpenApiClient.Models.VoiceV2ConfigurationRecordingFeature> _explicitNullValueFeatures = default!;
 #endif
+        /// <summary>The media transformations to apply to this recording.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Soenneker.Twilio.OpenApiClient.Models.VoiceV2ConfigurationRecordingMediaTransformation>? MediaTransformations { get => _explicitNullValueMediaTransformations; set { _explicitNullValueMediaTransformations = value; AdditionalData?.Remove("mediaTransformations"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("mediaTransformations"); else _explicitNullProperties?.Remove("mediaTransformations"); } }
+        private List<global::Soenneker.Twilio.OpenApiClient.Models.VoiceV2ConfigurationRecordingMediaTransformation>? _explicitNullValueMediaTransformations = default!;
+#nullable restore
+#else
+        public List<global::Soenneker.Twilio.OpenApiClient.Models.VoiceV2ConfigurationRecordingMediaTransformation> MediaTransformations { get => _explicitNullValueMediaTransformations; set { _explicitNullValueMediaTransformations = value; AdditionalData?.Remove("mediaTransformations"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("mediaTransformations"); else _explicitNullProperties?.Remove("mediaTransformations"); } }
+        private List<global::Soenneker.Twilio.OpenApiClient.Models.VoiceV2ConfigurationRecordingMediaTransformation> _explicitNullValueMediaTransformations = default!;
+#endif
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Twilio.OpenApiClient.Models.VoiceV2ConfigurationRecordingConfiguration"/> and sets the default values.
         /// </summary>
@@ -98,13 +110,14 @@ namespace Soenneker.Twilio.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(5)
+            return new Dictionary<string, Action<IParseNode>>(6)
             {
                 { "callRecordingStatusCallback", n => { CallRecordingStatusCallback = n.GetObjectValue<global::Soenneker.Twilio.OpenApiClient.Models.VoiceV2ConfigurationRecordingStatusCallback>(global::Soenneker.Twilio.OpenApiClient.Models.VoiceV2ConfigurationRecordingStatusCallback.CreateFromDiscriminatorValue); } },
                 { "compositionPolicy", n => { CompositionPolicy = n.GetObjectValue<global::Soenneker.Twilio.OpenApiClient.Models.VoiceV2ConfigurationRecordingCompositionPolicy>(global::Soenneker.Twilio.OpenApiClient.Models.VoiceV2ConfigurationRecordingCompositionPolicy.CreateFromDiscriminatorValue); } },
                 { "conferenceRecordingStatusCallback", n => { ConferenceRecordingStatusCallback = n.GetObjectValue<global::Soenneker.Twilio.OpenApiClient.Models.VoiceV2ConfigurationRecordingStatusCallback>(global::Soenneker.Twilio.OpenApiClient.Models.VoiceV2ConfigurationRecordingStatusCallback.CreateFromDiscriminatorValue); } },
                 { "configurationType", n => { var parsed = n.GetEnumValue<global::Soenneker.Twilio.OpenApiClient.Models.RecordingConfigurationType>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueConfigurationType = default; _explicitNullProperties?.Remove("configurationType"); AdditionalData["configurationType"] = unknown; } else { ConfigurationType = parsed; AdditionalData.Remove("configurationType"); } } },
                 { "features", n => { Features = n.GetCollectionOfObjectValues<global::Soenneker.Twilio.OpenApiClient.Models.VoiceV2ConfigurationRecordingFeature>(global::Soenneker.Twilio.OpenApiClient.Models.VoiceV2ConfigurationRecordingFeature.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "mediaTransformations", n => { MediaTransformations = n.GetCollectionOfObjectValues<global::Soenneker.Twilio.OpenApiClient.Models.VoiceV2ConfigurationRecordingMediaTransformation>(global::Soenneker.Twilio.OpenApiClient.Models.VoiceV2ConfigurationRecordingMediaTransformation.CreateFromDiscriminatorValue)?.AsList(); } },
             };
         }
         /// <summary>
@@ -119,6 +132,7 @@ namespace Soenneker.Twilio.OpenApiClient.Models
             writer.WriteObjectValue<global::Soenneker.Twilio.OpenApiClient.Models.VoiceV2ConfigurationRecordingStatusCallback>("conferenceRecordingStatusCallback", ConferenceRecordingStatusCallback);
             writer.WriteEnumValue<global::Soenneker.Twilio.OpenApiClient.Models.RecordingConfigurationType>("configurationType", ConfigurationType);
             writer.WriteCollectionOfObjectValues<global::Soenneker.Twilio.OpenApiClient.Models.VoiceV2ConfigurationRecordingFeature>("features", Features);
+            writer.WriteCollectionOfObjectValues<global::Soenneker.Twilio.OpenApiClient.Models.VoiceV2ConfigurationRecordingMediaTransformation>("mediaTransformations", MediaTransformations);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }
