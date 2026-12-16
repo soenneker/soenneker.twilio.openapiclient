@@ -276507,8 +276507,8 @@
           "accountId": {
             "type": "string",
             "description": "The ID of the Account that created the Intelligence Configuration.",
-            "example": "AC00000000000000000000000000000000",
-            "x-jvm-type": "com.twilio.sids.AccountSid"
+            "x-jvm-type": "com.twilio.sids.AccountSid",
+            "example": "AC00000000000000000000000000000000"
           },
           "id": {
             "type": "string",
@@ -306300,7 +306300,10 @@
               "$ref": "#/components/schemas/CompletedItem"
             },
             "description": "The transcription events that will trigger the callback",
-            "nullable": true
+            "nullable": true,
+            "example": [
+              "COMPLETED"
+            ]
           }
         }
       },
@@ -309552,7 +309555,11 @@
               "type": "string"
             },
             "description": "ISO 3166-1 alpha-2 country codes for low protection level",
-            "nullable": true
+            "nullable": true,
+            "example": [
+              "IN",
+              "GB"
+            ]
           },
           "medium": {
             "type": "array",
@@ -309561,7 +309568,11 @@
               "type": "string"
             },
             "description": "ISO 3166-1 alpha-2 country codes for medium protection level",
-            "nullable": true
+            "nullable": true,
+            "example": [
+              "BD",
+              "SL"
+            ]
           },
           "high": {
             "type": "array",
@@ -309570,7 +309581,11 @@
               "type": "string"
             },
             "description": "ISO 3166-1 alpha-2 country codes for high protection level",
-            "nullable": true
+            "nullable": true,
+            "example": [
+              "PK",
+              "AF"
+            ]
           },
           "disabled": {
             "type": "array",
@@ -309579,7 +309594,11 @@
               "type": "string"
             },
             "description": "ISO 3166-1 alpha-2 country codes for disabled protection level",
-            "nullable": true
+            "nullable": true,
+            "example": [
+              "US",
+              "CA"
+            ]
           }
         },
         "description": "Required when protection_mode is \u0022sms-pumping-protection\u0022. Object mapping protection levels to country arrays. Must contain all four keys (low, medium, high, disabled) with their respective country arrays. Must be omitted when protection_mode is \u0022disabled\u0022.",
@@ -310011,19 +310030,19 @@
             "type": "string",
             "description": "Start date time of the report",
             "format": "date-time",
-            "example": "2024-01-01T00:00:00Z",
             "x-twilio": {
               "shortDescription": "Start time of the report"
-            }
+            },
+            "example": "2024-01-01T00:00:00Z"
           },
           "end_datetime": {
             "type": "string",
             "description": "End date time of the report",
             "format": "date-time",
-            "example": "2024-01-07T00:00:00Z",
             "x-twilio": {
               "shortDescription": "Start time of the report"
-            }
+            },
+            "example": "2024-01-07T00:00:00Z"
           }
         },
         "description": "Optional start and end date time for the report window. Defaults to the most recent 7 days when omitted."
@@ -310035,19 +310054,19 @@
             "type": "string",
             "description": "Start date time of the report",
             "format": "date-time",
-            "example": "2024-01-01T00:00:00Z",
             "x-twilio": {
               "shortDescription": "Start time of the report"
-            }
+            },
+            "example": "2024-01-01T00:00:00Z"
           },
           "end_datetime": {
             "type": "string",
             "description": "End date time of the report",
             "format": "date-time",
-            "example": "2024-01-07T00:00:00Z",
             "x-twilio": {
               "shortDescription": "Start time of the report"
-            }
+            },
+            "example": "2024-01-07T00:00:00Z"
           }
         }
       },
@@ -320731,7 +320750,11 @@
               "type": "string"
             },
             "description": "A list of Conversational Intelligence configuration IDs.",
-            "nullable": true
+            "nullable": true,
+            "example": [
+              "agent1",
+              "agent2"
+            ]
           },
           "memoryExtractionEnabled": {
             "type": "boolean",
@@ -320909,11 +320932,11 @@
           "actionId": {
             "type": "string",
             "description": "The Action created for the request\u0027s \u0060action\u0060, present only on the create response that\ndispatched one. Poll \u0060GET /v2/Conversations/{ConversationId}/Actions/{ActionId}\u0060 for its status.\n",
-            "example": "conv_action_00000000000000000000000001",
             "x-twilio": {
               "betaFeature": "api.conversation.orchestrator.actions",
               "libraryVisibility": "private"
-            }
+            },
+            "example": "conv_action_00000000000000000000000001"
           }
         },
         "example": {
@@ -320989,11 +321012,11 @@
           "actionId": {
             "type": "string",
             "description": "The Action created for the request\u0027s \u0060action\u0060, present only on the create response that\ndispatched one. Poll \u0060GET /v2/Conversations/{ConversationId}/Actions/{ActionId}\u0060 for its status.\n",
-            "example": "conv_action_00000000000000000000000001",
             "x-twilio": {
               "betaFeature": "api.conversation.orchestrator.actions",
               "libraryVisibility": "private"
-            }
+            },
+            "example": "conv_action_00000000000000000000000001"
           }
         },
         "example": {
@@ -321088,11 +321111,11 @@
           "actionId": {
             "type": "string",
             "description": "The Action created for the request\u0027s \u0060action\u0060, present only on the create response that\ndispatched one. Poll \u0060GET /v2/Conversations/{ConversationId}/Actions/{ActionId}\u0060 for its status.\n",
-            "example": "conv_action_00000000000000000000000001",
             "x-twilio": {
               "betaFeature": "api.conversation.orchestrator.actions",
               "libraryVisibility": "private"
-            }
+            },
+            "example": "conv_action_00000000000000000000000001"
           }
         },
         "example": {
@@ -321213,11 +321236,11 @@
           "actionId": {
             "type": "string",
             "description": "The Action created for the request\u0027s \u0060action\u0060, present only on the create response that\ndispatched one. Poll \u0060GET /v2/Conversations/{ConversationId}/Actions/{ActionId}\u0060 for its status.\n",
-            "example": "conv_action_00000000000000000000000001",
             "x-twilio": {
               "betaFeature": "api.conversation.orchestrator.actions",
               "libraryVisibility": "private"
-            }
+            },
+            "example": "conv_action_00000000000000000000000001"
           }
         },
         "example": {
@@ -342077,18 +342100,18 @@
             "maxLength": 1024,
             "type": "string",
             "description": "A human-readable explanation specific to this occurrence of the problem. This field\u0027s value\ncan change between different occurrences of the same problem type to provide specific details.\n",
-            "example": "The \u0027PhoneNumber\u0027 parameter is required but was not provided.",
             "x-twilio": {
               "omitNull": true
-            }
+            },
+            "example": "The \u0027PhoneNumber\u0027 parameter is required but was not provided."
           },
           "instance": {
             "type": "string",
             "description": "A URI reference that identifies the specific occurrence of the problem. It may or may not\nyield further information if dereferenced. This can be used for correlation and debugging.\n",
-            "example": "/api/v1/accounts/AC123/calls/CA456",
             "x-twilio": {
               "omitNull": true
             },
+            "example": "/api/v1/accounts/AC123/calls/CA456",
             "x-client-original-format": "uri-reference"
           },
           "code": {
@@ -342102,6 +342125,9 @@
               "$ref": "#/components/schemas/TwilioVoiceV3FetchTranscription400ResponseErrorsItem"
             },
             "description": "Twilio-specific extension for validation errors (typically HTTP 400/422).\nContains an array of individual field-level validation errors, each with a\nhuman-readable detail message and a JSON Pointer (RFC 6901) indicating the\nlocation of the error in the request. This is particularly useful for\nrequest validation failures where multiple fields may have errors.\n",
+            "x-twilio": {
+              "omitNull": true
+            },
             "example": [
               {
                 "detail": "must be a positive integer",
@@ -342111,10 +342137,7 @@
                 "detail": "must be \u0027green\u0027, \u0027red\u0027 or \u0027blue\u0027",
                 "pointer": "#/profile/color"
               }
-            ],
-            "x-twilio": {
-              "omitNull": true
-            }
+            ]
           }
         },
         "description": "The error response from a Twilio service, compliant with RFC-9457 (Problem Details for HTTP APIs).\nSee https://www.rfc-editor.org/rfc/rfc9457.html for the specification.\n"
@@ -342149,18 +342172,18 @@
             "maxLength": 1024,
             "type": "string",
             "description": "A human-readable explanation specific to this occurrence of the problem. This field\u0027s value\ncan change between different occurrences of the same problem type to provide specific details.\n",
-            "example": "The \u0027PhoneNumber\u0027 parameter is required but was not provided.",
             "x-twilio": {
               "omitNull": true
-            }
+            },
+            "example": "The \u0027PhoneNumber\u0027 parameter is required but was not provided."
           },
           "instance": {
             "type": "string",
             "description": "A URI reference that identifies the specific occurrence of the problem. It may or may not\nyield further information if dereferenced. This can be used for correlation and debugging.\n",
-            "example": "/api/v1/accounts/AC123/calls/CA456",
             "x-twilio": {
               "omitNull": true
             },
+            "example": "/api/v1/accounts/AC123/calls/CA456",
             "x-client-original-format": "uri-reference"
           },
           "code": {
@@ -342174,6 +342197,9 @@
               "$ref": "#/components/schemas/TwilioVoiceV3FetchTranscription401ResponseErrorsItem"
             },
             "description": "Twilio-specific extension for validation errors (typically HTTP 400/422).\nContains an array of individual field-level validation errors, each with a\nhuman-readable detail message and a JSON Pointer (RFC 6901) indicating the\nlocation of the error in the request. This is particularly useful for\nrequest validation failures where multiple fields may have errors.\n",
+            "x-twilio": {
+              "omitNull": true
+            },
             "example": [
               {
                 "detail": "must be a positive integer",
@@ -342183,10 +342209,7 @@
                 "detail": "must be \u0027green\u0027, \u0027red\u0027 or \u0027blue\u0027",
                 "pointer": "#/profile/color"
               }
-            ],
-            "x-twilio": {
-              "omitNull": true
-            }
+            ]
           }
         },
         "description": "The error response from a Twilio service, compliant with RFC-9457 (Problem Details for HTTP APIs).\nSee https://www.rfc-editor.org/rfc/rfc9457.html for the specification.\n"
@@ -342221,18 +342244,18 @@
             "maxLength": 1024,
             "type": "string",
             "description": "A human-readable explanation specific to this occurrence of the problem. This field\u0027s value\ncan change between different occurrences of the same problem type to provide specific details.\n",
-            "example": "The \u0027PhoneNumber\u0027 parameter is required but was not provided.",
             "x-twilio": {
               "omitNull": true
-            }
+            },
+            "example": "The \u0027PhoneNumber\u0027 parameter is required but was not provided."
           },
           "instance": {
             "type": "string",
             "description": "A URI reference that identifies the specific occurrence of the problem. It may or may not\nyield further information if dereferenced. This can be used for correlation and debugging.\n",
-            "example": "/api/v1/accounts/AC123/calls/CA456",
             "x-twilio": {
               "omitNull": true
             },
+            "example": "/api/v1/accounts/AC123/calls/CA456",
             "x-client-original-format": "uri-reference"
           },
           "code": {
@@ -342246,6 +342269,9 @@
               "$ref": "#/components/schemas/TwilioVoiceV3FetchTranscription403ResponseErrorsItem"
             },
             "description": "Twilio-specific extension for validation errors (typically HTTP 400/422).\nContains an array of individual field-level validation errors, each with a\nhuman-readable detail message and a JSON Pointer (RFC 6901) indicating the\nlocation of the error in the request. This is particularly useful for\nrequest validation failures where multiple fields may have errors.\n",
+            "x-twilio": {
+              "omitNull": true
+            },
             "example": [
               {
                 "detail": "must be a positive integer",
@@ -342255,10 +342281,7 @@
                 "detail": "must be \u0027green\u0027, \u0027red\u0027 or \u0027blue\u0027",
                 "pointer": "#/profile/color"
               }
-            ],
-            "x-twilio": {
-              "omitNull": true
-            }
+            ]
           }
         },
         "description": "The error response from a Twilio service, compliant with RFC-9457 (Problem Details for HTTP APIs).\nSee https://www.rfc-editor.org/rfc/rfc9457.html for the specification.\n"
@@ -342293,18 +342316,18 @@
             "maxLength": 1024,
             "type": "string",
             "description": "A human-readable explanation specific to this occurrence of the problem. This field\u0027s value\ncan change between different occurrences of the same problem type to provide specific details.\n",
-            "example": "The \u0027PhoneNumber\u0027 parameter is required but was not provided.",
             "x-twilio": {
               "omitNull": true
-            }
+            },
+            "example": "The \u0027PhoneNumber\u0027 parameter is required but was not provided."
           },
           "instance": {
             "type": "string",
             "description": "A URI reference that identifies the specific occurrence of the problem. It may or may not\nyield further information if dereferenced. This can be used for correlation and debugging.\n",
-            "example": "/api/v1/accounts/AC123/calls/CA456",
             "x-twilio": {
               "omitNull": true
             },
+            "example": "/api/v1/accounts/AC123/calls/CA456",
             "x-client-original-format": "uri-reference"
           },
           "code": {
@@ -342318,6 +342341,9 @@
               "$ref": "#/components/schemas/TwilioVoiceV3FetchTranscription404ResponseErrorsItem"
             },
             "description": "Twilio-specific extension for validation errors (typically HTTP 400/422).\nContains an array of individual field-level validation errors, each with a\nhuman-readable detail message and a JSON Pointer (RFC 6901) indicating the\nlocation of the error in the request. This is particularly useful for\nrequest validation failures where multiple fields may have errors.\n",
+            "x-twilio": {
+              "omitNull": true
+            },
             "example": [
               {
                 "detail": "must be a positive integer",
@@ -342327,10 +342353,7 @@
                 "detail": "must be \u0027green\u0027, \u0027red\u0027 or \u0027blue\u0027",
                 "pointer": "#/profile/color"
               }
-            ],
-            "x-twilio": {
-              "omitNull": true
-            }
+            ]
           }
         },
         "description": "The error response from a Twilio service, compliant with RFC-9457 (Problem Details for HTTP APIs).\nSee https://www.rfc-editor.org/rfc/rfc9457.html for the specification.\n"
@@ -342365,18 +342388,18 @@
             "maxLength": 1024,
             "type": "string",
             "description": "A human-readable explanation specific to this occurrence of the problem. This field\u0027s value\ncan change between different occurrences of the same problem type to provide specific details.\n",
-            "example": "The \u0027PhoneNumber\u0027 parameter is required but was not provided.",
             "x-twilio": {
               "omitNull": true
-            }
+            },
+            "example": "The \u0027PhoneNumber\u0027 parameter is required but was not provided."
           },
           "instance": {
             "type": "string",
             "description": "A URI reference that identifies the specific occurrence of the problem. It may or may not\nyield further information if dereferenced. This can be used for correlation and debugging.\n",
-            "example": "/api/v1/accounts/AC123/calls/CA456",
             "x-twilio": {
               "omitNull": true
             },
+            "example": "/api/v1/accounts/AC123/calls/CA456",
             "x-client-original-format": "uri-reference"
           },
           "code": {
@@ -342390,6 +342413,9 @@
               "$ref": "#/components/schemas/TwilioVoiceV3FetchTranscription429ResponseErrorsItem"
             },
             "description": "Twilio-specific extension for validation errors (typically HTTP 400/422).\nContains an array of individual field-level validation errors, each with a\nhuman-readable detail message and a JSON Pointer (RFC 6901) indicating the\nlocation of the error in the request. This is particularly useful for\nrequest validation failures where multiple fields may have errors.\n",
+            "x-twilio": {
+              "omitNull": true
+            },
             "example": [
               {
                 "detail": "must be a positive integer",
@@ -342399,10 +342425,7 @@
                 "detail": "must be \u0027green\u0027, \u0027red\u0027 or \u0027blue\u0027",
                 "pointer": "#/profile/color"
               }
-            ],
-            "x-twilio": {
-              "omitNull": true
-            }
+            ]
           }
         },
         "description": "The error response from a Twilio service, compliant with RFC-9457 (Problem Details for HTTP APIs).\nSee https://www.rfc-editor.org/rfc/rfc9457.html for the specification.\n"
@@ -342437,18 +342460,18 @@
             "maxLength": 1024,
             "type": "string",
             "description": "A human-readable explanation specific to this occurrence of the problem. This field\u0027s value\ncan change between different occurrences of the same problem type to provide specific details.\n",
-            "example": "The \u0027PhoneNumber\u0027 parameter is required but was not provided.",
             "x-twilio": {
               "omitNull": true
-            }
+            },
+            "example": "The \u0027PhoneNumber\u0027 parameter is required but was not provided."
           },
           "instance": {
             "type": "string",
             "description": "A URI reference that identifies the specific occurrence of the problem. It may or may not\nyield further information if dereferenced. This can be used for correlation and debugging.\n",
-            "example": "/api/v1/accounts/AC123/calls/CA456",
             "x-twilio": {
               "omitNull": true
             },
+            "example": "/api/v1/accounts/AC123/calls/CA456",
             "x-client-original-format": "uri-reference"
           },
           "code": {
@@ -342462,6 +342485,9 @@
               "$ref": "#/components/schemas/TwilioVoiceV3FetchTranscription500ResponseErrorsItem"
             },
             "description": "Twilio-specific extension for validation errors (typically HTTP 400/422).\nContains an array of individual field-level validation errors, each with a\nhuman-readable detail message and a JSON Pointer (RFC 6901) indicating the\nlocation of the error in the request. This is particularly useful for\nrequest validation failures where multiple fields may have errors.\n",
+            "x-twilio": {
+              "omitNull": true
+            },
             "example": [
               {
                 "detail": "must be a positive integer",
@@ -342471,10 +342497,7 @@
                 "detail": "must be \u0027green\u0027, \u0027red\u0027 or \u0027blue\u0027",
                 "pointer": "#/profile/color"
               }
-            ],
-            "x-twilio": {
-              "omitNull": true
-            }
+            ]
           }
         },
         "description": "The error response from a Twilio service, compliant with RFC-9457 (Problem Details for HTTP APIs).\nSee https://www.rfc-editor.org/rfc/rfc9457.html for the specification.\n"
@@ -342509,18 +342532,18 @@
             "maxLength": 1024,
             "type": "string",
             "description": "A human-readable explanation specific to this occurrence of the problem. This field\u0027s value\ncan change between different occurrences of the same problem type to provide specific details.\n",
-            "example": "The \u0027PhoneNumber\u0027 parameter is required but was not provided.",
             "x-twilio": {
               "omitNull": true
-            }
+            },
+            "example": "The \u0027PhoneNumber\u0027 parameter is required but was not provided."
           },
           "instance": {
             "type": "string",
             "description": "A URI reference that identifies the specific occurrence of the problem. It may or may not\nyield further information if dereferenced. This can be used for correlation and debugging.\n",
-            "example": "/api/v1/accounts/AC123/calls/CA456",
             "x-twilio": {
               "omitNull": true
             },
+            "example": "/api/v1/accounts/AC123/calls/CA456",
             "x-client-original-format": "uri-reference"
           },
           "code": {
@@ -342534,6 +342557,9 @@
               "$ref": "#/components/schemas/TwilioVoiceV3ListV3Transcriptions400ResponseErrorsItem"
             },
             "description": "Twilio-specific extension for validation errors (typically HTTP 400/422).\nContains an array of individual field-level validation errors, each with a\nhuman-readable detail message and a JSON Pointer (RFC 6901) indicating the\nlocation of the error in the request. This is particularly useful for\nrequest validation failures where multiple fields may have errors.\n",
+            "x-twilio": {
+              "omitNull": true
+            },
             "example": [
               {
                 "detail": "must be a positive integer",
@@ -342543,10 +342569,7 @@
                 "detail": "must be \u0027green\u0027, \u0027red\u0027 or \u0027blue\u0027",
                 "pointer": "#/profile/color"
               }
-            ],
-            "x-twilio": {
-              "omitNull": true
-            }
+            ]
           }
         },
         "description": "The error response from a Twilio service, compliant with RFC-9457 (Problem Details for HTTP APIs).\nSee https://www.rfc-editor.org/rfc/rfc9457.html for the specification.\n"
@@ -342581,18 +342604,18 @@
             "maxLength": 1024,
             "type": "string",
             "description": "A human-readable explanation specific to this occurrence of the problem. This field\u0027s value\ncan change between different occurrences of the same problem type to provide specific details.\n",
-            "example": "The \u0027PhoneNumber\u0027 parameter is required but was not provided.",
             "x-twilio": {
               "omitNull": true
-            }
+            },
+            "example": "The \u0027PhoneNumber\u0027 parameter is required but was not provided."
           },
           "instance": {
             "type": "string",
             "description": "A URI reference that identifies the specific occurrence of the problem. It may or may not\nyield further information if dereferenced. This can be used for correlation and debugging.\n",
-            "example": "/api/v1/accounts/AC123/calls/CA456",
             "x-twilio": {
               "omitNull": true
             },
+            "example": "/api/v1/accounts/AC123/calls/CA456",
             "x-client-original-format": "uri-reference"
           },
           "code": {
@@ -342606,6 +342629,9 @@
               "$ref": "#/components/schemas/TwilioVoiceV3ListV3Transcriptions401ResponseErrorsItem"
             },
             "description": "Twilio-specific extension for validation errors (typically HTTP 400/422).\nContains an array of individual field-level validation errors, each with a\nhuman-readable detail message and a JSON Pointer (RFC 6901) indicating the\nlocation of the error in the request. This is particularly useful for\nrequest validation failures where multiple fields may have errors.\n",
+            "x-twilio": {
+              "omitNull": true
+            },
             "example": [
               {
                 "detail": "must be a positive integer",
@@ -342615,10 +342641,7 @@
                 "detail": "must be \u0027green\u0027, \u0027red\u0027 or \u0027blue\u0027",
                 "pointer": "#/profile/color"
               }
-            ],
-            "x-twilio": {
-              "omitNull": true
-            }
+            ]
           }
         },
         "description": "The error response from a Twilio service, compliant with RFC-9457 (Problem Details for HTTP APIs).\nSee https://www.rfc-editor.org/rfc/rfc9457.html for the specification.\n"
@@ -342653,18 +342676,18 @@
             "maxLength": 1024,
             "type": "string",
             "description": "A human-readable explanation specific to this occurrence of the problem. This field\u0027s value\ncan change between different occurrences of the same problem type to provide specific details.\n",
-            "example": "The \u0027PhoneNumber\u0027 parameter is required but was not provided.",
             "x-twilio": {
               "omitNull": true
-            }
+            },
+            "example": "The \u0027PhoneNumber\u0027 parameter is required but was not provided."
           },
           "instance": {
             "type": "string",
             "description": "A URI reference that identifies the specific occurrence of the problem. It may or may not\nyield further information if dereferenced. This can be used for correlation and debugging.\n",
-            "example": "/api/v1/accounts/AC123/calls/CA456",
             "x-twilio": {
               "omitNull": true
             },
+            "example": "/api/v1/accounts/AC123/calls/CA456",
             "x-client-original-format": "uri-reference"
           },
           "code": {
@@ -342678,6 +342701,9 @@
               "$ref": "#/components/schemas/TwilioVoiceV3ListV3Transcriptions403ResponseErrorsItem"
             },
             "description": "Twilio-specific extension for validation errors (typically HTTP 400/422).\nContains an array of individual field-level validation errors, each with a\nhuman-readable detail message and a JSON Pointer (RFC 6901) indicating the\nlocation of the error in the request. This is particularly useful for\nrequest validation failures where multiple fields may have errors.\n",
+            "x-twilio": {
+              "omitNull": true
+            },
             "example": [
               {
                 "detail": "must be a positive integer",
@@ -342687,10 +342713,7 @@
                 "detail": "must be \u0027green\u0027, \u0027red\u0027 or \u0027blue\u0027",
                 "pointer": "#/profile/color"
               }
-            ],
-            "x-twilio": {
-              "omitNull": true
-            }
+            ]
           }
         },
         "description": "The error response from a Twilio service, compliant with RFC-9457 (Problem Details for HTTP APIs).\nSee https://www.rfc-editor.org/rfc/rfc9457.html for the specification.\n"
@@ -342725,18 +342748,18 @@
             "maxLength": 1024,
             "type": "string",
             "description": "A human-readable explanation specific to this occurrence of the problem. This field\u0027s value\ncan change between different occurrences of the same problem type to provide specific details.\n",
-            "example": "The \u0027PhoneNumber\u0027 parameter is required but was not provided.",
             "x-twilio": {
               "omitNull": true
-            }
+            },
+            "example": "The \u0027PhoneNumber\u0027 parameter is required but was not provided."
           },
           "instance": {
             "type": "string",
             "description": "A URI reference that identifies the specific occurrence of the problem. It may or may not\nyield further information if dereferenced. This can be used for correlation and debugging.\n",
-            "example": "/api/v1/accounts/AC123/calls/CA456",
             "x-twilio": {
               "omitNull": true
             },
+            "example": "/api/v1/accounts/AC123/calls/CA456",
             "x-client-original-format": "uri-reference"
           },
           "code": {
@@ -342750,6 +342773,9 @@
               "$ref": "#/components/schemas/TwilioVoiceV3ListV3Transcriptions422ResponseErrorsItem"
             },
             "description": "Twilio-specific extension for validation errors (typically HTTP 400/422).\nContains an array of individual field-level validation errors, each with a\nhuman-readable detail message and a JSON Pointer (RFC 6901) indicating the\nlocation of the error in the request. This is particularly useful for\nrequest validation failures where multiple fields may have errors.\n",
+            "x-twilio": {
+              "omitNull": true
+            },
             "example": [
               {
                 "detail": "must be a positive integer",
@@ -342759,10 +342785,7 @@
                 "detail": "must be \u0027green\u0027, \u0027red\u0027 or \u0027blue\u0027",
                 "pointer": "#/profile/color"
               }
-            ],
-            "x-twilio": {
-              "omitNull": true
-            }
+            ]
           }
         },
         "description": "The error response from a Twilio service, compliant with RFC-9457 (Problem Details for HTTP APIs).\nSee https://www.rfc-editor.org/rfc/rfc9457.html for the specification.\n"
@@ -342797,18 +342820,18 @@
             "maxLength": 1024,
             "type": "string",
             "description": "A human-readable explanation specific to this occurrence of the problem. This field\u0027s value\ncan change between different occurrences of the same problem type to provide specific details.\n",
-            "example": "The \u0027PhoneNumber\u0027 parameter is required but was not provided.",
             "x-twilio": {
               "omitNull": true
-            }
+            },
+            "example": "The \u0027PhoneNumber\u0027 parameter is required but was not provided."
           },
           "instance": {
             "type": "string",
             "description": "A URI reference that identifies the specific occurrence of the problem. It may or may not\nyield further information if dereferenced. This can be used for correlation and debugging.\n",
-            "example": "/api/v1/accounts/AC123/calls/CA456",
             "x-twilio": {
               "omitNull": true
             },
+            "example": "/api/v1/accounts/AC123/calls/CA456",
             "x-client-original-format": "uri-reference"
           },
           "code": {
@@ -342822,6 +342845,9 @@
               "$ref": "#/components/schemas/TwilioVoiceV3ListV3Transcriptions429ResponseErrorsItem"
             },
             "description": "Twilio-specific extension for validation errors (typically HTTP 400/422).\nContains an array of individual field-level validation errors, each with a\nhuman-readable detail message and a JSON Pointer (RFC 6901) indicating the\nlocation of the error in the request. This is particularly useful for\nrequest validation failures where multiple fields may have errors.\n",
+            "x-twilio": {
+              "omitNull": true
+            },
             "example": [
               {
                 "detail": "must be a positive integer",
@@ -342831,10 +342857,7 @@
                 "detail": "must be \u0027green\u0027, \u0027red\u0027 or \u0027blue\u0027",
                 "pointer": "#/profile/color"
               }
-            ],
-            "x-twilio": {
-              "omitNull": true
-            }
+            ]
           }
         },
         "description": "The error response from a Twilio service, compliant with RFC-9457 (Problem Details for HTTP APIs).\nSee https://www.rfc-editor.org/rfc/rfc9457.html for the specification.\n"
@@ -342869,18 +342892,18 @@
             "maxLength": 1024,
             "type": "string",
             "description": "A human-readable explanation specific to this occurrence of the problem. This field\u0027s value\ncan change between different occurrences of the same problem type to provide specific details.\n",
-            "example": "The \u0027PhoneNumber\u0027 parameter is required but was not provided.",
             "x-twilio": {
               "omitNull": true
-            }
+            },
+            "example": "The \u0027PhoneNumber\u0027 parameter is required but was not provided."
           },
           "instance": {
             "type": "string",
             "description": "A URI reference that identifies the specific occurrence of the problem. It may or may not\nyield further information if dereferenced. This can be used for correlation and debugging.\n",
-            "example": "/api/v1/accounts/AC123/calls/CA456",
             "x-twilio": {
               "omitNull": true
             },
+            "example": "/api/v1/accounts/AC123/calls/CA456",
             "x-client-original-format": "uri-reference"
           },
           "code": {
@@ -342894,6 +342917,9 @@
               "$ref": "#/components/schemas/TwilioVoiceV3ListV3Transcriptions500ResponseErrorsItem"
             },
             "description": "Twilio-specific extension for validation errors (typically HTTP 400/422).\nContains an array of individual field-level validation errors, each with a\nhuman-readable detail message and a JSON Pointer (RFC 6901) indicating the\nlocation of the error in the request. This is particularly useful for\nrequest validation failures where multiple fields may have errors.\n",
+            "x-twilio": {
+              "omitNull": true
+            },
             "example": [
               {
                 "detail": "must be a positive integer",
@@ -342903,10 +342929,7 @@
                 "detail": "must be \u0027green\u0027, \u0027red\u0027 or \u0027blue\u0027",
                 "pointer": "#/profile/color"
               }
-            ],
-            "x-twilio": {
-              "omitNull": true
-            }
+            ]
           }
         },
         "description": "The error response from a Twilio service, compliant with RFC-9457 (Problem Details for HTTP APIs).\nSee https://www.rfc-editor.org/rfc/rfc9457.html for the specification.\n"
@@ -342994,18 +343017,18 @@
             "maxLength": 1024,
             "type": "string",
             "description": "A human-readable explanation specific to this occurrence of the problem. This field\u0027s value\ncan change between different occurrences of the same problem type to provide specific details.\n",
-            "example": "The \u0027PhoneNumber\u0027 parameter is required but was not provided.",
             "x-twilio": {
               "omitNull": true
-            }
+            },
+            "example": "The \u0027PhoneNumber\u0027 parameter is required but was not provided."
           },
           "instance": {
             "type": "string",
             "description": "A URI reference that identifies the specific occurrence of the problem. It may or may not\nyield further information if dereferenced. This can be used for correlation and debugging.\n",
-            "example": "/api/v1/accounts/AC123/calls/CA456",
             "x-twilio": {
               "omitNull": true
             },
+            "example": "/api/v1/accounts/AC123/calls/CA456",
             "x-client-original-format": "uri-reference"
           },
           "code": {
@@ -343019,6 +343042,9 @@
               "$ref": "#/components/schemas/TwilioVoiceV3CreateV3Transcriptions400ResponseErrorsItem"
             },
             "description": "Twilio-specific extension for validation errors (typically HTTP 400/422).\nContains an array of individual field-level validation errors, each with a\nhuman-readable detail message and a JSON Pointer (RFC 6901) indicating the\nlocation of the error in the request. This is particularly useful for\nrequest validation failures where multiple fields may have errors.\n",
+            "x-twilio": {
+              "omitNull": true
+            },
             "example": [
               {
                 "detail": "must be a positive integer",
@@ -343028,10 +343054,7 @@
                 "detail": "must be \u0027green\u0027, \u0027red\u0027 or \u0027blue\u0027",
                 "pointer": "#/profile/color"
               }
-            ],
-            "x-twilio": {
-              "omitNull": true
-            }
+            ]
           }
         },
         "description": "The error response from a Twilio service, compliant with RFC-9457 (Problem Details for HTTP APIs).\nSee https://www.rfc-editor.org/rfc/rfc9457.html for the specification.\n"
@@ -343066,18 +343089,18 @@
             "maxLength": 1024,
             "type": "string",
             "description": "A human-readable explanation specific to this occurrence of the problem. This field\u0027s value\ncan change between different occurrences of the same problem type to provide specific details.\n",
-            "example": "The \u0027PhoneNumber\u0027 parameter is required but was not provided.",
             "x-twilio": {
               "omitNull": true
-            }
+            },
+            "example": "The \u0027PhoneNumber\u0027 parameter is required but was not provided."
           },
           "instance": {
             "type": "string",
             "description": "A URI reference that identifies the specific occurrence of the problem. It may or may not\nyield further information if dereferenced. This can be used for correlation and debugging.\n",
-            "example": "/api/v1/accounts/AC123/calls/CA456",
             "x-twilio": {
               "omitNull": true
             },
+            "example": "/api/v1/accounts/AC123/calls/CA456",
             "x-client-original-format": "uri-reference"
           },
           "code": {
@@ -343091,6 +343114,9 @@
               "$ref": "#/components/schemas/TwilioVoiceV3CreateV3Transcriptions401ResponseErrorsItem"
             },
             "description": "Twilio-specific extension for validation errors (typically HTTP 400/422).\nContains an array of individual field-level validation errors, each with a\nhuman-readable detail message and a JSON Pointer (RFC 6901) indicating the\nlocation of the error in the request. This is particularly useful for\nrequest validation failures where multiple fields may have errors.\n",
+            "x-twilio": {
+              "omitNull": true
+            },
             "example": [
               {
                 "detail": "must be a positive integer",
@@ -343100,10 +343126,7 @@
                 "detail": "must be \u0027green\u0027, \u0027red\u0027 or \u0027blue\u0027",
                 "pointer": "#/profile/color"
               }
-            ],
-            "x-twilio": {
-              "omitNull": true
-            }
+            ]
           }
         },
         "description": "The error response from a Twilio service, compliant with RFC-9457 (Problem Details for HTTP APIs).\nSee https://www.rfc-editor.org/rfc/rfc9457.html for the specification.\n"
@@ -343138,18 +343161,18 @@
             "maxLength": 1024,
             "type": "string",
             "description": "A human-readable explanation specific to this occurrence of the problem. This field\u0027s value\ncan change between different occurrences of the same problem type to provide specific details.\n",
-            "example": "The \u0027PhoneNumber\u0027 parameter is required but was not provided.",
             "x-twilio": {
               "omitNull": true
-            }
+            },
+            "example": "The \u0027PhoneNumber\u0027 parameter is required but was not provided."
           },
           "instance": {
             "type": "string",
             "description": "A URI reference that identifies the specific occurrence of the problem. It may or may not\nyield further information if dereferenced. This can be used for correlation and debugging.\n",
-            "example": "/api/v1/accounts/AC123/calls/CA456",
             "x-twilio": {
               "omitNull": true
             },
+            "example": "/api/v1/accounts/AC123/calls/CA456",
             "x-client-original-format": "uri-reference"
           },
           "code": {
@@ -343163,6 +343186,9 @@
               "$ref": "#/components/schemas/TwilioVoiceV3CreateV3Transcriptions403ResponseErrorsItem"
             },
             "description": "Twilio-specific extension for validation errors (typically HTTP 400/422).\nContains an array of individual field-level validation errors, each with a\nhuman-readable detail message and a JSON Pointer (RFC 6901) indicating the\nlocation of the error in the request. This is particularly useful for\nrequest validation failures where multiple fields may have errors.\n",
+            "x-twilio": {
+              "omitNull": true
+            },
             "example": [
               {
                 "detail": "must be a positive integer",
@@ -343172,10 +343198,7 @@
                 "detail": "must be \u0027green\u0027, \u0027red\u0027 or \u0027blue\u0027",
                 "pointer": "#/profile/color"
               }
-            ],
-            "x-twilio": {
-              "omitNull": true
-            }
+            ]
           }
         },
         "description": "The error response from a Twilio service, compliant with RFC-9457 (Problem Details for HTTP APIs).\nSee https://www.rfc-editor.org/rfc/rfc9457.html for the specification.\n"
@@ -343210,18 +343233,18 @@
             "maxLength": 1024,
             "type": "string",
             "description": "A human-readable explanation specific to this occurrence of the problem. This field\u0027s value\ncan change between different occurrences of the same problem type to provide specific details.\n",
-            "example": "The \u0027PhoneNumber\u0027 parameter is required but was not provided.",
             "x-twilio": {
               "omitNull": true
-            }
+            },
+            "example": "The \u0027PhoneNumber\u0027 parameter is required but was not provided."
           },
           "instance": {
             "type": "string",
             "description": "A URI reference that identifies the specific occurrence of the problem. It may or may not\nyield further information if dereferenced. This can be used for correlation and debugging.\n",
-            "example": "/api/v1/accounts/AC123/calls/CA456",
             "x-twilio": {
               "omitNull": true
             },
+            "example": "/api/v1/accounts/AC123/calls/CA456",
             "x-client-original-format": "uri-reference"
           },
           "code": {
@@ -343235,6 +343258,9 @@
               "$ref": "#/components/schemas/TwilioVoiceV3CreateV3Transcriptions404ResponseErrorsItem"
             },
             "description": "Twilio-specific extension for validation errors (typically HTTP 400/422).\nContains an array of individual field-level validation errors, each with a\nhuman-readable detail message and a JSON Pointer (RFC 6901) indicating the\nlocation of the error in the request. This is particularly useful for\nrequest validation failures where multiple fields may have errors.\n",
+            "x-twilio": {
+              "omitNull": true
+            },
             "example": [
               {
                 "detail": "must be a positive integer",
@@ -343244,10 +343270,7 @@
                 "detail": "must be \u0027green\u0027, \u0027red\u0027 or \u0027blue\u0027",
                 "pointer": "#/profile/color"
               }
-            ],
-            "x-twilio": {
-              "omitNull": true
-            }
+            ]
           }
         },
         "description": "The error response from a Twilio service, compliant with RFC-9457 (Problem Details for HTTP APIs).\nSee https://www.rfc-editor.org/rfc/rfc9457.html for the specification.\n"
@@ -343282,18 +343305,18 @@
             "maxLength": 1024,
             "type": "string",
             "description": "A human-readable explanation specific to this occurrence of the problem. This field\u0027s value\ncan change between different occurrences of the same problem type to provide specific details.\n",
-            "example": "The \u0027PhoneNumber\u0027 parameter is required but was not provided.",
             "x-twilio": {
               "omitNull": true
-            }
+            },
+            "example": "The \u0027PhoneNumber\u0027 parameter is required but was not provided."
           },
           "instance": {
             "type": "string",
             "description": "A URI reference that identifies the specific occurrence of the problem. It may or may not\nyield further information if dereferenced. This can be used for correlation and debugging.\n",
-            "example": "/api/v1/accounts/AC123/calls/CA456",
             "x-twilio": {
               "omitNull": true
             },
+            "example": "/api/v1/accounts/AC123/calls/CA456",
             "x-client-original-format": "uri-reference"
           },
           "code": {
@@ -343307,6 +343330,9 @@
               "$ref": "#/components/schemas/TwilioVoiceV3CreateV3Transcriptions422ResponseErrorsItem"
             },
             "description": "Twilio-specific extension for validation errors (typically HTTP 400/422).\nContains an array of individual field-level validation errors, each with a\nhuman-readable detail message and a JSON Pointer (RFC 6901) indicating the\nlocation of the error in the request. This is particularly useful for\nrequest validation failures where multiple fields may have errors.\n",
+            "x-twilio": {
+              "omitNull": true
+            },
             "example": [
               {
                 "detail": "must be a positive integer",
@@ -343316,10 +343342,7 @@
                 "detail": "must be \u0027green\u0027, \u0027red\u0027 or \u0027blue\u0027",
                 "pointer": "#/profile/color"
               }
-            ],
-            "x-twilio": {
-              "omitNull": true
-            }
+            ]
           }
         },
         "description": "The error response from a Twilio service, compliant with RFC-9457 (Problem Details for HTTP APIs).\nSee https://www.rfc-editor.org/rfc/rfc9457.html for the specification.\n"
@@ -343354,18 +343377,18 @@
             "maxLength": 1024,
             "type": "string",
             "description": "A human-readable explanation specific to this occurrence of the problem. This field\u0027s value\ncan change between different occurrences of the same problem type to provide specific details.\n",
-            "example": "The \u0027PhoneNumber\u0027 parameter is required but was not provided.",
             "x-twilio": {
               "omitNull": true
-            }
+            },
+            "example": "The \u0027PhoneNumber\u0027 parameter is required but was not provided."
           },
           "instance": {
             "type": "string",
             "description": "A URI reference that identifies the specific occurrence of the problem. It may or may not\nyield further information if dereferenced. This can be used for correlation and debugging.\n",
-            "example": "/api/v1/accounts/AC123/calls/CA456",
             "x-twilio": {
               "omitNull": true
             },
+            "example": "/api/v1/accounts/AC123/calls/CA456",
             "x-client-original-format": "uri-reference"
           },
           "code": {
@@ -343379,6 +343402,9 @@
               "$ref": "#/components/schemas/TwilioVoiceV3CreateV3Transcriptions429ResponseErrorsItem"
             },
             "description": "Twilio-specific extension for validation errors (typically HTTP 400/422).\nContains an array of individual field-level validation errors, each with a\nhuman-readable detail message and a JSON Pointer (RFC 6901) indicating the\nlocation of the error in the request. This is particularly useful for\nrequest validation failures where multiple fields may have errors.\n",
+            "x-twilio": {
+              "omitNull": true
+            },
             "example": [
               {
                 "detail": "must be a positive integer",
@@ -343388,10 +343414,7 @@
                 "detail": "must be \u0027green\u0027, \u0027red\u0027 or \u0027blue\u0027",
                 "pointer": "#/profile/color"
               }
-            ],
-            "x-twilio": {
-              "omitNull": true
-            }
+            ]
           }
         },
         "description": "The error response from a Twilio service, compliant with RFC-9457 (Problem Details for HTTP APIs).\nSee https://www.rfc-editor.org/rfc/rfc9457.html for the specification.\n"
@@ -343426,18 +343449,18 @@
             "maxLength": 1024,
             "type": "string",
             "description": "A human-readable explanation specific to this occurrence of the problem. This field\u0027s value\ncan change between different occurrences of the same problem type to provide specific details.\n",
-            "example": "The \u0027PhoneNumber\u0027 parameter is required but was not provided.",
             "x-twilio": {
               "omitNull": true
-            }
+            },
+            "example": "The \u0027PhoneNumber\u0027 parameter is required but was not provided."
           },
           "instance": {
             "type": "string",
             "description": "A URI reference that identifies the specific occurrence of the problem. It may or may not\nyield further information if dereferenced. This can be used for correlation and debugging.\n",
-            "example": "/api/v1/accounts/AC123/calls/CA456",
             "x-twilio": {
               "omitNull": true
             },
+            "example": "/api/v1/accounts/AC123/calls/CA456",
             "x-client-original-format": "uri-reference"
           },
           "code": {
@@ -343451,6 +343474,9 @@
               "$ref": "#/components/schemas/TwilioVoiceV3CreateV3Transcriptions500ResponseErrorsItem"
             },
             "description": "Twilio-specific extension for validation errors (typically HTTP 400/422).\nContains an array of individual field-level validation errors, each with a\nhuman-readable detail message and a JSON Pointer (RFC 6901) indicating the\nlocation of the error in the request. This is particularly useful for\nrequest validation failures where multiple fields may have errors.\n",
+            "x-twilio": {
+              "omitNull": true
+            },
             "example": [
               {
                 "detail": "must be a positive integer",
@@ -343460,10 +343486,7 @@
                 "detail": "must be \u0027green\u0027, \u0027red\u0027 or \u0027blue\u0027",
                 "pointer": "#/profile/color"
               }
-            ],
-            "x-twilio": {
-              "omitNull": true
-            }
+            ]
           }
         },
         "description": "The error response from a Twilio service, compliant with RFC-9457 (Problem Details for HTTP APIs).\nSee https://www.rfc-editor.org/rfc/rfc9457.html for the specification.\n"
@@ -346304,8 +346327,8 @@
           "accountId": {
             "type": "string",
             "description": "The ID of the Account that created the Intelligence Configuration.",
-            "example": "AC00000000000000000000000000000000",
-            "x-jvm-type": "com.twilio.sids.AccountSid"
+            "x-jvm-type": "com.twilio.sids.AccountSid",
+            "example": "AC00000000000000000000000000000000"
           },
           "id": {
             "type": "string",
@@ -346361,8 +346384,8 @@
           "accountId": {
             "type": "string",
             "description": "The ID of the Account that created the Intelligence Configuration.",
-            "example": "AC00000000000000000000000000000000",
-            "x-jvm-type": "com.twilio.sids.AccountSid"
+            "x-jvm-type": "com.twilio.sids.AccountSid",
+            "example": "AC00000000000000000000000000000000"
           },
           "id": {
             "type": "string",
@@ -346418,8 +346441,8 @@
           "accountId": {
             "type": "string",
             "description": "The ID of the Account that created the Intelligence Configuration.",
-            "example": "AC00000000000000000000000000000000",
-            "x-jvm-type": "com.twilio.sids.AccountSid"
+            "x-jvm-type": "com.twilio.sids.AccountSid",
+            "example": "AC00000000000000000000000000000000"
           },
           "id": {
             "type": "string",
@@ -350113,11 +350136,11 @@
           "actionId": {
             "type": "string",
             "description": "The Action created for the request\u0027s \u0060action\u0060, present only on the create response that\ndispatched one. Poll \u0060GET /v2/Conversations/{ConversationId}/Actions/{ActionId}\u0060 for its status.\n",
-            "example": "conv_action_00000000000000000000000001",
             "x-twilio": {
               "betaFeature": "api.conversation.orchestrator.actions",
               "libraryVisibility": "private"
-            }
+            },
+            "example": "conv_action_00000000000000000000000001"
           }
         },
         "example": {
@@ -393040,8 +393063,8 @@
     },
     "ConnectorAccountSid": {
       "type": "string",
-      "example": "AC00000000000000000000000000000000",
-      "x-jvm-type": "com.twilio.sids.AccountSid"
+      "x-jvm-type": "com.twilio.sids.AccountSid",
+      "example": "AC00000000000000000000000000000000"
     },
     "ConnectorId": {
       "type": "string",
@@ -393164,8 +393187,8 @@
     },
     "ConnectorApplicationSid": {
       "type": "string",
-      "example": "AP00000000000000000000000000000000",
-      "x-jvm-type": "com.twilio.sids.ApplicationSid"
+      "x-jvm-type": "com.twilio.sids.ApplicationSid",
+      "example": "AP00000000000000000000000000000000"
     },
     "CreateConnector": {
       "required": [
@@ -393246,8 +393269,8 @@
         },
         "account_sid": {
           "type": "string",
-          "example": "AC00000000000000000000000000000000",
-          "x-jvm-type": "com.twilio.sids.AccountSid"
+          "x-jvm-type": "com.twilio.sids.AccountSid",
+          "example": "AC00000000000000000000000000000000"
         },
         "external_id": {
           "type": "string",
@@ -393305,8 +393328,8 @@
       "properties": {
         "application_sid": {
           "type": "string",
-          "example": "AP00000000000000000000000000000000",
-          "x-jvm-type": "com.twilio.sids.ApplicationSid"
+          "x-jvm-type": "com.twilio.sids.ApplicationSid",
+          "example": "AP00000000000000000000000000000000"
         }
       }
     },
