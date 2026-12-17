@@ -2,7 +2,7 @@
   "descriptionHash": "D5B568208460A03AA107D4BCB705BC639A120C3F72E04BF80AD16352893BE79318399BCA4565B60A0268142451B69443C10095062F023D13ECDC84FB5BA91CE7",
   "descriptionLocation": "../../fixed.json",
   "lockFileVersion": "1.0.0",
-  "kiotaVersion": "1.39.0",
+  "kiotaVersion": "1.40.0",
   "clientClassName": "TwilioOpenApiClient",
   "typeAccessModifier": "Public",
   "clientNamespaceName": "Soenneker.Twilio.OpenApiClient",
